@@ -21,7 +21,7 @@ The content is the product. These rules keep 100+ files written by different age
 |---|---|
 | `id` | kebab-case, describes the change, stable forever (it is the deep link) |
 | `title` | ≤ 90 chars, may contain inline code |
-| `short` | ≤ 16 chars, plain text (no Markdown) – the map label |
+| `short` | ≤ 16 chars, plain text (no Markdown) – the map label. It is repeated on every station, so it names the subject, not an end state: `Nashorn`, not `Nashorn removed` (unless every stage is a removal) |
 | `summary` | one sentence, ≤ 220 chars, what changed (not why) |
 | `stages` | ascending by version; one entry per preview round; `note` ≤ 80 chars |
 | `migration.impact` | `adjust` only if code/build/runtime/test must change when upgrading past `at`; otherwise `aware` |

@@ -1,7 +1,7 @@
 ---
 id: cms-removal
 title: "CMS GC removed"
-short: "CMS removed"
+short: "CMS GC"
 track: gc
 summary: "Concurrent Mark Sweep deprecated (9), removed (14)."
 stages:

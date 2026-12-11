@@ -1,7 +1,7 @@
 ---
 id: nashorn-removal
 title: "Nashorn JavaScript engine removed"
-short: "Nashorn removed"
+short: "Nashorn"
 track: cleanup
 summary: "Deprecated in 11, removed in 15; `getEngineByName(\"nashorn\")` returns null."
 stages:
