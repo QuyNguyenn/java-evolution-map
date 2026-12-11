@@ -16,7 +16,23 @@ export const L = {
   collapsedH: 26,
   groupGapH: 26,
   lanePad: 14,
+  /** Width of a shortened stretch of the time axis (about nine months). */
+  breakW: 144,
 } as const;
+
+/** Releases further apart than this are drawn closer together, with a labelled break on the axis. */
+export const BREAK_AFTER_MONTHS = 12;
+
+/** A shortened stretch of the time axis between two releases. */
+export interface AxisBreak {
+  from: number;
+  to: number;
+  /** Band drawn between the two columns' stations. */
+  x1: number;
+  x2: number;
+  /** Real length, e.g. "≈ 3.5 years". */
+  label: string;
+}
 
 export interface Column {
   version: number;
@@ -66,6 +82,7 @@ export interface MapLayout {
   stations: Station[];
   links: Link[];
   backports: BackportMark[];
+  breaks: AxisBreak[];
   xOfDate: (iso: string) => number;
 }
 
@@ -75,8 +92,32 @@ export function computeLayout(data: Dataset, collapsedTracks: ReadonlySet<string
   const versions = [...data.versions].sort((a, b) => a.id - b.id);
   const start = Date.parse(versions[0].ga) - 4 * MONTH_MS;
   const end = Date.parse(versions[versions.length - 1].ga) + 5 * MONTH_MS;
-  const xOfDate = (iso: string) => Math.round(((Date.parse(iso) - start) / MONTH_MS) * L.pxPerMonth);
-  const width = xOfDate(new Date(end).toISOString().slice(0, 10));
+  // The axis is piecewise linear between release dates: proportional to time, except that a
+  // stretch longer than BREAK_AFTER_MONTHS is drawn L.breakW wide and marked as a break.
+  const knots: { t: number; x: number }[] = [{ t: start, x: 0 }];
+  const longGaps: { from: number; to: number; months: number }[] = [];
+  let kx = 4 * L.pxPerMonth;
+  knots.push({ t: Date.parse(versions[0].ga), x: kx });
+  for (let i = 1; i < versions.length; i++) {
+    const months = (Date.parse(versions[i].ga) - Date.parse(versions[i - 1].ga)) / MONTH_MS;
+    const long = months > BREAK_AFTER_MONTHS;
+    kx += long ? L.breakW : months * L.pxPerMonth;
+    knots.push({ t: Date.parse(versions[i].ga), x: kx });
+    if (long) longGaps.push({ from: versions[i - 1].id, to: versions[i].id, months });
+  }
+  const xOfTime = (t: number) => {
+    const last = knots[knots.length - 1];
+    if (t >= last.t) return last.x + ((t - last.t) / MONTH_MS) * L.pxPerMonth;
+    const i = Math.max(
+      1,
+      knots.findIndex((k) => k.t > t),
+    );
+    const a = knots[i - 1];
+    const b = knots[i];
+    return a.x + ((t - a.t) / (b.t - a.t)) * (b.x - a.x);
+  };
+  const xOfDate = (iso: string) => Math.round(xOfTime(Date.parse(iso)));
+  const width = Math.round(xOfTime(end));
   const columns: Column[] = versions.map((v) => ({
     version: v.id,
     x: xOfDate(v.ga),
@@ -90,6 +131,13 @@ export function computeLayout(data: Dataset, collapsedTracks: ReadonlySet<string
     columns[i].x = Math.max(columns[i].x, columns[i - 1].x + L.pillW + 6);
   }
   const colX = new Map(columns.map((c) => [c.version, c.x]));
+  const breaks: AxisBreak[] = longGaps.map((g) => ({
+    from: g.from,
+    to: g.to,
+    x1: colX.get(g.from)! + L.pillW / 2 + 6,
+    x2: colX.get(g.to)! - L.pillW / 2 - 6,
+    label: `≈ ${Math.round(g.months / 6) / 2} years`,
+  }));
 
   const rows: Row[] = [];
   const stations: Station[] = [];
@@ -170,5 +218,5 @@ export function computeLayout(data: Dataset, collapsedTracks: ReadonlySet<string
   }
 
   const fullWidth = Math.max(width, columns[columns.length - 1].x + L.pillW);
-  return { width: fullWidth, height: y + 12, columns, rows, stations, links, backports, xOfDate };
+  return { width: fullWidth, height: y + 12, columns, rows, stations, links, backports, breaks, xOfDate };
 }

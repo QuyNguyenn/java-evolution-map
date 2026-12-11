@@ -1,19 +1,19 @@
-import { useEffect } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { isFiltering, revealKeys } from '../model/filter';
+import { releaseStatus } from '../model/releases';
 import { useStore } from '../state/store';
 import { focusSearch, showMap, startMigration, useApp } from './context';
-import { ReadingGuide } from './ReadingGuide';
-import { releaseStatus } from '../model/releases';
+import { DetailsSection } from './DetailsSection';
+import { Footer } from './Footer';
 import { MetroMap } from './MetroMap';
+import { ReadingGuide } from './ReadingGuide';
 import { Toolbar } from './Toolbar';
-import { TrackView } from './TrackView';
-import { VersionView } from './VersionView';
 
 export function App() {
   const ctx = useApp();
   const { data, store } = ctx;
-  const view = useStore(store, (s) => s.view);
   const filters = useStore(store, (s) => [s.query, s.hiddenGroups, s.hiddenCategories, s.migrateOnly, s.view] as const);
+  const [guideOpen, setGuideOpen] = useState(false);
   // Reveal matches once the reader pauses typing: open the nodes that hold them, then let the map scroll.
   useEffect(() => {
     const t = setTimeout(() => {
@@ -27,54 +27,69 @@ export function App() {
   const lts = data.versions.filter((v) => v.lts);
   const lastLts = lts[lts.length - 1].id;
   const { lastReleased, planned } = releaseStatus(data.versions, data.builtAt);
+  const adjustLink = (
+    <button class="link-btn" onClick={() => startMigration(ctx)}>
+      {adjust} need adjustment when migrating
+    </button>
+  );
 
   return (
     <main>
       <header class="page-header">
-        <h1>
-          Java {lts[0].id} → {lastLts}: evolution map
-        </h1>
-        <p class="lead">
-          {total} changes from Java {lts[0].id} to {lastLts}, the latest LTS, covering releases up to Java{' '}
-          {lastReleased}
-          {planned.length > 0 && ` (Java ${planned.join(', ')} planned)`}. Organised by <b>OpenJDK project</b>,{' '}
-          <b>guiding principle</b> and <b>continuous improvement</b>: each line is a project, each station one stage in
-          one release.{' '}
-          <button class="link-btn" onClick={() => startMigration(ctx)}>
-            {adjust} changes marked <span class="impact">⚠</span> need adjustment when migrating
-          </button>
-          .
-        </p>
-        <nav class="start-here" aria-label="Start here">
-          <span class="start-label">Start here</span>
-          <button onClick={() => startMigration(ctx)}>
-            <b>Migrating from Java {lts[0].id}</b>
-            <span>Only what you must change, LTS by LTS</span>
-          </button>
-          <button onClick={showMap}>
-            <b>What's new in Java</b>
-            <span>Projects and changes over time</span>
-          </button>
-          <button onClick={focusSearch}>
-            <b>Look something up</b>
-            <span>Search by name, JEP or keyword</span>
-          </button>
-        </nav>
-        <details class="howto">
-          <summary>How to read this map</summary>
-          <ReadingGuide />
-        </details>
+        <div class="intro">
+          <h1>
+            Java {lts[0].id} → {lastLts}: evolution map
+          </h1>
+          <p class="lead">
+            <span class="lead-long">
+              {total} changes from Java {lts[0].id} to {lastLts}, the latest LTS, covering releases up to Java{' '}
+              {lastReleased}
+              {planned.length > 0 && ` (${planned.join(', ')} planned)`} – by OpenJDK project, guiding principle and
+              continuous improvement.{' '}
+            </span>
+            <span class="lead-short">
+              {total} changes, releases up to Java {lastReleased}.{' '}
+            </span>
+            {adjustLink}.
+          </p>
+        </div>
+        <div class="start">
+          <span class="overline">Start here</span>
+          <div class="start-row">
+            <nav class="start-here" aria-label="Start here">
+              <button class="entry" onClick={() => startMigration(ctx)}>
+                <b>Migrating from Java {lts[0].id}</b>
+                <span>Only what you must change, LTS by LTS</span>
+              </button>
+              <button class="entry" onClick={showMap}>
+                <b>What's new in Java</b>
+                <span>Projects and changes over time</span>
+              </button>
+              <button class="entry" onClick={focusSearch}>
+                <b>Look something up</b>
+                <span>Search by name, JEP or keyword</span>
+              </button>
+            </nav>
+            <button
+              class="link-btn guide-toggle"
+              aria-expanded={guideOpen}
+              aria-controls="reading-guide"
+              onClick={() => setGuideOpen(!guideOpen)}
+            >
+              {guideOpen ? 'Hide the reading guide ↑' : 'How to read this map →'}
+            </button>
+          </div>
+        </div>
+        {guideOpen && (
+          <div class="guide-panel" id="reading-guide">
+            <ReadingGuide />
+          </div>
+        )}
       </header>
       <Toolbar />
       <MetroMap />
-      {view === 'track' ? <TrackView /> : <VersionView />}
-      <footer class="page-footer">
-        Sources: openjdk.org (JEPs & JDK project pages), release notes. Data built at{' '}
-        {data.builtAt.slice(0, 16).replace('T', ' ')} UTC ·{' '}
-        <a href="https://github.com/QuyNguyenn/java-evolution-map" target="_blank" rel="noopener">
-          GitHub
-        </a>
-      </footer>
+      <DetailsSection />
+      <Footer />
     </main>
   );
 }
