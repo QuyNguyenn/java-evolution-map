@@ -28,6 +28,8 @@ export interface UiState {
   zoom: Zoom;
   /** Set by an entry point that opens nodes itself, so the next filter reveal leaves them as they are. */
   revealSkip: boolean;
+  /** Accordion key of the place a navigation went to; only that place is highlighted and scrolled to. */
+  focusKey: string | null;
 }
 
 type Listener = () => void;

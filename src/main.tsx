@@ -22,6 +22,7 @@ const store = createStore({
   mapFull: location.hash === '#map',
   zoom: 1,
   revealSkip: false,
+  focusKey: null,
 });
 
 const ctx = { data, store };

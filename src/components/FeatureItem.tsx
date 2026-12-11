@@ -39,19 +39,21 @@ export function FeatureItem({
   const { store } = ctx;
   const selected = useStore(store, (s) => s.selected === f.id);
   const focusTick = useStore(store, (s) => s.focusTick);
+  // Only the place a navigation went to is highlighted and scrolled to (a change can be listed in several releases).
+  const target = useStore(store, (s) => s.focusKey === nodeKey || (s.focusKey === null && s.selected === f.id));
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (selected && focusTick > 0) ref.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (selected && target && focusTick > 0) ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [focusTick]);
 
   const chips = versions ?? (version !== undefined ? [version] : [...new Set(f.stages.map((s) => s.version))]);
   const badgeVersion = versions ? versions[0] : version;
   return (
-    <div ref={ref}>
+    <div ref={ref} class="feature-anchor">
       <Disclosure
         nodeKey={nodeKey}
         level={3}
-        highlight={selected}
+        highlight={selected && target}
         header={
           <span class="feature-header">
             <span class="feature-title" dangerouslySetInnerHTML={{ __html: f.html.title }} />

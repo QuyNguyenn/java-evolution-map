@@ -7,7 +7,7 @@
   --surface: light-dark(#ffffff, #1d2026);
   --ink: light-dark(#1d2128, #e6e6e3);
   --ink-soft: light-dark(#3b4049, #c9ccd1);
-  --muted: light-dark(#6b7280, #9aa1ab);
+  --muted: light-dark(#5f6673, #9aa1ab);
   --line: light-dark(#e4e1d9, #2e323a);
   --line-soft: light-dark(#eeebe4, #262a31);
   --band: light-dark(#f1ede3, #22262d);
@@ -15,8 +15,9 @@
   --on-accent: light-dark(#ffffff, #15171b);
   --early: light-dark(#8b93a1, #8b93a1);
   --preview: light-dark(#e8a93a, #d99a2b);
-  --effective: light-dark(#2563c9, #4c86e8);
-  --removal: light-dark(#c8443c, #dc5a52);
+  /* Dark fills chosen so white 11 px station labels reach 4.5:1 (WCAG AA). */
+  --effective: light-dark(#2563c9, #2f6fd6);
+  --removal: light-dark(#c8443c, #c7473f);
   --warn-bg: light-dark(#fff4e0, #3a2a12);
   --warn-ink: light-dark(#8a4b00, #f3c17a);
   --code-bg: light-dark(#f5f3ee, #111317);
@@ -392,6 +393,8 @@ h3 {
 }
 .legend-swatch.cat-removal {
   background: var(--removal);
+  /* Square, like deprecated / removed stations: a cue that does not rely on colour. */
+  border-radius: 2px;
 }
 .legend-swatch.tentative {
   border: 1.5px dashed var(--muted);
@@ -422,6 +425,7 @@ h3 {
   background: var(--surface);
 }
 .map-corner {
+  grid-area: 1 / 1;
   top: 0;
   left: 0;
   z-index: 3;
@@ -429,11 +433,13 @@ h3 {
   border-bottom: 1px solid var(--line);
 }
 .map-axis {
+  grid-area: 1 / 2;
   top: 0;
   z-index: 2;
   border-bottom: 1px solid var(--line);
 }
 .map-labels {
+  grid-area: 2 / 1;
   left: 0;
   z-index: 1;
   border-right: 1px solid var(--line);
@@ -488,6 +494,9 @@ h3 {
 }
 .map svg {
   display: block;
+}
+.map-stations {
+  grid-area: 2 / 2;
 }
 .lts-band {
   fill: var(--band);
@@ -753,6 +762,10 @@ svg .station circle.silent-mark {
 .level-3 {
   border-left: 3px solid transparent;
 }
+.feature-anchor {
+  /* Land below the sticky toolbar when navigated to. */
+  scroll-margin-top: 72px;
+}
 .level-3.highlight {
   border-left-color: var(--accent);
   background: var(--band);
@@ -839,6 +852,7 @@ svg .station circle.silent-mark {
 }
 .chip.cat-removal {
   background: var(--removal);
+  border-radius: 3px;
 }
 .impact.prio-high {
   outline: 1px solid var(--warn-ink);
@@ -1215,6 +1229,27 @@ svg .station circle.silent-mark {
 }
 .sheet-handle {
   display: none;
+}
+.map-details.overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 7;
+  box-shadow: -12px 0 32px rgba(0, 0, 0, 0.35);
+}
+.map-stations:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.station:focus-visible {
+  outline: none;
+}
+.station:focus-visible rect,
+.station:focus-visible circle {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-dasharray: none;
 }
 .details-head {
   display: flex;

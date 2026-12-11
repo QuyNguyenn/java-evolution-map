@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { isFiltering, revealKeys } from '../model/filter';
+import { isFiltering, matches, revealKeys } from '../model/filter';
 import { releaseStatus } from '../model/releases';
 import { useStore } from '../state/store';
 import { focusSearch, showMap, startMigration, useApp } from './context';
@@ -17,6 +17,10 @@ export function App() {
   // Reveal matches once the reader pauses typing: open the nodes that hold them, then let the map scroll.
   useEffect(() => {
     const t = setTimeout(() => {
+      // A search or filter that hides the selected change also drops the selection.
+      const st = store.get();
+      const sel = st.selected ? data.features.find((f) => f.id === st.selected) : undefined;
+      if (sel && !matches(sel, st, data)) store.set({ selected: null, focusKey: null });
       if (store.get().revealSkip) {
         store.set({ revealSkip: false });
         return;
