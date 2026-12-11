@@ -1,0 +1,129 @@
+# Java SE feature releases shown on the map.
+# status: released | upcoming. For upcoming releases `ga` is the planned month (day 01).
+# Source: https://openjdk.org/projects/jdk/<N>/ and release announcements.
+- id: 8
+  ga: 2014-03-18
+  lts: true
+  classFile: 52
+  status: released
+  highlights: "Lambdas, Stream API, java.time, Optional, default methods, Metaspace"
+- id: 9
+  ga: 2017-09-21
+  lts: false
+  classFile: 53
+  status: released
+  highlights: "Module system, jshell, G1 by default, List.of, CLDR by default, -Xlog"
+- id: 10
+  ga: 2018-03-20
+  lts: false
+  classFile: 54
+  status: released
+  highlights: "var, container awareness, AppCDS, six-month release cadence"
+- id: 11
+  ga: 2018-09-25
+  lts: true
+  classFile: 55
+  status: released
+  highlights: "HTTP Client, Java EE & CORBA removed, String API, JFR open-sourced, TLS 1.3"
+- id: 12
+  ga: 2019-03-19
+  lts: false
+  classFile: 56
+  status: released
+  highlights: "Switch expressions (preview), Shenandoah (experimental), default CDS archive"
+- id: 13
+  ga: 2019-09-17
+  lts: false
+  classFile: 57
+  status: released
+  highlights: "Text blocks (preview), new Socket API, dynamic CDS"
+- id: 14
+  ga: 2020-03-17
+  lts: false
+  classFile: 58
+  status: released
+  highlights: "Switch expressions final, helpful NPEs, CMS removed, JFR streaming"
+- id: 15
+  ga: 2020-09-15
+  lts: false
+  classFile: 59
+  status: released
+  highlights: "Text blocks final, hidden classes, Nashorn removed, ZGC/Shenandoah production"
+- id: 16
+  ga: 2021-03-16
+  lts: false
+  classFile: 60
+  status: released
+  highlights: "Records, pattern matching for instanceof, strong encapsulation by default, Stream.toList"
+- id: 17
+  ga: 2021-09-14
+  lts: true
+  classFile: 61
+  status: released
+  highlights: "Sealed classes, --illegal-access removed, new PRNGs, Security Manager deprecated"
+- id: 18
+  ga: 2022-03-22
+  lts: false
+  classFile: 62
+  status: released
+  highlights: "UTF-8 by default, jwebserver, @snippet, finalization deprecated for removal"
+- id: 19
+  ga: 2022-09-20
+  lts: false
+  classFile: 63
+  status: released
+  highlights: "Virtual threads (preview), record patterns (preview), RISC-V"
+- id: 20
+  ga: 2023-03-21
+  lts: false
+  classFile: 64
+  status: released
+  highlights: "Scoped values (incubator), Thread.stop throws UOE, CLDR 42"
+- id: 21
+  ga: 2023-09-19
+  lts: true
+  classFile: 65
+  status: released
+  highlights: "Virtual threads, pattern matching for switch, record patterns, sequenced collections, generational ZGC"
+- id: 22
+  ga: 2024-03-19
+  lts: false
+  classFile: 66
+  status: released
+  highlights: "FFM API final, unnamed variables, multi-file source launch"
+- id: 23
+  ga: 2024-09-17
+  lts: false
+  classFile: 67
+  status: released
+  highlights: "Markdown Javadoc, generational ZGC by default, annotation processing off by default, COMPAT removed"
+- id: 24
+  ga: 2025-03-18
+  lts: false
+  classFile: 68
+  status: released
+  highlights: "Stream gatherers, Class-File API, AOT cache, synchronized without pinning, Security Manager disabled"
+- id: 25
+  ga: 2025-09-16
+  lts: true
+  classFile: 69
+  status: released
+  highlights: "Scoped values, flexible constructor bodies, compact source files, module imports, compact object headers"
+- id: 26
+  ga: 2026-03-17
+  lts: false
+  classFile: 70
+  status: released
+  highlights: "Applet API removed, HTTP/3, AOT object caching, warnings on mutating final fields"
+- id: 27
+  ga: 2026-09-15
+  lts: false
+  classFile: 71
+  status: released
+  highlights: "G1 default in all environments, hybrid post-quantum key exchange for TLS 1.3"
+- id: 28
+  ga: 2027-03-01
+  lts: false
+  classFile: 72
+  status: upcoming
+  highlights: "Expected: first Valhalla features, Simple JSON API (incubator)"

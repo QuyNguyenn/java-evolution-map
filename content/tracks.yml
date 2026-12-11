@@ -1,0 +1,90 @@
+# Groups and tracks (rows of the metro map), in display order.
+# A track belongs to exactly one group. `project` names the OpenJDK project when there is one.
+groups:
+  - id: projects
+    title: "OpenJDK projects"
+    description: "Long-running projects; each release delivers one stage."
+  - id: principles
+    title: "Guiding principles"
+    description: "Directions spanning many releases – where most migration work comes from."
+  - id: continuous
+    title: "Continuous improvement"
+    description: "No named project; every release improves them."
+
+tracks:
+  - id: amber-syntax
+    group: projects
+    project: Amber
+    title: "Amber · Concise syntax"
+    why: "Reduce boilerplate so Java is less verbose than it was next to Kotlin/Scala."
+  - id: amber-data
+    group: projects
+    project: Amber
+    title: "Amber · Data-oriented"
+    why: "Records + sealed + pattern matching: data modelling checked by the compiler."
+  - id: amber-onramp
+    group: projects
+    project: Amber
+    title: "Amber · On-ramp"
+    why: "Start small like a script, grow into a full program."
+  - id: loom
+    group: projects
+    project: Loom
+    title: "Loom · Concurrency"
+    why: "OS threads are expensive, pushing servers to hard-to-write reactive code; virtual threads keep simple blocking code and still scale."
+  - id: panama
+    group: projects
+    project: Panama
+    title: "Panama · Native & SIMD"
+    why: "JNI is hard and unsafe; modern computation needs SIMD."
+  - id: valhalla
+    group: projects
+    project: Valhalla
+    title: "Valhalla · Value types"
+    why: "Object headers and pointers waste memory and cause cache misses."
+  - id: leyden
+    group: projects
+    project: "Leyden & Lilliput"
+    title: "Leyden · Startup & footprint"
+    why: "Cloud bills by memory and time; startup must be fast and footprint small."
+  - id: jigsaw
+    group: projects
+    project: Jigsaw
+    title: "Jigsaw · Modules"
+    why: "Monolithic rt.jar, classpath hell, abuse of internal APIs."
+  - id: integrity
+    group: principles
+    title: "Integrity by default"
+    why: "Libraries using JDK internals keep the JDK from optimising and evolving; rule-breaking operations must be explicitly allowed."
+  - id: cleanup
+    group: principles
+    title: "Legacy cleanup"
+    why: "Cut maintenance cost to focus on new features."
+  - id: defaults
+    group: principles
+    title: "Modern defaults"
+    why: "Consistent behaviour across platforms, following international standards."
+  - id: gc
+    group: continuous
+    title: "GC & Runtime"
+    why: "Bigger heaps, lower latency, good behaviour in containers."
+  - id: core-api
+    group: continuous
+    title: "Core API"
+    why: "Fill the gaps that Guava, Commons and OkHttp used to fill."
+  - id: tooling
+    group: continuous
+    title: "Tooling & Build"
+    why: "JDK tools and their effect on the build."
+  - id: security
+    group: continuous
+    title: "Security"
+    why: "New cryptographic standards, quantum-computing risk."
+  - id: observability
+    group: continuous
+    title: "Observability"
+    why: "Operating and diagnosing production applications."
+  - id: platform
+    group: continuous
+    title: "Platform & Release"
+    why: "How Java is released, licensed and ported."
