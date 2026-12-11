@@ -3,10 +3,10 @@ id: legacy-thread-methods
 title: "Unsafe Thread methods removed"
 short: "Thread.stop…"
 track: cleanup
-summary: "`destroy` and `stop(Throwable)` removed (11); `stop()` throws UOE (20); `suspend/resume` removed (23)."
+summary: "`destroy` and `stop(Throwable)` removed (11); `stop()`, `suspend()` and `resume()` throw UOE (20); `suspend/resume` removed (23)."
 stages:
   - { version: 11, status: removed, note: "Thread.destroy, stop(Throwable)" }
-  - { version: 20, status: behavior-change, note: "Thread.stop() throws UOE" }
+  - { version: 20, status: behavior-change, note: "stop(), suspend(), resume() throw UOE" }
   - { version: 23, status: removed, note: "suspend, resume, ThreadGroup.stop" }
 migration:
   impact: adjust

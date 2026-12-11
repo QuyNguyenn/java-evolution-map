@@ -6,8 +6,9 @@ track: core-api
 summary: "Values initialised lazily exactly once and treated by the JVM as constants – a replacement for double-checked locking. Still in preview."
 stages:
   - { version: 25, status: preview, jep: 502, note: "Stable Values" }
-  - { version: 26, status: preview, note: "renamed Lazy Constants" }
+  - { version: 26, status: preview, jep: 526, note: "renamed Lazy Constants" }
   - { version: 27, status: preview, jep: 531 }
+  - { version: 28, status: preview, jep: 547 }
 migration:
   impact: aware
   priority: low

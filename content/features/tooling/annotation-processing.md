@@ -5,7 +5,7 @@ short: "Annotation proc."
 track: tooling
 summary: "Processors found on the classpath (Lombok, MapStruct...) do not run unless configured explicitly."
 stages:
-  - { version: 21, status: behavior-change, note: "warning" }
+  - { version: 21, status: behavior-change, note: "javac prints a note" }
   - { version: 23, status: default-change }
 migration:
   impact: adjust

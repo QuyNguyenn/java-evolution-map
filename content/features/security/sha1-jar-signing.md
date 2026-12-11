@@ -12,6 +12,8 @@ migration:
   scope: build
   priority: low
   action: "Re-sign JARs with SHA-256 or stronger."
+backports:
+  - { release: "8u351", date: 2022-10-18 }
 ---
 
 ## Why

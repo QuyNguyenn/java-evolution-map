@@ -82,6 +82,11 @@ export function computeLayout(data: Dataset, collapsedTracks: ReadonlySet<string
     upcoming: v.status === 'upcoming',
     ga: v.ga,
   }));
+  // Keep columns at least one station apart: planned GA dates (day 01 of the month) can sit
+  // closer than six months to the previous release, which would make stations overlap.
+  for (let i = 1; i < columns.length; i++) {
+    columns[i].x = Math.max(columns[i].x, columns[i - 1].x + L.pillW + 6);
+  }
   const colX = new Map(columns.map((c) => [c.version, c.x]));
 
   const rows: Row[] = [];
@@ -161,5 +166,6 @@ export function computeLayout(data: Dataset, collapsedTracks: ReadonlySet<string
     y += laneH;
   }
 
-  return { width, height: y + 12, columns, rows, stations, links, backports, xOfDate };
+  const fullWidth = Math.max(width, columns[columns.length - 1].x + L.pillW);
+  return { width: fullWidth, height: y + 12, columns, rows, stations, links, backports, xOfDate };
 }
