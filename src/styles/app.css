@@ -1011,6 +1011,15 @@ svg .station circle.silent-mark {
   border-color: var(--warn-ink);
   font-weight: 600;
 }
+.hop-counts {
+  margin: var(--s-1) 0 0;
+  font-size: var(--fs-sm);
+}
+/* At Fit the backport marks have no label: draw them in ink so the lane does not look empty. */
+.bars .station.backport rect {
+  fill: var(--muted);
+  stroke: none;
+}
 .hop-note {
   margin: var(--s-2) 0 0;
   font-size: var(--fs-xs);
@@ -1198,6 +1207,8 @@ svg .station circle.silent-mark {
   overflow: hidden;
 }
 .zoom button {
+  flex: none;
+  white-space: nowrap;
   min-width: var(--control-h);
   padding: 0 10px;
   border: 0;
