@@ -49,7 +49,7 @@ export function ReadingGuide() {
         </svg>{' '}
         A ring on a station's corner marks a <b>behaviour or default change</b>: your code does not change, but what it
         does may. These are easy to miss when upgrading. A dashed outline marks a stage that is <b>expected</b> but not
-        yet confirmed.
+        yet confirmed. Deprecated and removed stations have <b>square corners</b>, so they stand out without colour.
       </p>
 
       <h4>Migration impact</h4>

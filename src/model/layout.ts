@@ -3,7 +3,8 @@
  * dates, y from track order and how many stations share a (track, version).
  * Adding a version or a feature therefore needs no layout change.
  */
-import { categoryOf, stageAt, versionsOf, type Category, isSilentChange } from './stages';
+import { plainTitle } from './hops';
+import { categoryOf, stageAt, versionsOf, type Category, isSilentChange, STATUS_LABEL } from './stages';
 import type { Dataset } from './types';
 
 export const L = {
@@ -231,7 +232,7 @@ export function computeLayout(
           category: categoryOf(st.status),
           tentative: f.stages.some((s) => s.version === v && s.tentative),
           label: f.short,
-          tooltip: `${f.title} · Java ${v} · ${st.status}${st.jep ? ` · JEP ${st.jep}` : ''}${st.note ? ` · ${st.note}` : ''}`,
+          tooltip: `${plainTitle(f)} · Java ${v} · ${STATUS_LABEL[st.status]}${st.jep ? ` · JEP ${st.jep}` : ''}${st.note ? ` · ${st.note}` : ''}`,
           dot: collapsed,
           silent: isSilentChange(st.status),
         });
@@ -268,4 +269,21 @@ export function computeLayout(
 
   const fullWidth = Math.max(width, columns[columns.length - 1].x + g.pillW);
   return { width: fullWidth, height: y + 12, columns, rows, stations, links, backports, breaks, xOfDate, geom: g };
+}
+
+/**
+ * Changes in reading order: line by line as drawn, and along each line by the time of its first
+ * station (then by lane). Used to step to the previous / next change.
+ */
+export function readingOrder(layout: MapLayout, keep: (featureId: string) => boolean = () => true): string[] {
+  const trackIndex = new Map(layout.rows.filter((r) => r.kind === 'track').map((r, i) => [r.id, i]));
+  const first = new Map<string, { t: number; x: number; y: number }>();
+  for (const s of layout.stations) {
+    const cur = first.get(s.featureId);
+    if (!cur || s.x < cur.x) first.set(s.featureId, { t: trackIndex.get(s.track) ?? 0, x: s.x, y: s.y });
+  }
+  return [...first.entries()]
+    .filter(([id]) => keep(id))
+    .sort(([, a], [, b]) => a.t - b.t || a.x - b.x || a.y - b.y)
+    .map(([id]) => id);
 }

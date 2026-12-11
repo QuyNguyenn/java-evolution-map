@@ -106,3 +106,27 @@ describe('zoomed layouts', () => {
     expect(computeLayout(data, new Set(), 0.75).geom.bars).toBe(false);
   });
 });
+
+describe('station text and reading order', () => {
+  const data = dataset();
+  const layout = computeLayout(data, new Set());
+
+  it('describes stations with status labels and plain titles', () => {
+    const clock = layout.stations.find((s) => s.featureId === 'clock-precision' && s.version === 15)!;
+    expect(clock.tooltip.startsWith('Higher-precision Instant.now() · Java 15 · Behaviour change')).toBe(true);
+    for (const s of layout.stations) {
+      expect(s.tooltip).not.toMatch(/`/);
+      expect(s.tooltip).not.toMatch(/ · (behavior-change|default-change|deprecated-for-removal) /);
+    }
+  });
+
+  it('steps along a line before moving to the next one', async () => {
+    const { readingOrder } = await import('../src/model/layout');
+    const order = readingOrder(layout);
+    const trackOf = (id: string) => data.features.find((f) => f.id === id)!.track;
+    const loom = order.filter((id) => trackOf(id) === trackOf('virtual-threads'));
+    const i = order.indexOf(loom[0]);
+    expect(order.slice(i, i + loom.length)).toEqual(loom);
+    expect(order.indexOf('virtual-threads')).toBeLessThan(order.indexOf('scoped-values'));
+  });
+});

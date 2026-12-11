@@ -1,16 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { isFiltering, matches } from '../model/filter';
 import { fitLabel } from '../model/labels';
-import { computeLayout, type Geometry, type MapLayout } from '../model/layout';
+import { computeLayout, readingOrder, type Geometry, type MapLayout } from '../model/layout';
 import { CATEGORIES, CATEGORY_LABEL } from '../model/stages';
 import { useStore, toggled, type Store, type Zoom } from '../state/store';
 import { selectFeature, useApp, type AppCtx } from './context';
 import { MapDetails } from './MapDetails';
+import { plainTitle } from '../model/hops';
 import { FiltersControl, MigrateToggle, SearchBox, useNarrow } from './Toolbar';
 
 /** Scroll the map so that a point of the layout sits near the top-left of the visible stations. */
-function scrollMapTo(el: HTMLElement | null, g: Geometry, x: number, y: number) {
-  el?.scrollTo({ left: Math.max(0, x - 360), top: Math.max(0, y - g.axisH - 90), behavior: 'smooth' });
+function scrollMapTo(el: HTMLElement | null, g: Geometry, x: number, y: number, behavior: ScrollBehavior = 'smooth') {
+  el?.scrollTo({ left: Math.max(0, x - 360), top: Math.max(0, y - g.axisH - 90), behavior });
 }
 
 /** Squeeze a pill label that would overflow its pill (font metrics differ per platform). */
@@ -29,7 +30,8 @@ function fitText(el: SVGTextElement | null, pillW: number) {
 let afterClose: (() => void) | null = null;
 
 export function openMapFull(store: Store) {
-  store.set({ mapFull: true });
+  // Full screen starts fresh: details open only for a station chosen there.
+  store.set({ mapFull: true, selected: null });
   if (location.hash !== '#map') history.pushState({ evolutionMap: true }, '', '#map');
 }
 
@@ -86,7 +88,9 @@ export function MetroMap() {
   // Zoom: the inline map is always 100 %; in full screen Fit fits every release into the width left.
   const base = useMemo(() => computeLayout(data, state.collapsedTracks), [data, state.collapsedTracks]);
   const labelsW = narrow ? 112 : 200;
-  const sideW = detailFeature && !narrow ? 400 : 0;
+  // At Fit on a small window the panel would keep the history from fitting: it then lies over the map.
+  const overlay = !!detailFeature && !narrow && state.zoom === 'fit' && (winW - 400 - labelsW - 24) / base.width < 0.33;
+  const sideW = detailFeature && !narrow && !overlay ? 400 : 0;
   const avail = winW - sideW - labelsW - 24;
   const fitScale = useMemo(() => {
     // Width is not quite proportional to the scale (pills keep a minimum gap), so refine twice.
@@ -140,7 +144,8 @@ export function MetroMap() {
     const hits = layout.stations.filter((st) => visible.has(st.featureId));
     if (!hits.length) return;
     const first = hits.reduce((a, b) => (b.x < a.x || (b.x === a.x && b.y < a.y) ? b : a));
-    scrollMapTo(bodyRef.current, g, first.x, first.y);
+    // Immediate, so that no other scroll can cut it short.
+    scrollMapTo(bodyRef.current, g, first.x, first.y, 'auto');
   }, [state.revealTick]);
 
   // Show a cue while part of the map lies beyond the right edge.
@@ -169,11 +174,11 @@ export function MetroMap() {
     wasFull.current = true;
     document.body.style.overflow = 'hidden';
     sectionRef.current?.querySelector<HTMLElement>('.map-bar .bar-close')?.focus();
-    const order = [
-      ...new Set([...layout.stations].sort((a, b) => a.x - b.x || a.y - b.y).map((s) => s.featureId)),
-    ].filter((id) => !filtering || visible.has(id));
+    const order = readingOrder(layout, (id) => !filtering || visible.has(id));
     const onKey = (e: KeyboardEvent) => {
-      const typing = (e.target as HTMLElement).matches?.('input, textarea');
+      // Typing, or moving between stations (the map handles its own arrows): leave the keys alone.
+      const typing =
+        (e.target as Element).matches?.('input, textarea') || !!(e.target as Element).closest?.('.station');
       if (e.key === 'Escape') {
         e.preventDefault();
         closeMapFull(store);
@@ -398,36 +403,51 @@ export function MetroMap() {
                 </g>
               )}
             </svg>
-            <div class="map-labels" style={{ height: `${layout.height - g.axisH}px` }}>
-              {layout.rows.map((r) =>
-                r.kind === 'track' ? (
-                  <button
-                    key={r.id}
-                    class={`row-label track ${r.collapsed ? 'collapsed' : ''}`}
-                    style={{ top: `${r.y - g.axisH}px`, height: `${r.h}px` }}
-                    title={data.tracks.find((t) => t.id === r.id)?.why}
-                    onClick={() => store.set((s) => ({ collapsedTracks: toggled(s.collapsedTracks, r.id) }))}
-                  >
-                    <span class="caret">{r.collapsed ? '▸' : '▾'}</span> {r.title}
-                  </button>
-                ) : (
-                  <div
-                    key={r.id}
-                    class={`row-label ${r.kind}`}
-                    style={{ top: `${r.y - g.axisH}px`, height: `${r.h}px` }}
-                  >
-                    {r.title}
-                  </div>
-                ),
-              )}
-            </div>
+            {/* Stations come before the line names in the DOM, so Tab reaches the map first; the grid places them. */}
             <svg
               class="map-stations"
               width={layout.width}
               height={layout.height - g.axisH}
               viewBox={`0 ${g.axisH} ${layout.width} ${layout.height - g.axisH}`}
-              role="img"
-              aria-label="Metro map of Java releases"
+              role="group"
+              aria-label="Map stations – Tab here, arrow keys to move, Enter to open"
+              tabIndex={0}
+              onFocus={(e) => {
+                if (e.target !== e.currentTarget) return;
+                // Enter the map at the selected station, else at the first one in view.
+                const svg = e.currentTarget as SVGSVGElement;
+                const body = bodyRef.current!.getBoundingClientRect();
+                const all = [...svg.querySelectorAll<SVGGElement>('.station')];
+                const pick =
+                  all.find((el) => el.classList.contains('selected')) ??
+                  all.find((el) => {
+                    const r = el.getBoundingClientRect();
+                    return (
+                      r.left >= body.left + labelsW &&
+                      r.right <= body.right &&
+                      r.top >= body.top &&
+                      r.bottom <= body.bottom
+                    );
+                  }) ??
+                  all[0];
+                pick?.focus();
+              }}
+              onKeyDown={(e) => {
+                const keys = ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'];
+                if (!keys.includes(e.key)) return;
+                const all = [...(e.currentTarget as SVGSVGElement).querySelectorAll<SVGGElement>('.station')];
+                const i = all.indexOf((e.target as Element).closest('.station') as SVGGElement);
+                const next =
+                  e.key === 'Home'
+                    ? 0
+                    : e.key === 'End'
+                      ? all.length - 1
+                      : i + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1);
+                if (next < 0 || next >= all.length) return;
+                e.preventDefault();
+                e.stopPropagation();
+                all[next].focus();
+              }}
             >
               {layout.columns.map((c) =>
                 c.lts ? (
@@ -480,7 +500,6 @@ export function MetroMap() {
                   ctx={ctx}
                   s={s}
                   g={g}
-                  full={full}
                   cls={`station cat-${s.category} ${s.tentative ? 'tentative' : ''} ${s.featureId === selected ? 'selected' : ''} ${related.has(s.featureId) ? 'related' : ''}`}
                   opacity={dim(s.featureId)}
                   text={label(s.label)}
@@ -495,8 +514,16 @@ export function MetroMap() {
                     key={`bp${b.featureId}${b.release}`}
                     class={`station backport ${b.featureId === selected ? 'selected' : ''}`}
                     opacity={dim(b.featureId)}
+                    tabIndex={-1}
+                    role="button"
+                    aria-label={`${f ? plainTitle(f) : ''} → ${b.release} (${b.date})`}
                     onClick={() => selectFeature(ctx, b.featureId)}
-                    onMouseEnter={() => showTip(b.x, b.y, `${f?.title} → ${b.release} (${b.date})`)}
+                    onKeyDown={(e) =>
+                      (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), selectFeature(ctx, b.featureId))
+                    }
+                    onFocus={() => showTip(b.x, b.y, `${f ? plainTitle(f) : ''} → ${b.release} (${b.date})`)}
+                    onBlur={() => setTip(null)}
+                    onMouseEnter={() => showTip(b.x, b.y, `${f ? plainTitle(f) : ''} → ${b.release} (${b.date})`)}
                     onMouseLeave={() => setTip(null)}
                   >
                     <title>{`${f?.title} → ${b.release} (${b.date})`}</title>
@@ -516,6 +543,29 @@ export function MetroMap() {
                 );
               })}
             </svg>
+            <div class="map-labels" style={{ height: `${layout.height - g.axisH}px` }}>
+              {layout.rows.map((r) =>
+                r.kind === 'track' ? (
+                  <button
+                    key={r.id}
+                    class={`row-label track ${r.collapsed ? 'collapsed' : ''}`}
+                    style={{ top: `${r.y - g.axisH}px`, height: `${r.h}px` }}
+                    title={data.tracks.find((t) => t.id === r.id)?.why}
+                    onClick={() => store.set((s) => ({ collapsedTracks: toggled(s.collapsedTracks, r.id) }))}
+                  >
+                    <span class="caret">{r.collapsed ? '▸' : '▾'}</span> {r.title}
+                  </button>
+                ) : (
+                  <div
+                    key={r.id}
+                    class={`row-label ${r.kind}`}
+                    style={{ top: `${r.y - g.axisH}px`, height: `${r.h}px` }}
+                  >
+                    {r.title}
+                  </div>
+                ),
+              )}
+            </div>
           </div>
           {tip && (
             <div class="map-tip" role="tooltip" style={{ left: `${tip.x}px`, top: `${tip.y}px` }}>
@@ -533,6 +583,7 @@ export function MetroMap() {
             f={detailFeature}
             onClose={() => store.set({ selected: null })}
             onOpenInList={() => closeMapFull(store, () => selectFeature(ctx, detailFeature.id))}
+            overlay={overlay}
           />
         )}
       </div>
@@ -550,7 +601,6 @@ interface StationProps {
   ctx: AppCtx;
   s: MapLayout['stations'][number];
   g: Geometry;
-  full: boolean;
   cls: string;
   opacity: number;
   text: string;
@@ -558,26 +608,21 @@ interface StationProps {
   onTipEnd: () => void;
 }
 
-/** One station: a named pill, or a bar when zoomed out. Focusable in full screen. */
-function Station({ ctx, s, g, full, cls, opacity, text, onTip, onTipEnd }: StationProps) {
+/** One station: a named pill, or a bar when zoomed out. Reached with the arrow keys (roving focus). */
+function Station({ ctx, s, g, cls, opacity, text, onTip, onTipEnd }: StationProps) {
   const select = () => selectFeature(ctx, s.featureId, s.version);
-  const focusable = full
-    ? {
-        tabIndex: 0,
-        role: 'button' as const,
-        'aria-label': s.tooltip,
-        onKeyDown: (e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), select()),
-        onFocus: () => onTip(s.x, s.y, s.tooltip),
-        onBlur: onTipEnd,
-      }
-    : {};
   const common = {
     class: cls,
     opacity,
+    tabIndex: -1,
+    role: 'button' as const,
+    'aria-label': s.tooltip,
     onClick: select,
+    onKeyDown: (e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), select()),
+    onFocus: () => onTip(s.x, s.y, s.tooltip),
+    onBlur: onTipEnd,
     onMouseEnter: () => onTip(s.x, s.y, s.tooltip),
     onMouseLeave: onTipEnd,
-    ...focusable,
   };
   if (s.dot) {
     return (
@@ -593,7 +638,14 @@ function Station({ ctx, s, g, full, cls, opacity, text, onTip, onTipEnd }: Stati
   return (
     <g {...common}>
       <title>{s.tooltip}</title>
-      <rect x={left} y={top} width={g.pillW} height={g.pillH} rx={g.pillH / 2} />
+      {/* Deprecated / removed stations have square corners: a cue that does not rely on colour. */}
+      <rect
+        x={left}
+        y={top}
+        width={g.pillW}
+        height={g.pillH}
+        rx={s.category === 'removal' ? (g.bars ? 1.5 : 3) : g.pillH / 2}
+      />
       {!g.bars && (
         <text x={s.x} y={s.y + 4} ref={(el) => fitText(el, g.pillW)}>
           {text}

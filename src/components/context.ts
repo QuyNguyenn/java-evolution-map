@@ -3,6 +3,7 @@ import { useContext } from 'preact/hooks';
 import type { Dataset } from '../model/types';
 import type { Store } from '../state/store';
 import { toggled } from '../state/store';
+import { hopsOf } from '../model/hops';
 
 export interface AppCtx {
   data: Dataset;
@@ -31,12 +32,33 @@ export function selectFeature(ctx: AppCtx, featureId: string, version?: number) 
   const v = version ?? f.stages[f.stages.length - 1].version;
   store.set((s) => {
     let open = new Set(s.open);
+    let focusKey: string;
+    let migrateOnly = s.migrateOnly;
+    // Migration view: go to the hop that holds the chosen release (else the first hop holding the change).
+    const hops = s.view === 'version' && s.migrateOnly ? hopsOf(data.versions, data.features) : [];
+    const inHops = hops.filter((h) => h.adjust.some((e) => e.feature.id === f.id));
+    const hop =
+      inHops.find((h) => h.adjust.find((e) => e.feature.id === f.id)!.at.includes(v)) ?? inHops[0] ?? undefined;
     if (s.view === 'track') {
-      open = toggled(toggled(toggled(open, `g:${track.group}`, true), `t:${track.id}`, true), `f:${f.id}`, true);
+      focusKey = `f:${f.id}`;
+      open = toggled(toggled(toggled(open, `g:${track.group}`, true), `t:${track.id}`, true), focusKey, true);
+    } else if (hop) {
+      focusKey = `hf:${hop.key}:${f.id}`;
+      open = toggled(toggled(open, hop.key, true), focusKey, true);
     } else {
-      open = toggled(toggled(open, `v:${v}`, true), `vf:${v}:${f.id}`, true);
+      // Not an adjustment (e.g. a "You gain" chip): it lives in the plain release view.
+      migrateOnly = false;
+      focusKey = `vf:${v}:${f.id}`;
+      open = toggled(toggled(open, `v:${v}`, true), focusKey, true);
     }
-    return { open, selected: f.id, focusTick: s.focusTick + 1 };
+    return {
+      open,
+      selected: f.id,
+      focusKey,
+      migrateOnly,
+      focusTick: s.focusTick + 1,
+      revealSkip: migrateOnly !== s.migrateOnly,
+    };
   });
   history.replaceState(null, '', `#${f.id}`);
 }

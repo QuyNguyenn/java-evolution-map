@@ -136,13 +136,18 @@ function HopSummary({ from, to }: { from: number; to: number }) {
   const fixes = all
     .filter((f) => f.migration.impact === 'adjust' && (f.migration.at ?? []).some(inHop))
     .sort(byPriority);
+  // The release inside this hop to go to: where the adjustment is due, else where it became final.
+  const versionIn = (f: Feature) =>
+    (f.migration.at ?? []).find(inHop) ??
+    f.stages.find((s) => inHop(s.version) && s.status === 'final')?.version ??
+    f.stages.find((s) => inHop(s.version))?.version;
   const chip = (f: Feature, prio?: boolean) => (
     <button
       key={f.id}
       class={`link-chip ${prio ? `prio-${f.migration.priority}` : ''}`}
       title={f.summary}
       aria-label={prio ? `${plainTitle(f)}, ${f.migration.priority} priority` : plainTitle(f)}
-      onClick={() => selectFeature(ctx, f.id)}
+      onClick={() => selectFeature(ctx, f.id, versionIn(f))}
     >
       {prio && f.migration.priority === 'high' && <span class="prio-mark">!</span>}
       {plainTitle(f)}

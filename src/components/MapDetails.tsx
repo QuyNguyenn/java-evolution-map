@@ -7,10 +7,12 @@ interface Props {
   f: Feature;
   onClose: () => void;
   onOpenInList: () => void;
+  /** Lie over the map instead of beside it (Fit on a small window). */
+  overlay?: boolean;
 }
 
 /** A change's details beside the full-screen map (a bottom sheet on phones). */
-export function MapDetails({ f, onClose, onOpenInList }: Props) {
+export function MapDetails({ f, onClose, onOpenInList, overlay }: Props) {
   const { data } = useApp();
   const [expanded, setExpanded] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -24,7 +26,7 @@ export function MapDetails({ f, onClose, onOpenInList }: Props) {
     );
   };
   return (
-    <aside class={`map-details ${expanded ? 'expanded' : ''}`} aria-label="Change details">
+    <aside class={`map-details ${expanded ? 'expanded' : ''} ${overlay ? 'overlay' : ''}`} aria-label="Change details">
       <button
         class="sheet-handle"
         aria-label={expanded ? 'Show less' : 'Show more'}
