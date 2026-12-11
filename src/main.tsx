@@ -1,6 +1,7 @@
 import { render } from 'preact';
 import { App } from './components/App';
 import { Ctx, selectFeature } from './components/context';
+import { watchMapHistory } from './components/MetroMap';
 import type { Dataset } from './model/types';
 import { createStore } from './state/store';
 import './styles/app.css';
@@ -18,6 +19,8 @@ const store = createStore({
   selected: null,
   focusTick: 0,
   revealTick: 0,
+  mapFull: location.hash === '#map',
+  zoom: 1,
 });
 
 const ctx = { data, store };
@@ -35,3 +38,4 @@ const fromHash = () => {
 };
 setTimeout(fromHash, 50);
 window.addEventListener('hashchange', fromHash);
+watchMapHistory(store);

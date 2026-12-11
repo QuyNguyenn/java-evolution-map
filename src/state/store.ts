@@ -6,6 +6,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Category } from '../model/stages';
 
 export type ViewMode = 'track' | 'version';
+export type Zoom = 'fit' | 0.5 | 0.75 | 1;
 
 export interface UiState {
   view: ViewMode;
@@ -21,6 +22,10 @@ export interface UiState {
   focusTick: number;
   /** Bumped after a filter change has opened the matching nodes, so the map can scroll to the first match. */
   revealTick: number;
+  /** The map is open over the whole window. */
+  mapFull: boolean;
+  /** Zoom of the full-screen map: 'fit' or a scale (0.5, 0.75, 1). The inline map is always 100 %. */
+  zoom: Zoom;
 }
 
 type Listener = () => void;

@@ -76,3 +76,33 @@ describe('time axis', () => {
     expect([...xs].sort((a, b) => a - b)).toEqual(xs);
   });
 });
+
+describe('zoomed layouts', () => {
+  const data = dataset();
+  const full = computeLayout(data, new Set());
+
+  it('never overlaps two pills at 50 %', () => {
+    const half = computeLayout(data, new Set(), 0.5);
+    const byY = new Map<number, number[]>();
+    for (const s of half.stations) byY.set(s.y, [...(byY.get(s.y) ?? []), s.x]);
+    for (const xs of byY.values()) {
+      xs.sort((a, b) => a - b);
+      for (let i = 1; i < xs.length; i++) expect(xs[i] - xs[i - 1]).toBeGreaterThanOrEqual(half.geom.pillW);
+    }
+  });
+
+  it('shrinks width with the scale and shortens labels below 100 %', () => {
+    const z = computeLayout(data, new Set(), 0.75);
+    expect(z.width).toBeLessThan(full.width * 0.8);
+    expect(z.geom.labelChars).toBeLessThan(16);
+    expect(full.geom.labelChars).toBe(Infinity);
+  });
+
+  it('draws bars, with a shorter axis and rows, when asked (Fit)', () => {
+    const fit = computeLayout(data, new Set(), 0.4, true);
+    expect(fit.geom.bars).toBe(true);
+    expect(fit.geom.axisH).toBeLessThan(full.geom.axisH);
+    expect(fit.height).toBeLessThan(full.height * 0.7);
+    expect(computeLayout(data, new Set(), 0.75).geom.bars).toBe(false);
+  });
+});

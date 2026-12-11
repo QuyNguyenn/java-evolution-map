@@ -23,6 +23,11 @@ export function selectFeature(ctx: AppCtx, featureId: string, version?: number) 
   const f = data.features.find((x) => x.id === featureId);
   if (!f) return;
   const track = data.tracks.find((t) => t.id === f.track)!;
+  // In the full-screen map the details open beside the map: no list, hash or scroll changes behind it.
+  if (store.get().mapFull) {
+    store.set({ selected: f.id });
+    return;
+  }
   const v = version ?? f.stages[f.stages.length - 1].version;
   store.set((s) => {
     let open = new Set(s.open);
