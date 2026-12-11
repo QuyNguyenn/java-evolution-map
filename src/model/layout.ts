@@ -1,0 +1,165 @@
+/**
+ * Pure layout of the metro map. Nothing here is hand-placed: x comes from GA
+ * dates, y from track order and how many stations share a (track, version).
+ * Adding a version or a feature therefore needs no layout change.
+ */
+import { categoryOf, stageAt, versionsOf, type Category } from './stages';
+import type { Dataset } from './types';
+
+export const L = {
+  pxPerMonth: 16,
+  axisH: 52,
+  pillW: 90,
+  pillH: 18,
+  pillGap: 4,
+  rowPad: 9,
+  collapsedH: 26,
+  groupGapH: 26,
+  lanePad: 14,
+} as const;
+
+export interface Column {
+  version: number;
+  x: number;
+  lts: boolean;
+  upcoming: boolean;
+  ga: string;
+}
+export interface Row {
+  kind: 'group' | 'track' | 'backports';
+  id: string;
+  title: string;
+  y: number;
+  h: number;
+  collapsed?: boolean;
+}
+export interface Station {
+  featureId: string;
+  version: number;
+  track: string;
+  x: number; // centre
+  y: number; // centre
+  category: Category;
+  tentative: boolean;
+  label: string;
+  tooltip: string;
+  dot: boolean;
+}
+export interface Link {
+  featureId: string;
+  points: [number, number][];
+}
+export interface BackportMark {
+  featureId: string;
+  release: string;
+  date: string;
+  x: number;
+  y: number;
+}
+export interface MapLayout {
+  width: number;
+  height: number;
+  columns: Column[];
+  rows: Row[];
+  stations: Station[];
+  links: Link[];
+  backports: BackportMark[];
+  xOfDate: (iso: string) => number;
+}
+
+const MONTH_MS = 1000 * 60 * 60 * 24 * 30.4375;
+
+export function computeLayout(data: Dataset, collapsedTracks: ReadonlySet<string>): MapLayout {
+  const versions = [...data.versions].sort((a, b) => a.id - b.id);
+  const start = Date.parse(versions[0].ga) - 4 * MONTH_MS;
+  const end = Date.parse(versions[versions.length - 1].ga) + 5 * MONTH_MS;
+  const xOfDate = (iso: string) => Math.round(((Date.parse(iso) - start) / MONTH_MS) * L.pxPerMonth);
+  const width = xOfDate(new Date(end).toISOString().slice(0, 10));
+  const columns: Column[] = versions.map((v) => ({
+    version: v.id,
+    x: xOfDate(v.ga),
+    lts: v.lts,
+    upcoming: v.status === 'upcoming',
+    ga: v.ga,
+  }));
+  const colX = new Map(columns.map((c) => [c.version, c.x]));
+
+  const rows: Row[] = [];
+  const stations: Station[] = [];
+  const links: Link[] = [];
+  let y = L.axisH;
+
+  for (const group of data.groups) {
+    rows.push({ kind: 'group', id: group.id, title: group.title, y, h: L.groupGapH });
+    y += L.groupGapH;
+    for (const track of data.tracks.filter((t) => t.group === group.id)) {
+      const collapsed = collapsedTracks.has(track.id);
+      const features = data.features.filter((f) => f.track === track.id);
+      // Each feature keeps ONE lane across all its versions (so its stages read as a straight line).
+      // Lanes are packed greedily by horizontal extent, like interval scheduling.
+      const laneEnds: number[] = [];
+      const placed: { f: (typeof features)[number]; v: number; slot: number }[] = [];
+      const byStart = [...features].sort((a, b) => versionsOf(a)[0] - versionsOf(b)[0]);
+      for (const f of byStart) {
+        const vs = versionsOf(f);
+        const left = colX.get(vs[0])! - L.pillW / 2;
+        const right = colX.get(vs[vs.length - 1])! + L.pillW / 2;
+        let slot = laneEnds.findIndex((end) => end + 6 <= left);
+        if (slot === -1) slot = laneEnds.length;
+        laneEnds[slot] = right;
+        for (const v of vs) placed.push({ f, v, slot });
+      }
+      const depth = Math.max(1, laneEnds.length);
+      const h = collapsed ? L.collapsedH : depth * (L.pillH + L.pillGap) - L.pillGap + 2 * L.rowPad;
+      rows.push({ kind: 'track', id: track.id, title: track.title, y, h, collapsed });
+
+      const centres = new Map<string, [number, number][]>();
+      for (const { f, v, slot } of placed) {
+        const st = stageAt(f, v)!;
+        const cx = colX.get(v)!;
+        const cy = collapsed ? y + h / 2 : y + L.rowPad + slot * (L.pillH + L.pillGap) + L.pillH / 2;
+        stations.push({
+          featureId: f.id,
+          version: v,
+          track: track.id,
+          x: cx,
+          y: cy,
+          category: categoryOf(st.status),
+          tentative: f.stages.some((s) => s.version === v && s.tentative),
+          label: f.short,
+          tooltip: `${f.title} · Java ${v} · ${st.status}${st.jep ? ` · JEP ${st.jep}` : ''}${st.note ? ` · ${st.note}` : ''}`,
+          dot: collapsed,
+        });
+        const list = centres.get(f.id) ?? [];
+        list.push([cx, cy]);
+        centres.set(f.id, list);
+      }
+      for (const [featureId, pts] of centres) if (pts.length > 1) links.push({ featureId, points: pts });
+      y += h;
+    }
+  }
+
+  // Java 8 update lane: features back-ported to 8uXX, placed at the update's date.
+  const marks = data.features.flatMap((f) => (f.backports ?? []).map((b) => ({ f, b })));
+  const backports: BackportMark[] = [];
+  if (marks.length) {
+    rows.push({ kind: 'group', id: 'updates', title: 'Bản update Java 8', y, h: L.groupGapH });
+    y += L.groupGapH;
+    const laneH = 2 * (L.pillH + L.pillGap) + 2 * L.lanePad;
+    rows.push({ kind: 'backports', id: 'java8-updates', title: 'Backport về Java 8', y, h: laneH });
+    marks
+      .sort((a, b) => a.b.date.localeCompare(b.b.date))
+      .forEach(({ f, b }, i) => {
+        backports.push({
+          featureId: f.id,
+          release: b.release,
+          date: b.date,
+          x: xOfDate(b.date),
+          y: y + L.lanePad + (i % 2) * (L.pillH + L.pillGap) + L.pillH / 2,
+        });
+      });
+    y += laneH;
+  }
+
+  return { width, height: y + 12, columns, rows, stations, links, backports, xOfDate };
+}

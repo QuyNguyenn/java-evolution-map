@@ -1,0 +1,24 @@
+schema: spec-driven
+
+context: |
+  java-evolution-map: single-page interactive map of Java changes (Java 8 → latest), built from content/ into one
+  self-contained HTML file plus an Excel checklist. The owner manages at a high level and approves proposals;
+  agents implement. Read AGENTS.md first.
+  Content is in Vietnamese with English technical terms; artifacts (proposal, design, tasks) may be in English or
+  Vietnamese, but feature content must follow docs/conventions/content-style.md.
+  Facts (versions, JEP numbers, dates) must come from openjdk.org or release notes – never guessed.
+  Adding releases or features is content-only and must not require UI or layout code changes.
+
+rules:
+  proposal:
+    - State whether the change is content-only (skip_specs true) or changes behaviour/model.
+    - For a new Java release, include a table classifying every JEP (new stage / new feature / ignored, with reason).
+    - Call out every item with migration impact adjust.
+  tasks:
+    - One checkbox per feature file created or edited, each verified by npm run validate.
+    - Last group verifies npm run check and openspec validate --all --strict.
+
+operations:
+  archive:
+    guidance:
+      - Archive in the same PR as the implementation, after npm run check passes.

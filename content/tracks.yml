@@ -1,0 +1,90 @@
+# Groups and tracks (rows of the metro map), in display order.
+# A track belongs to exactly one group. `project` names the OpenJDK project when there is one.
+groups:
+  - id: projects
+    title: "Dự án OpenJDK"
+    description: "Các dự án dài hạn; mỗi phiên bản giao một giai đoạn."
+  - id: principles
+    title: "Nguyên tắc định hướng"
+    description: "Thay đổi xuyên suốt nhiều phiên bản – nơi phát sinh việc phải sửa khi migrate."
+  - id: continuous
+    title: "Cải tiến liên tục"
+    description: "Không thuộc dự án lớn; mỗi bản đều cải thiện."
+
+tracks:
+  - id: amber-syntax
+    group: projects
+    project: Amber
+    title: "Amber · Cú pháp gọn"
+    why: "Giảm boilerplate để Java bớt dài dòng so với Kotlin/Scala."
+  - id: amber-data
+    group: projects
+    project: Amber
+    title: "Amber · Data-oriented"
+    why: "Records + sealed + pattern matching: mô hình hóa dữ liệu được compiler kiểm tra."
+  - id: amber-onramp
+    group: projects
+    project: Amber
+    title: "Amber · On-ramp"
+    why: "Bắt đầu nhỏ như script, lớn dần thành chương trình đầy đủ."
+  - id: loom
+    group: projects
+    project: Loom
+    title: "Loom · Concurrency"
+    why: "OS thread đắt khiến server phải dùng reactive khó viết; virtual thread giữ code blocking đơn giản mà vẫn scale."
+  - id: panama
+    group: projects
+    project: Panama
+    title: "Panama · Native & SIMD"
+    why: "JNI khó và thiếu an toàn; tính toán hiện đại cần SIMD."
+  - id: valhalla
+    group: projects
+    project: Valhalla
+    title: "Valhalla · Value types"
+    why: "Object có header và con trỏ gây tốn bộ nhớ và cache miss."
+  - id: leyden
+    group: projects
+    project: "Leyden & Lilliput"
+    title: "Leyden · Startup & footprint"
+    why: "Cloud tính tiền theo RAM và thời gian; cần khởi động nhanh, ít bộ nhớ."
+  - id: jigsaw
+    group: projects
+    project: Jigsaw
+    title: "Jigsaw · Modules"
+    why: "rt.jar nguyên khối, classpath hell, lạm dụng API nội bộ."
+  - id: integrity
+    group: principles
+    title: "Integrity by default"
+    why: "Thư viện dùng nội bộ JDK khiến JDK khó tối ưu và khó thay đổi; thao tác vượt rào phải được cho phép tường minh."
+  - id: cleanup
+    group: principles
+    title: "Dọn dẹp di sản"
+    why: "Giảm chi phí bảo trì để tập trung vào tính năng mới."
+  - id: defaults
+    group: principles
+    title: "Mặc định hiện đại"
+    why: "Thống nhất hành vi giữa các nền tảng, theo chuẩn quốc tế."
+  - id: gc
+    group: continuous
+    title: "GC & Runtime"
+    why: "Heap lớn hơn, latency thấp hơn, chạy tốt trong container."
+  - id: core-api
+    group: continuous
+    title: "Core API"
+    why: "Lấp chỗ trống mà Guava, Commons, OkHttp từng phải lấp."
+  - id: tooling
+    group: continuous
+    title: "Tooling & Build"
+    why: "Công cụ JDK và tác động lên quy trình build."
+  - id: security
+    group: continuous
+    title: "Security"
+    why: "Chuẩn mật mã mới, rủi ro máy tính lượng tử."
+  - id: observability
+    group: continuous
+    title: "Observability"
+    why: "Vận hành và chẩn đoán ứng dụng production."
+  - id: platform
+    group: continuous
+    title: "Platform & Release"
+    why: "Cách Java được phát hành, cấp phép và hỗ trợ nền tảng."

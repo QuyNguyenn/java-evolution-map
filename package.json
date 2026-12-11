@@ -1,0 +1,53 @@
+{
+  "name": "java-evolution-map",
+  "version": "0.1.0",
+  "description": "Interactive map of Java changes from Java 8 to 25 (and beyond), organised by OpenJDK project and release.",
+  "scripts": {
+    "validate": "tsx scripts/validate.ts",
+    "coverage": "tsx scripts/validate.ts --coverage",
+    "build": "tsx scripts/build.ts && tsx scripts/excel.ts",
+    "build:site": "tsx scripts/build.ts",
+    "build:excel": "tsx scripts/excel.ts",
+    "new-feature": "tsx scripts/new-feature.ts",
+    "typecheck": "tsc -p .",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "check": "npm run validate && npm run typecheck && npm run lint && npm run test && npm run build",
+    "openspec": "openspec"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QuyNguyenn/java-evolution-map.git"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/QuyNguyenn/java-evolution-map/issues"
+  },
+  "homepage": "https://github.com/QuyNguyenn/java-evolution-map#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@fission-ai/openspec": "^2.3.0",
+    "@types/node": "^26.6.12",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "exceljs": "^4.4.0",
+    "gray-matter": "^4.0.3",
+    "highlight.js": "^11.12.0",
+    "marked": "^18.4.1",
+    "preact": "^10.29.8",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  }
+}

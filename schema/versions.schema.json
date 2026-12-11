@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "content/versions.yml",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "ga", "lts", "classFile", "status", "highlights"],
+    "properties": {
+      "id": { "type": "integer", "minimum": 8 },
+      "ga": { "type": "string", "format": "date" },
+      "lts": { "type": "boolean" },
+      "classFile": { "type": "integer", "minimum": 52 },
+      "status": { "enum": ["released", "upcoming"] },
+      "highlights": { "type": "string", "minLength": 5, "maxLength": 160 }
+    }
+  }
+}
