@@ -1,14 +1,17 @@
 import { useEffect } from 'preact/hooks';
 import { isFiltering, revealKeys } from '../model/filter';
 import { useStore } from '../state/store';
-import { useApp } from './context';
+import { focusSearch, showMap, startMigration, useApp } from './context';
+import { ReadingGuide } from './ReadingGuide';
+import { releaseStatus } from '../model/releases';
 import { MetroMap } from './MetroMap';
 import { Toolbar } from './Toolbar';
 import { TrackView } from './TrackView';
 import { VersionView } from './VersionView';
 
 export function App() {
-  const { data, store } = useApp();
+  const ctx = useApp();
+  const { data, store } = ctx;
   const view = useStore(store, (s) => s.view);
   const filters = useStore(store, (s) => [s.query, s.hiddenGroups, s.hiddenCategories, s.migrateOnly, s.view] as const);
   // Reveal matches once the reader pauses typing: open the nodes that hold them, then let the map scroll.
@@ -23,39 +26,43 @@ export function App() {
   const adjust = data.features.filter((f) => f.migration.impact === 'adjust').length;
   const lts = data.versions.filter((v) => v.lts);
   const lastLts = lts[lts.length - 1].id;
-  const after = data.versions.filter((v) => v.id > lastLts).map((v) => v.id);
+  const { lastReleased, planned } = releaseStatus(data.versions, data.builtAt);
 
   return (
     <main>
       <header class="page-header">
-        <h1>Java 8 → 25: evolution map</h1>
+        <h1>
+          Java {lts[0].id} → {lastLts}: evolution map
+        </h1>
         <p class="lead">
-          {total} changes from Java {lts[0].id} to {lastLts}
-          {after.length > 0 && ` (plus direction for ${after[0]}–${after[after.length - 1]})`}, organised by{' '}
-          <b>OpenJDK project</b>, <b>guiding principle</b> and <b>continuous improvement</b>. Each line is a project;
-          each station is one stage in one release. {adjust} changes marked <span class="impact">⚠</span> need
-          adjustment when migrating.
+          {total} changes from Java {lts[0].id} to {lastLts}, the latest LTS, covering releases up to Java{' '}
+          {lastReleased}
+          {planned.length > 0 && ` (Java ${planned.join(', ')} planned)`}. Organised by <b>OpenJDK project</b>,{' '}
+          <b>guiding principle</b> and <b>continuous improvement</b>: each line is a project, each station one stage in
+          one release.{' '}
+          <button class="link-btn" onClick={() => startMigration(ctx)}>
+            {adjust} changes marked <span class="impact">⚠</span> need adjustment when migrating
+          </button>
+          .
         </p>
+        <nav class="start-here" aria-label="Start here">
+          <span class="start-label">Start here</span>
+          <button onClick={() => startMigration(ctx)}>
+            <b>Migrating from Java {lts[0].id}</b>
+            <span>Only what you must change, LTS by LTS</span>
+          </button>
+          <button onClick={showMap}>
+            <b>What's new in Java</b>
+            <span>Projects and changes over time</span>
+          </button>
+          <button onClick={focusSearch}>
+            <b>Look something up</b>
+            <span>Search by name, JEP or keyword</span>
+          </button>
+        </nav>
         <details class="howto">
           <summary>How to read this map</summary>
-          <ul>
-            <li>
-              The horizontal axis is real time: the 3.5-year gap between 8 and 9 is why Java moved to a six-month
-              release cadence.
-            </li>
-            <li>
-              A large feature passes through several stations: incubator → preview (several rounds) → final. Stations of
-              the same feature are joined by a thin line.
-            </li>
-            <li>
-              The "Backported to Java 8" lane shows changes already shipped in 8uXXX updates – a project's real baseline
-              is its specific Java 8 update.
-            </li>
-            <li>
-              Below the map: browse by project (read across) or by release (read down). Each LTS release summarises its
-              hop: what you gain and what you must fix.
-            </li>
-          </ul>
+          <ReadingGuide />
         </details>
       </header>
       <Toolbar />
