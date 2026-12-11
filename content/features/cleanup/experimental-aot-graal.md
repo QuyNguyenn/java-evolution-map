@@ -1,7 +1,7 @@
 ---
 id: experimental-aot-graal
 title: "jaotc & experimental Graal JIT removed"
-short: "jaotc removed"
+short: "jaotc/Graal JIT"
 track: cleanup
 summary: "The experimental AOT compiler (9) and Graal JIT (10) were removed from the standard JDK in 17."
 stages:

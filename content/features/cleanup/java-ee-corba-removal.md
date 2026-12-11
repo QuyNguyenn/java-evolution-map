@@ -1,7 +1,7 @@
 ---
 id: java-ee-corba-removal
 title: "Java EE & CORBA modules removed"
-short: "Java EE removed"
+short: "Java EE/CORBA"
 track: cleanup
 summary: "JAXB, JAX-WS, JAF, Common Annotations (`javax.annotation`), the JTA subset and CORBA were removed from the JDK."
 stages:

@@ -1,7 +1,7 @@
 ---
 id: pack200-removal
 title: "Pack200 removed"
-short: "Pack200 removed"
+short: "Pack200"
 track: cleanup
 summary: "The tools and the `java.util.jar.Pack200` API were removed."
 stages:
