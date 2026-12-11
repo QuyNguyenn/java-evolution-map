@@ -3,7 +3,7 @@ id: jwebserver
 title: "Simple Web Server (jwebserver)"
 short: "jwebserver"
 track: tooling
-summary: "HTTP server tĩnh tối giản cho test/prototype."
+summary: "A minimal static HTTP server for tests and prototypes."
 stages:
   - { version: 18, status: final, jep: 408 }
 migration:
@@ -11,6 +11,7 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-Cần một web server tĩnh để thử nhanh hay chia sẻ file mà không cài thêm gì – công cụ nhỏ cho on-ramp và test.
+A static web server for quick experiments or sharing files without installing anything – a small tool for the on-ramp
+and for testing.

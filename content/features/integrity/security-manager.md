@@ -1,22 +1,23 @@
 ---
 id: security-manager
-title: "Security Manager bị loại bỏ"
+title: "Security Manager removed"
 short: "Security Manager"
 track: integrity
-summary: "Deprecated for removal ở 17, vô hiệu hóa vĩnh viễn ở 24."
+summary: "Deprecated for removal in 17, permanently disabled in 24."
 stages:
   - { version: 17, status: deprecated-for-removal, jep: 411 }
-  - { version: 24, status: removed, jep: 486, note: "vô hiệu hóa vĩnh viễn" }
+  - { version: 24, status: removed, jep: 486, note: "permanently disabled" }
 migration:
   impact: adjust
   at: [17, 24]
   scope: source
   priority: high
-  action: "`System.setSecurityManager` ném UnsupportedOperationException từ 24; `-Djava.security.manager=...` (trừ `disallow`) làm JVM lỗi khởi động. Gỡ code sandbox, kiểm tra thư viện/app server cũ."
+  action: "`System.setSecurityManager` throws UnsupportedOperationException from 24; `-Djava.security.manager=...` (other than `disallow`) makes the JVM fail to start. Remove sandboxing code; check old libraries and app servers."
 related: [applet-api]
 ---
 
-## Vì sao
+## Why
 
-Security Manager được thiết kế cho applet chạy code không tin cậy. Nó hiếm khi được dùng đúng, tốn chi phí cho mọi
-thao tác của JDK, và không chống được các lỗ hổng hiện đại. Cô lập ở mức container/OS hiệu quả hơn.
+The Security Manager was designed for applets running untrusted code. It was rarely used correctly, added cost to
+every JDK operation, and does not defend against modern threats. Isolation at the container/OS level is more
+effective.

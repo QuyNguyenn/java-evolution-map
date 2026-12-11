@@ -1,23 +1,23 @@
 ---
 id: compact-object-headers
-title: "Compact Object Headers (Project Lilliput)"
+title: "Compact object headers (Project Lilliput)"
 short: "Compact headers"
 track: leyden
-summary: "Object header giảm từ 12 xuống 8 byte trên 64-bit – giảm heap 10–20% với ứng dụng nhiều object nhỏ."
+summary: "Object headers shrink from 12 to 8 bytes on 64-bit – 10–20% less heap for apps with many small objects."
 stages:
   - { version: 24, status: experimental, jep: 450 }
-  - { version: 25, status: final, jep: 519, note: "product feature, bật thủ công" }
+  - { version: 25, status: final, jep: 519, note: "product feature, opt-in" }
 migration:
   impact: aware
   priority: low
 related: [value-classes]
 ---
 
-## Vì sao
+## Why
 
-Mỗi object Java tốn header 12–16 byte, nhiều khi lớn hơn chính dữ liệu. Lilliput thu nhỏ header để giảm memory và
-tăng mật độ cache.
+Every Java object carries a 12–16 byte header, often more than its own data. Lilliput shrinks the header to reduce
+memory and improve cache density.
 
-## Lưu ý
+## Notes
 
-Bật bằng `-XX:+UseCompactObjectHeaders`; nên benchmark trước khi dùng production.
+Enable with `-XX:+UseCompactObjectHeaders`; benchmark before using in production.

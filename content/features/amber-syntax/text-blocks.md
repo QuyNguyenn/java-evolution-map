@@ -3,7 +3,7 @@ id: text-blocks
 title: "Text blocks"
 short: "Text blocks"
 track: amber-syntax
-summary: "Chuỗi nhiều dòng `\"\"\" ... \"\"\"`, tự xử lý indent, escape `\\` nối dòng và `\\s`."
+summary: "Multi-line strings `\"\"\" ... \"\"\"` with automatic indentation handling, `\\` line joins and `\\s`."
 stages:
   - { version: 13, status: preview, jep: 355 }
   - { version: 14, status: preview, jep: 368 }
@@ -13,12 +13,12 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-SQL, JSON, HTML trong code Java trước đây là chuỗi nối bằng `+` và `\n`, rất khó đọc và dễ sai. Text block giữ
-nguyên hình dạng văn bản.
+SQL, JSON and HTML embedded in Java used to be strings glued together with `+` and `\n`, hard to read and easy to
+get wrong. A text block keeps the shape of the text.
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 

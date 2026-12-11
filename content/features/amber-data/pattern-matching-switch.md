@@ -1,9 +1,9 @@
 ---
 id: pattern-matching-switch
-title: "Pattern matching cho switch"
+title: "Pattern matching for switch"
 short: "Switch pattern"
 track: amber-data
-summary: "Type pattern, guard `when`, `case null`, kiểm tra exhaustiveness với sealed type."
+summary: "Type patterns, `when` guards, `case null`, exhaustiveness checking with sealed types."
 stages:
   - { version: 17, status: preview, jep: 406 }
   - { version: 18, status: preview, jep: 420 }
@@ -16,23 +16,23 @@ migration:
 related: [switch-expressions, sealed-classes, record-patterns]
 ---
 
-## Vì sao
+## Why
 
-Ghép records + sealed + switch thành "data-oriented programming": dữ liệu là record bất biến, tập kiểu là sealed, và
-logic là switch trên kiểu – được compiler kiểm tra đầy đủ. Thay thế chuỗi `if-else instanceof` và nhiều chỗ dùng
-Visitor pattern.
+Records + sealed + switch add up to data-oriented programming: data is immutable records, the set of types is
+sealed, and logic is a switch over types – fully checked by the compiler. It replaces `if-else instanceof` chains
+and many uses of the Visitor pattern.
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 
 ```java
 String describe(Object o) {
     if (o == null) return "null";
-    if (o instanceof Integer && (Integer) o > 100) return "số lớn";
-    if (o instanceof Integer) return "số";
-    if (o instanceof String) return "chuỗi " + ((String) o).length();
-    return "khác";
+    if (o instanceof Integer && (Integer) o > 100) return "large number";
+    if (o instanceof Integer) return "number";
+    if (o instanceof String) return "string " + ((String) o).length();
+    return "other";
 }
 ```
 
@@ -42,14 +42,14 @@ String describe(Object o) {
 String describe(Object o) {
     return switch (o) {
         case null -> "null";
-        case Integer i when i > 100 -> "số lớn";
-        case Integer i -> "số";
-        case String s -> "chuỗi " + s.length();
-        default -> "khác";
+        case Integer i when i > 100 -> "large number";
+        case Integer i -> "number";
+        case String s -> "string " + s.length();
+        default -> "other";
     };
 }
 
-// Với sealed type: không cần default, thêm subtype mới -> lỗi biên dịch
+// With a sealed type: no default needed, a new subtype -> compile error
 double fee(PaymentResult r) {
     return switch (r) {
         case Success s -> 0.01;

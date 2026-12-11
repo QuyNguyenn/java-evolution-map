@@ -3,7 +3,7 @@ id: var-handles
 title: "VarHandles"
 short: "VarHandle"
 track: core-api
-summary: "Truy cập biến với các chế độ memory ordering – thay Unsafe và AtomicXxxFieldUpdater."
+summary: "Variable access with memory-ordering modes – a replacement for Unsafe and AtomicXxxFieldUpdater."
 stages:
   - { version: 9, status: final, jep: 193 }
 migration:
@@ -12,7 +12,7 @@ migration:
 related: [unsafe-memory-access]
 ---
 
-## Vì sao
+## Why
 
-Thư viện concurrency cần thao tác atomic/fence mà trước đây chỉ có qua `sun.misc.Unsafe`. VarHandle là API chính
-thống, an toàn – điều kiện để dần khóa Unsafe.
+Concurrency libraries need atomic operations and fences that were only available through `sun.misc.Unsafe`.
+VarHandle is the supported, safe API – a prerequisite for gradually locking Unsafe down.

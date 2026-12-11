@@ -1,23 +1,23 @@
 ---
 id: release-cadence
-title: "Phát hành 6 tháng/bản"
-short: "Release 6 tháng"
+title: "Six-month release cadence"
+short: "6-month cadence"
 track: platform
-summary: "Bản feature mỗi tháng 3 và 9; LTS: 8, 11, 17, 21, 25 (từ 17 mỗi 2 năm)."
+summary: "Feature releases every March and September; LTS: 8, 11, 17, 21, 25 (every two years since 17)."
 stages:
   - { version: 10, status: final, jep: 322 }
-  - { version: 17, status: final, note: "LTS mỗi 2 năm" }
+  - { version: 17, status: final, note: "LTS every two years" }
 migration:
   impact: aware
   priority: low
 ---
 
-## Vì sao
+## Why
 
-Java 9 trễ nhiều lần vì chờ Jigsaw – cả nền tảng bị giữ lại bởi một tính năng. Mô hình mới: tàu chạy đúng giờ, tính
-năng nào xong thì lên tàu. Kết hợp với incubator/preview, một tính năng lớn được giao từng phần qua nhiều bản – đó là
-lý do bản đồ này có các "tuyến" dài.
+Java 9 slipped several times while waiting for Jigsaw – the whole platform was held back by one feature. The new
+model: the train leaves on time and features board when ready. Together with incubator/preview, a large feature ships
+in parts across several releases – which is why this map has long "lines".
 
-## Lưu ý
+## Notes
 
-Production nên dùng LTS; bản non-LTS chỉ được hỗ trợ đến khi bản tiếp theo ra mắt.
+Production should use LTS releases; a non-LTS release is supported only until the next one ships.

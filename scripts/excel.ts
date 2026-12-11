@@ -34,7 +34,7 @@ const strip = (s = '') => s.replace(/`/g, '');
 
 export async function buildExcel(outDir = join(ROOT, 'dist')): Promise<string> {
   const { content, problems } = loadContent();
-  if (problems.length) throw new Error(`${problems.length} vấn đề trong content/ – chạy npm run validate`);
+  if (problems.length) throw new Error(`${problems.length} problem(s) in content/ – run npm run validate`);
   const track = new Map(content.tracks.map((t) => [t.id, t]));
   const group = new Map(content.groups.map((g) => [g.id, g]));
   const features = content.features.map((f) => f.meta);
@@ -42,16 +42,16 @@ export async function buildExcel(outDir = join(ROOT, 'dist')): Promise<string> {
   wb.creator = 'java-evolution-map';
 
   // 1. Readme
-  const info = wb.addWorksheet('Đọc trước');
+  const info = wb.addWorksheet('Read me');
   info.getColumn(1).width = 110;
   [
-    'Java 8 → 25: checklist & tra cứu (file sinh tự động từ content/ – đừng sửa trực tiếp)',
+    'Java 8 → 25: checklist & reference (generated from content/ – do not edit by hand)',
     '',
-    'Checklist nâng cấp: các việc phải làm theo từng chặng LTS. Cột "Tiến độ" và "Ghi chú" là ô để bạn điền.',
-    'Tất cả thay đổi: bảng phẳng mọi tính năng, có AutoFilter.',
-    'Phiên bản: ngày GA, LTS, class file version.',
-    `Tổng: ${features.length} tính năng, ${features.filter((f) => f.migration.impact === 'adjust').length} cần điều chỉnh khi migrate.`,
-    'Nguồn: https://github.com/QuyNguyenn/java-evolution-map',
+    'Upgrade checklist: work required for each LTS hop. Fill in the "Progress" and "Notes" columns.',
+    'All changes: flat table of every feature, with AutoFilter.',
+    'Releases: GA date, LTS, class-file version.',
+    `Total: ${features.length} features, ${features.filter((f) => f.migration.impact === 'adjust').length} need adjustment when migrating.`,
+    'Source: https://github.com/QuyNguyenn/java-evolution-map',
   ].forEach((t, i) => {
     const c = info.getCell(i + 1, 1);
     c.value = t;
@@ -59,18 +59,18 @@ export async function buildExcel(outDir = join(ROOT, 'dist')): Promise<string> {
   });
 
   // 2. Checklist per LTS hop
-  const cl = wb.addWorksheet('Checklist nâng cấp');
+  const cl = wb.addWorksheet('Upgrade checklist');
   header(cl, [
-    { header: 'Chặng', key: 'hop', width: 10 },
+    { header: 'Hop', key: 'hop', width: 10 },
     { header: 'Java', key: 'at', width: 8 },
     { header: 'ID', key: 'id', width: 26 },
-    { header: 'Thay đổi', key: 'title', width: 42 },
-    { header: 'Nhóm', key: 'track', width: 22 },
-    { header: 'Phạm vi', key: 'scope', width: 18 },
-    { header: 'Ưu tiên', key: 'prio', width: 11 },
-    { header: 'Cần làm gì', key: 'action', width: 70 },
-    { header: 'Tiến độ', key: 'status', width: 14 },
-    { header: 'Ghi chú', key: 'notes', width: 30 },
+    { header: 'Change', key: 'title', width: 42 },
+    { header: 'Track', key: 'track', width: 22 },
+    { header: 'Scope', key: 'scope', width: 18 },
+    { header: 'Priority', key: 'prio', width: 11 },
+    { header: 'What to do', key: 'action', width: 70 },
+    { header: 'Progress', key: 'status', width: 14 },
+    { header: 'Notes', key: 'notes', width: 30 },
   ]);
   const lts = content.versions
     .filter((v) => v.lts)
@@ -92,7 +92,7 @@ export async function buildExcel(outDir = join(ROOT, 'dist')): Promise<string> {
         scope: SCOPE_LABEL[f.migration.scope!],
         prio: PRIORITY_LABEL[f.migration.priority],
         action: strip(f.migration.action),
-        status: 'Chưa làm',
+        status: 'To do',
       });
       row.getCell('prio').fill = {
         type: 'pattern',
@@ -104,25 +104,25 @@ export async function buildExcel(outDir = join(ROOT, 'dist')): Promise<string> {
       row.getCell('status').dataValidation = {
         type: 'list',
         allowBlank: true,
-        formulae: ['"Chưa làm,Đang làm,Xong,Không áp dụng"'],
+        formulae: ['"To do,In progress,Done,Not applicable"'],
       };
     }
   }
   cl.autoFilter = { from: 'A1', to: 'J1' };
 
   // 3. All changes
-  const all = wb.addWorksheet('Tất cả thay đổi');
+  const all = wb.addWorksheet('All changes');
   header(all, [
     { header: 'ID', key: 'id', width: 26 },
-    { header: 'Nhóm', key: 'group', width: 20 },
+    { header: 'Group', key: 'group', width: 20 },
     { header: 'Track', key: 'track', width: 24 },
-    { header: 'Thay đổi', key: 'title', width: 42 },
-    { header: 'Tóm tắt', key: 'summary', width: 60 },
-    { header: 'Các giai đoạn', key: 'stages', width: 40 },
-    { header: 'Tác động', key: 'impact', width: 15 },
-    { header: 'Phạm vi', key: 'scope', width: 18 },
-    { header: 'Ưu tiên', key: 'prio', width: 11 },
-    { header: 'Cần làm gì / lưu ý', key: 'action', width: 60 },
+    { header: 'Change', key: 'title', width: 42 },
+    { header: 'Summary', key: 'summary', width: 60 },
+    { header: 'Stages', key: 'stages', width: 40 },
+    { header: 'Impact', key: 'impact', width: 15 },
+    { header: 'Scope', key: 'scope', width: 18 },
+    { header: 'Priority', key: 'prio', width: 11 },
+    { header: 'What to do / note', key: 'action', width: 60 },
   ]);
   for (const f of features) {
     const t = track.get(f.track)!;
@@ -133,7 +133,7 @@ export async function buildExcel(outDir = join(ROOT, 'dist')): Promise<string> {
       title: strip(f.title),
       summary: strip(f.summary),
       stages: stagesText(f),
-      impact: f.migration.impact === 'adjust' ? 'Cần điều chỉnh' : 'Chỉ cần aware',
+      impact: f.migration.impact === 'adjust' ? 'Adjust' : 'Aware',
       scope: f.migration.scope ? SCOPE_LABEL[f.migration.scope] : '',
       prio: PRIORITY_LABEL[f.migration.priority],
       action: strip(f.migration.action ?? f.migration.note ?? ''),
@@ -142,14 +142,14 @@ export async function buildExcel(outDir = join(ROOT, 'dist')): Promise<string> {
   all.autoFilter = { from: 'A1', to: 'J1' };
 
   // 4. Versions
-  const vs = wb.addWorksheet('Phiên bản');
+  const vs = wb.addWorksheet('Releases');
   header(vs, [
     { header: 'Java', key: 'id', width: 8 },
     { header: 'GA', key: 'ga', width: 12 },
     { header: 'LTS', key: 'lts', width: 7 },
     { header: 'Class file', key: 'cf', width: 10 },
-    { header: 'Trạng thái', key: 'status', width: 12 },
-    { header: 'Điểm nổi bật', key: 'hl', width: 90 },
+    { header: 'Status', key: 'status', width: 12 },
+    { header: 'Highlights', key: 'hl', width: 90 },
   ]);
   for (const v of content.versions)
     vs.addRow({
@@ -157,13 +157,13 @@ export async function buildExcel(outDir = join(ROOT, 'dist')): Promise<string> {
       ga: v.ga,
       lts: v.lts ? 'LTS' : '',
       cf: v.classFile,
-      status: v.status === 'released' ? 'Đã phát hành' : 'Dự kiến',
+      status: v.status === 'released' ? 'Released' : 'Upcoming',
       hl: v.highlights,
     });
 
   for (const ws of wb.worksheets)
     ws.eachRow((row, n) => {
-      if (n === 1 && ws.name !== 'Đọc trước') return;
+      if (n === 1 && ws.name !== 'Read me') return;
       row.eachCell((c) => {
         c.font = { ...FONT, ...(c.font?.bold ? { bold: true } : {}), ...(c.font?.size ? { size: c.font.size } : {}) };
         c.alignment = { vertical: 'top', wrapText: true };

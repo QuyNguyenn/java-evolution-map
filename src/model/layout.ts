@@ -143,10 +143,10 @@ export function computeLayout(data: Dataset, collapsedTracks: ReadonlySet<string
   const marks = data.features.flatMap((f) => (f.backports ?? []).map((b) => ({ f, b })));
   const backports: BackportMark[] = [];
   if (marks.length) {
-    rows.push({ kind: 'group', id: 'updates', title: 'Bản update Java 8', y, h: L.groupGapH });
+    rows.push({ kind: 'group', id: 'updates', title: 'Java 8 updates', y, h: L.groupGapH });
     y += L.groupGapH;
     const laneH = 2 * (L.pillH + L.pillGap) + 2 * L.lanePad;
-    rows.push({ kind: 'backports', id: 'java8-updates', title: 'Backport về Java 8', y, h: laneH });
+    rows.push({ kind: 'backports', id: 'java8-updates', title: 'Backported to Java 8', y, h: laneH });
     marks
       .sort((a, b) => a.b.date.localeCompare(b.b.date))
       .forEach(({ f, b }, i) => {

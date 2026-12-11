@@ -1,22 +1,22 @@
 ---
 id: legacy-thread-methods
-title: "Gỡ các method nguy hiểm của Thread"
+title: "Unsafe Thread methods removed"
 short: "Thread.stop…"
 track: cleanup
-summary: "`destroy`, `stop(Throwable)` bị gỡ (11); `stop()` ném UOE (20); `suspend/resume` bị gỡ (23)."
+summary: "`destroy` and `stop(Throwable)` removed (11); `stop()` throws UOE (20); `suspend/resume` removed (23)."
 stages:
   - { version: 11, status: removed, note: "Thread.destroy, stop(Throwable)" }
-  - { version: 20, status: behavior-change, note: "Thread.stop() ném UOE" }
+  - { version: 20, status: behavior-change, note: "Thread.stop() throws UOE" }
   - { version: 23, status: removed, note: "suspend, resume, ThreadGroup.stop" }
 migration:
   impact: adjust
   at: [11, 20, 23]
   scope: source
   priority: medium
-  action: "Dùng cơ chế dừng hợp tác: `interrupt()` + kiểm tra cờ."
+  action: "Use cooperative cancellation: `interrupt()` plus checking a flag."
 ---
 
-## Vì sao
+## Why
 
-Các method này deprecated từ Java 1.2 vì vốn không an toàn: dừng thread giữa chừng để lại object ở trạng thái hỏng.
-Virtual threads là lý do cuối cùng để dọn sạch.
+These methods were deprecated in Java 1.2 because they are inherently unsafe: stopping a thread midway leaves objects
+in a broken state. Virtual threads were the final reason to clean them up.

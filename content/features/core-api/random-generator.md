@@ -1,9 +1,9 @@
 ---
 id: random-generator
-title: "Enhanced PRNG & HexFormat"
+title: "Enhanced PRNGs & HexFormat"
 short: "RandomGenerator"
 track: core-api
-summary: "Interface RandomGenerator và thuật toán mới (17); `java.util.HexFormat` (17)."
+summary: "The RandomGenerator interface and new algorithms (17); `java.util.HexFormat` (17)."
 stages:
   - { version: 17, status: final, jep: 356, note: "RandomGenerator" }
   - { version: 17, status: final, note: "HexFormat" }
@@ -12,7 +12,7 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-Các lớp Random cũ không có interface chung, khó thay thuật toán. HexFormat thay các hàm hex tự viết hoặc
-`DatatypeConverter` (JAXB).
+The old Random classes had no common interface, so switching algorithms was hard. HexFormat replaces hand-written hex
+helpers and `DatatypeConverter` (JAXB).

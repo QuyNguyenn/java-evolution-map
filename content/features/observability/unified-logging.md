@@ -1,9 +1,9 @@
 ---
 id: unified-logging
-title: "Unified JVM Logging (-Xlog)"
+title: "Unified JVM logging (-Xlog)"
 short: "-Xlog"
 track: observability
-summary: "Thay hệ thống GC log cũ; nhiều flag log cũ làm JVM không khởi động."
+summary: "Replaces the old GC logging system; several old logging flags make the JVM refuse to start."
 stages:
   - { version: 9, status: final, jep: 158 }
   - { version: 9, status: final, jep: 271, note: "GC logging" }
@@ -12,15 +12,16 @@ migration:
   at: [9]
   scope: runtime
   priority: high
-  action: "Chuyển flag GC log sang `-Xlog`; cập nhật công cụ phân tích GC log."
+  action: "Convert GC logging flags to `-Xlog`; update GC log analysis tools."
 related: [obsolete-jvm-flags]
 ---
 
-## Vì sao
+## Why
 
-Mỗi subsystem của JVM từng có flag log riêng, format riêng. -Xlog thống nhất cú pháp, mức log, đầu ra và rotation.
+Every JVM subsystem used to have its own logging flags and formats. -Xlog unifies syntax, levels, outputs and
+rotation.
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 

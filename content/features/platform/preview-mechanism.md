@@ -1,9 +1,9 @@
 ---
 id: preview-mechanism
-title: "Cơ chế preview & incubator"
+title: "Preview & incubator mechanism"
 short: "Preview/Incub."
 track: platform
-summary: "Incubator module (JEP 11) và preview language feature (JEP 12) cho phép thử nghiệm trước khi cố định."
+summary: "Incubator modules (JEP 11) and preview language features (JEP 12) allow experimentation before features are locked in."
 stages:
   - { version: 9, status: final, jep: 11, note: "incubator modules" }
   - { version: 12, status: final, jep: 12, note: "preview features" }
@@ -12,11 +12,11 @@ migration:
   at: [12]
   scope: build
   priority: medium
-  action: "Code dùng `--enable-preview` chỉ chạy trên đúng major version đã biên dịch; khi nâng cấp phải biên dịch lại và cập nhật API preview đã đổi."
+  action: "Code compiled with `--enable-preview` only runs on that exact major version; on upgrade, recompile and update to any changed preview APIs."
 related: [string-templates, structured-concurrency]
 ---
 
-## Vì sao
+## Why
 
-Một khi đã vào Java SE, API gần như không thể đổi. Preview cho cộng đồng dùng thử và góp ý trong khi vẫn được phép thay
-đổi hoặc rút lại (như String Templates).
+Once part of Java SE, an API can practically never change. Preview lets the community try and comment while changes
+or withdrawal are still possible (as with String Templates).

@@ -1,9 +1,9 @@
 ---
 id: structured-concurrency
-title: "Structured Concurrency"
+title: "Structured concurrency"
 short: "Structured conc."
 track: loom
-summary: "Quản lý nhóm subtask như một đơn vị: lỗi/hủy lan truyền, không rò rỉ thread – vẫn đang preview."
+summary: "Treat a group of subtasks as one unit: failure and cancellation propagate, no leaked threads – still in preview."
 stages:
   - { version: 19, status: incubator, jep: 428 }
   - { version: 20, status: incubator, jep: 437 }
@@ -11,7 +11,7 @@ stages:
   - { version: 22, status: preview, jep: 462 }
   - { version: 23, status: preview, jep: 480 }
   - { version: 24, status: preview, jep: 499 }
-  - { version: 25, status: preview, jep: 505, note: "API mới: StructuredTaskScope.open()" }
+  - { version: 25, status: preview, jep: 505, note: "new API: StructuredTaskScope.open()" }
   - { version: 26, status: preview }
 migration:
   impact: aware
@@ -19,19 +19,19 @@ migration:
 related: [virtual-threads, scoped-values]
 ---
 
-## Vì sao
+## Why
 
-Với `ExecutorService`, nếu một subtask lỗi, các subtask khác vẫn chạy tiếp và có thể rò rỉ. Structured concurrency
-áp dụng nguyên tắc của structured programming cho concurrency: subtask không sống lâu hơn khối code tạo ra nó.
+With `ExecutorService`, when one subtask fails the others keep running and may leak. Structured concurrency applies
+the principle of structured programming to concurrency: subtasks never outlive the block that created them.
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 
 ```java
 Future<User> user = pool.submit(() -> findUser(id));
 Future<List<Order>> orders = pool.submit(() -> findOrders(id));
-return new Page(user.get(), orders.get());   // findUser lỗi -> findOrders vẫn chạy
+return new Page(user.get(), orders.get());   // findUser fails -> findOrders keeps running
 ```
 
 **Java 25 (preview)**
@@ -40,11 +40,11 @@ return new Page(user.get(), orders.get());   // findUser lỗi -> findOrders v�
 try (var scope = StructuredTaskScope.open()) {
     var user = scope.fork(() -> findUser(id));
     var orders = scope.fork(() -> findOrders(id));
-    scope.join();                     // một subtask lỗi -> subtask còn lại bị hủy
+    scope.join();                     // one subtask fails -> the other is cancelled
     return new Page(user.get(), orders.get());
 }
 ```
 
-## Lưu ý
+## Notes
 
-API đã đổi nhiều lần giữa các vòng preview; code viết theo API preview cũ phải sửa khi lên bản mới.
+The API changed several times between preview rounds; code written against an older preview must be updated on upgrade.

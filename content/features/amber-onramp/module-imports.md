@@ -3,7 +3,7 @@ id: module-imports
 title: "Module import declarations"
 short: "import module"
 track: amber-onramp
-summary: "`import module java.base;` import mọi package mà module export."
+summary: "`import module java.base;` imports every package the module exports."
 stages:
   - { version: 23, status: preview, jep: 476 }
   - { version: 24, status: preview, jep: 494 }
@@ -14,7 +14,7 @@ migration:
 related: [compact-source-files, module-system]
 ---
 
-## Vì sao
+## Why
 
-Bổ trợ cho compact source files: script nhỏ không cần chục dòng import. Với code production vẫn nên import tường
-minh.
+Complements compact source files: small scripts do not need a dozen imports. Production code should still import
+explicitly.

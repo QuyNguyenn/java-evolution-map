@@ -1,9 +1,9 @@
 ---
 id: rmi-activation
-title: "Gỡ RMI Activation"
+title: "RMI Activation removed"
 short: "RMI Activation"
 track: cleanup
-summary: "`java.rmi.activation` bị gỡ (RMI thông thường vẫn còn)."
+summary: "`java.rmi.activation` removed (plain RMI remains)."
 stages:
   - { version: 15, status: deprecated-for-removal, jep: 385 }
   - { version: 17, status: removed, jep: 407 }
@@ -12,9 +12,9 @@ migration:
   at: [17]
   scope: source
   priority: low
-  action: "Chuyển sang cơ chế quản lý vòng đời khác."
+  action: "Move to another life-cycle management mechanism."
 ---
 
-## Vì sao
+## Why
 
-Cơ chế từ thời Java 1.2, gần như không ai dùng, chi phí bảo trì cao.
+A mechanism from Java 1.2, almost unused, with a high maintenance cost.

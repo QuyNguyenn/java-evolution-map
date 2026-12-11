@@ -3,7 +3,7 @@ id: applet-api
 title: "Applet API"
 short: "Applet"
 track: cleanup
-summary: "Deprecated (9), deprecated for removal (17), bị gỡ (26)."
+summary: "Deprecated (9), deprecated for removal (17), removed (26)."
 stages:
   - { version: 9, status: deprecated, jep: 289 }
   - { version: 17, status: deprecated-for-removal, jep: 398 }
@@ -13,10 +13,10 @@ migration:
   at: [17]
   scope: source
   priority: low
-  action: "Loại bỏ code applet/JApplet."
+  action: "Remove applet/JApplet code."
 related: [security-manager]
 ---
 
-## Vì sao
+## Why
 
-Không trình duyệt nào còn hỗ trợ plugin Java từ lâu.
+No browser has supported the Java plugin for years.

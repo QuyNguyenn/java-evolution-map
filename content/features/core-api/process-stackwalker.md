@@ -3,7 +3,7 @@ id: process-stackwalker
 title: "Process API & StackWalker"
 short: "Process/Stack"
 track: core-api
-summary: "ProcessHandle: pid, cây process, onExit (9); StackWalker duyệt stack hiệu quả (9)."
+summary: "ProcessHandle: pid, process tree, onExit (9); StackWalker for efficient stack walking (9)."
 stages:
   - { version: 9, status: final, jep: 102, note: "Process API" }
   - { version: 9, status: final, jep: 259, note: "StackWalker" }
@@ -12,11 +12,12 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-Lấy pid hay biết ai gọi method hiện tại từng phải dùng mẹo phụ thuộc OS hoặc API nội bộ `sun.reflect.Reflection`.
+Getting the pid or finding out who called the current method used to require OS-specific tricks or the internal
+`sun.reflect.Reflection` API.
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 

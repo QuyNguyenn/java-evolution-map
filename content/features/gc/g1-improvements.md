@@ -1,12 +1,12 @@
 ---
 id: g1-improvements
-title: "Cải tiến G1 liên tục"
-short: "G1 cải tiến"
+title: "Continuous G1 improvements"
+short: "G1 improvements"
 track: gc
-summary: "Full GC song song (10), trả bộ nhớ cho OS (12), NUMA (14), region pinning (22), late barrier (24)."
+summary: "Parallel full GC (10), returning memory to the OS (12), NUMA (14), region pinning (22), late barrier expansion (24)."
 stages:
   - { version: 10, status: final, jep: 307 }
-  - { version: 12, status: final, jep: 346, note: "trả bộ nhớ thừa cho OS" }
+  - { version: 12, status: final, jep: 346, note: "return unused memory to the OS" }
   - { version: 14, status: final, jep: 345, note: "NUMA-aware" }
   - { version: 22, status: final, jep: 423, note: "region pinning" }
   - { version: 24, status: final, jep: 475, note: "late barrier expansion" }
@@ -16,11 +16,11 @@ migration:
 related: [g1-default]
 ---
 
-## Vì sao
+## Why
 
-G1 là GC mặc định nên được đầu tư đều đặn. Ví dụ "cải tiến liên tục": không có dự án tên riêng, nhưng mỗi bản đều
-nhanh hơn – lợi ích miễn phí khi nâng cấp.
+G1 is the default collector, so it gets steady investment. An example of continuous improvement: no named project,
+but each release is faster – a free benefit of upgrading.
 
-## Lưu ý
+## Notes
 
-Trả bộ nhớ cho OS (12) đặc biệt có lợi cho container tính phí theo RAM.
+Returning memory to the OS (12) especially helps containers billed by RAM.

@@ -1,22 +1,23 @@
 ---
 id: g1-default
-title: "G1 là GC mặc định"
-short: "G1 mặc định"
+title: "G1 is the default GC"
+short: "G1 default"
 track: defaults
-summary: "G1 thay Parallel GC làm mặc định (9); từ 27 là mặc định trong mọi môi trường."
+summary: "G1 replaced Parallel GC as the default (9); from 27 it is the default in every environment."
 stages:
   - { version: 9, status: default-change, jep: 248 }
-  - { version: 27, status: default-change, jep: 523, note: "mọi môi trường" }
+  - { version: 27, status: default-change, jep: 523, note: "all environments" }
 migration:
   impact: aware
   priority: high
 related: [g1-improvements]
 ---
 
-## Vì sao
+## Why
 
-Ứng dụng hiện đại ưu tiên pause time ổn định hơn throughput tối đa. G1 cân bằng tốt hơn cho phần lớn workload.
+Modern applications value predictable pause times over maximum throughput. G1 is a better balance for most
+workloads.
 
-## Lưu ý
+## Notes
 
-Đặc tính throughput/pause thay đổi khi migrate từ 8 – kiểm tra lại tuning; batch cần throughput có thể giữ `-XX:+UseParallelGC`.
+Throughput and pause characteristics change when migrating from 8 – revisit tuning; throughput-bound batch jobs may keep `-XX:+UseParallelGC`.

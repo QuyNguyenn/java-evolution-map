@@ -1,9 +1,9 @@
 ---
 id: pattern-matching-instanceof
-title: "Pattern matching cho instanceof"
+title: "Pattern matching for instanceof"
 short: "instanceof"
 track: amber-data
-summary: "`if (obj instanceof String s)` – kiểm tra kiểu và gán biến trong một bước."
+summary: "`if (obj instanceof String s)` – test the type and bind a variable in one step."
 stages:
   - { version: 14, status: preview, jep: 305 }
   - { version: 15, status: preview, jep: 375 }
@@ -14,12 +14,12 @@ migration:
 related: [pattern-matching-switch]
 ---
 
-## Vì sao
+## Why
 
-Cặp `instanceof` + ép kiểu là boilerplate lặp lại khắp nơi và dễ ép sai kiểu. Đây là viên gạch đầu tiên của
-pattern matching – hướng đi lớn nhất của Amber.
+The `instanceof` + cast pair is boilerplate repeated everywhere and easy to cast wrongly. This is the first brick of
+pattern matching – Amber's biggest direction.
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 

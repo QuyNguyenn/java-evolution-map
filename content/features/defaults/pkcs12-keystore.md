@@ -1,9 +1,9 @@
 ---
 id: pkcs12-keystore
-title: "Keystore mặc định là PKCS12"
+title: "PKCS12 is the default keystore"
 short: "PKCS12"
 track: defaults
-summary: "keytool tạo PKCS12 thay vì JKS; JKS cũ vẫn đọc được."
+summary: "keytool creates PKCS12 instead of JKS; existing JKS keystores still load."
 stages:
   - { version: 9, status: default-change, jep: 229 }
 migration:
@@ -11,6 +11,6 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-PKCS12 là chuẩn công nghiệp, dùng được với OpenSSL và các công cụ khác; JKS là định dạng riêng của Java.
+PKCS12 is the industry standard, usable with OpenSSL and other tools; JKS is a Java-only format.

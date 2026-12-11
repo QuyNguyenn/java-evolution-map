@@ -3,38 +3,38 @@ id: aot-cache
 title: "AOT cache (Project Leyden)"
 short: "AOT cache"
 track: leyden
-summary: "Lưu class đã load/link và profile method từ một lần chạy huấn luyện để khởi động & warm-up nhanh hơn."
+summary: "Store loaded/linked classes and method profiles from a training run for faster startup and warm-up."
 stages:
   - { version: 24, status: final, jep: 483, note: "AOT class loading & linking" }
-  - { version: 25, status: final, jep: 514, note: "tạo cache 1 bước" }
+  - { version: 25, status: final, jep: 514, note: "one-step cache creation" }
   - { version: 25, status: final, jep: 515, note: "AOT method profiling" }
-  - { version: 26, status: final, jep: 516, note: "AOT object caching với mọi GC" }
+  - { version: 26, status: final, jep: 516, note: "AOT object caching with any GC" }
 migration:
   impact: aware
   priority: low
 related: [class-data-sharing]
 ---
 
-## Vì sao
+## Why
 
-Trên cloud/serverless/container, thời gian khởi động và warm-up là tiền thật. GraalVM native image giải quyết bằng
-cách đánh đổi tính động của Java. Leyden chọn con đường từng bước: dịch chuyển dần công việc từ lúc chạy sang trước
-khi chạy mà vẫn giữ đầy đủ ngữ nghĩa Java.
+On cloud, serverless and containers, startup and warm-up time is real money. GraalVM native image solves it by
+giving up Java's dynamism. Leyden takes an incremental path: gradually shift work from run time to before run time
+while keeping full Java semantics.
 
-## Trước / sau
+## Before / after
 
-**Bước 1 – chạy huấn luyện**
+**Step 1 – training run**
 
 ```bash
 java -XX:AOTCacheOutput=app.aot -jar app.jar   # Java 25
 ```
 
-**Bước 2 – chạy thật**
+**Step 2 – production run**
 
 ```bash
 java -XX:AOTCache=app.aot -jar app.jar
 ```
 
-## Lưu ý
+## Notes
 
-Spring Boot hưởng lợi rõ rệt về startup time.
+Spring Boot applications see clear startup improvements.

@@ -7,4 +7,4 @@ export const SCOPE_LABEL: Record<MigrationScope, string> = {
   test: 'Test',
 };
 
-export const PRIORITY_LABEL: Record<Priority, string> = { high: 'Cao', medium: 'Trung bình', low: 'Thấp' };
+export const PRIORITY_LABEL: Record<Priority, string> = { high: 'High', medium: 'Medium', low: 'Low' };

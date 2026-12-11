@@ -1,9 +1,9 @@
 ---
 id: properties-utf8
-title: "File .properties đọc bằng UTF-8"
+title: ".properties files read as UTF-8"
 short: "Properties UTF-8"
 track: defaults
-summary: "ResourceBundle đọc file .properties bằng UTF-8 (fallback ISO-8859-1)."
+summary: "ResourceBundle reads .properties files as UTF-8 (falling back to ISO-8859-1)."
 stages:
   - { version: 9, status: default-change, jep: 226 }
 migration:
@@ -11,6 +11,6 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-Bắt buộc `native2ascii` để viết tiếng Việt trong file message là trải nghiệm tệ không cần thiết.
+Needing `native2ascii` to write non-Latin text in message files was an unnecessary chore.

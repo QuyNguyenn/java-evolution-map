@@ -3,7 +3,7 @@ id: serialization-filters
 title: "Serialization filters"
 short: "Serial filter"
 track: security
-summary: "Lọc class khi deserialize (9); filter theo ngữ cảnh (17)."
+summary: "Filter classes during deserialization (9); context-specific filters (17)."
 stages:
   - { version: 9, status: final, jep: 290 }
   - { version: 17, status: final, jep: 415, note: "context-specific" }
@@ -14,10 +14,11 @@ backports:
   - { release: "8u121", date: 2017-01-17 }
 ---
 
-## Vì sao
+## Why
 
-Java deserialization là nguồn của rất nhiều lỗ hổng RCE nghiêm trọng. Filter cho phép allow-list class được phép.
+Java deserialization has been the source of many critical RCE vulnerabilities. Filters allow an allow-list of
+permitted classes.
 
-## Lưu ý
+## Notes
 
-Nếu ứng dụng còn dùng Java serialization, nên cấu hình `jdk.serialFilter`.
+If the application still uses Java serialization, configure `jdk.serialFilter`.

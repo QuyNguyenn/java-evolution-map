@@ -2,89 +2,89 @@
 # A track belongs to exactly one group. `project` names the OpenJDK project when there is one.
 groups:
   - id: projects
-    title: "Dự án OpenJDK"
-    description: "Các dự án dài hạn; mỗi phiên bản giao một giai đoạn."
+    title: "OpenJDK projects"
+    description: "Long-running projects; each release delivers one stage."
   - id: principles
-    title: "Nguyên tắc định hướng"
-    description: "Thay đổi xuyên suốt nhiều phiên bản – nơi phát sinh việc phải sửa khi migrate."
+    title: "Guiding principles"
+    description: "Directions spanning many releases – where most migration work comes from."
   - id: continuous
-    title: "Cải tiến liên tục"
-    description: "Không thuộc dự án lớn; mỗi bản đều cải thiện."
+    title: "Continuous improvement"
+    description: "No named project; every release improves them."
 
 tracks:
   - id: amber-syntax
     group: projects
     project: Amber
-    title: "Amber · Cú pháp gọn"
-    why: "Giảm boilerplate để Java bớt dài dòng so với Kotlin/Scala."
+    title: "Amber · Concise syntax"
+    why: "Reduce boilerplate so Java is less verbose than it was next to Kotlin/Scala."
   - id: amber-data
     group: projects
     project: Amber
     title: "Amber · Data-oriented"
-    why: "Records + sealed + pattern matching: mô hình hóa dữ liệu được compiler kiểm tra."
+    why: "Records + sealed + pattern matching: data modelling checked by the compiler."
   - id: amber-onramp
     group: projects
     project: Amber
     title: "Amber · On-ramp"
-    why: "Bắt đầu nhỏ như script, lớn dần thành chương trình đầy đủ."
+    why: "Start small like a script, grow into a full program."
   - id: loom
     group: projects
     project: Loom
     title: "Loom · Concurrency"
-    why: "OS thread đắt khiến server phải dùng reactive khó viết; virtual thread giữ code blocking đơn giản mà vẫn scale."
+    why: "OS threads are expensive, pushing servers to hard-to-write reactive code; virtual threads keep simple blocking code and still scale."
   - id: panama
     group: projects
     project: Panama
     title: "Panama · Native & SIMD"
-    why: "JNI khó và thiếu an toàn; tính toán hiện đại cần SIMD."
+    why: "JNI is hard and unsafe; modern computation needs SIMD."
   - id: valhalla
     group: projects
     project: Valhalla
     title: "Valhalla · Value types"
-    why: "Object có header và con trỏ gây tốn bộ nhớ và cache miss."
+    why: "Object headers and pointers waste memory and cause cache misses."
   - id: leyden
     group: projects
     project: "Leyden & Lilliput"
     title: "Leyden · Startup & footprint"
-    why: "Cloud tính tiền theo RAM và thời gian; cần khởi động nhanh, ít bộ nhớ."
+    why: "Cloud bills by memory and time; startup must be fast and footprint small."
   - id: jigsaw
     group: projects
     project: Jigsaw
     title: "Jigsaw · Modules"
-    why: "rt.jar nguyên khối, classpath hell, lạm dụng API nội bộ."
+    why: "Monolithic rt.jar, classpath hell, abuse of internal APIs."
   - id: integrity
     group: principles
     title: "Integrity by default"
-    why: "Thư viện dùng nội bộ JDK khiến JDK khó tối ưu và khó thay đổi; thao tác vượt rào phải được cho phép tường minh."
+    why: "Libraries using JDK internals keep the JDK from optimising and evolving; rule-breaking operations must be explicitly allowed."
   - id: cleanup
     group: principles
-    title: "Dọn dẹp di sản"
-    why: "Giảm chi phí bảo trì để tập trung vào tính năng mới."
+    title: "Legacy cleanup"
+    why: "Cut maintenance cost to focus on new features."
   - id: defaults
     group: principles
-    title: "Mặc định hiện đại"
-    why: "Thống nhất hành vi giữa các nền tảng, theo chuẩn quốc tế."
+    title: "Modern defaults"
+    why: "Consistent behaviour across platforms, following international standards."
   - id: gc
     group: continuous
     title: "GC & Runtime"
-    why: "Heap lớn hơn, latency thấp hơn, chạy tốt trong container."
+    why: "Bigger heaps, lower latency, good behaviour in containers."
   - id: core-api
     group: continuous
     title: "Core API"
-    why: "Lấp chỗ trống mà Guava, Commons, OkHttp từng phải lấp."
+    why: "Fill the gaps that Guava, Commons and OkHttp used to fill."
   - id: tooling
     group: continuous
     title: "Tooling & Build"
-    why: "Công cụ JDK và tác động lên quy trình build."
+    why: "JDK tools and their effect on the build."
   - id: security
     group: continuous
     title: "Security"
-    why: "Chuẩn mật mã mới, rủi ro máy tính lượng tử."
+    why: "New cryptographic standards, quantum-computing risk."
   - id: observability
     group: continuous
     title: "Observability"
-    why: "Vận hành và chẩn đoán ứng dụng production."
+    why: "Operating and diagnosing production applications."
   - id: platform
     group: continuous
     title: "Platform & Release"
-    why: "Cách Java được phát hành, cấp phép và hỗ trợ nền tảng."
+    why: "How Java is released, licensed and ported."

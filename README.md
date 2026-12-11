@@ -1,11 +1,11 @@
 # java-evolution-map
 
-Bản đồ tương tác các thay đổi của Java từ **Java 8 đến Java 25** (kèm hướng đi 26–28), tổ chức theo **dự án OpenJDK** (Amber, Loom, Panama, Valhalla, Leyden, Jigsaw), **nguyên tắc định hướng** và **cải tiến liên tục**. Mỗi thay đổi được đánh dấu *cần điều chỉnh khi migrate* hoặc *chỉ cần aware*.
+An interactive map of how Java changed from **Java 8 to Java 25** (plus direction for 26–28), organised by **OpenJDK project** (Amber, Loom, Panama, Valhalla, Leyden, Jigsaw), **guiding principle** and **continuous improvement**. Every change is marked either *adjust* (something must change when migrating) or *aware*.
 
-- **Trang web:** GitHub Pages (sau khi bật, xem bên dưới) – một file HTML tự chứa, chạy offline.
-- **Checklist Excel:** sinh tự động từ cùng nguồn nội dung (`dist/java-evolution-checklist.xlsx`).
+- **Web page:** GitHub Pages (once enabled, see below) – one self-contained HTML file that works offline.
+- **Excel checklist:** generated from the same content (`dist/java-evolution-checklist.xlsx`).
 
-## Dùng nhanh
+## Quick start
 
 ```bash
 npm ci
@@ -13,31 +13,31 @@ npm run build        # dist/index.html, dist/java-evolution-checklist.xlsx, dist
 open dist/index.html
 ```
 
-## Cấu trúc
+## Layout
 
 ```
-content/   nội dung: versions.yml, tracks.yml, features/<track>/<id>.md
-schema/    JSON Schema cho nội dung
-src/       giao diện (Preact + TypeScript)
+content/   data: versions.yml, tracks.yml, features/<track>/<id>.md
+schema/    JSON Schemas for the content
+src/       the page (Preact + TypeScript)
 scripts/   validate, build, excel, new-feature
 tests/     Vitest
-openspec/  spec (nguồn sự thật về hành vi) và các change (lịch sử quyết định)
-docs/      kiến trúc, quy ước, thuật ngữ, nguồn
-.agents/   skill cho AI agent (chuẩn Agent Skills)
+openspec/  specs (source of truth for behaviour) and changes (decision history)
+docs/      architecture, conventions, glossary, sources
+.agents/   skills for AI agents (Agent Skills standard)
 ```
 
-## Làm việc với AI agent
+## Working with AI agents
 
-Repo được thiết kế để agent triển khai, chủ repo quản lý ở mức cao. Agent bắt đầu từ [`AGENTS.md`](AGENTS.md). Ví dụ yêu cầu điển hình trong một conversation mới:
+The repository is designed to be implemented by agents while the owner manages at a high level. Agents start from [`AGENTS.md`](AGENTS.md). A typical request in a new conversation:
 
-> "Thêm Java 26 vào java-evolution-map."
+> "Add Java 26 to java-evolution-map."
 
-Agent sẽ chạy skill `add-java-version`: tạo OpenSpec change (bạn duyệt proposal) → cập nhật nội dung → `npm run check` → mở PR (bạn merge).
+The agent follows the `add-java-version` skill: it opens an OpenSpec change (you approve the proposal) → updates the content → runs `npm run check` → opens a PR (you merge).
 
-## Bật GitHub Pages (một lần)
+## Enable GitHub Pages (once)
 
-Settings → Pages → Build and deployment → Source: **GitHub Actions**. Mỗi lần merge vào `master`, workflow `Deploy to GitHub Pages` sẽ build và deploy.
+Settings → Pages → Build and deployment → Source: **GitHub Actions**. Every merge to `master` then runs the `Deploy to GitHub Pages` workflow.
 
-## Giấy phép
+## License
 
 MIT

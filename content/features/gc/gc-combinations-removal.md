@@ -1,7 +1,7 @@
 ---
 id: gc-combinations-removal
-title: "Gỡ các tổ hợp GC deprecated"
-short: "Tổ hợp GC cũ"
+title: "Deprecated GC combinations removed"
+short: "Old GC combos"
 track: gc
 summary: "DefNew+CMS, ParNew+SerialOld, incremental CMS (9); ParallelScavenge+SerialOld deprecated (14)."
 stages:
@@ -12,9 +12,9 @@ migration:
   at: [9]
   scope: runtime
   priority: medium
-  action: "Rà JAVA_OPTS, bỏ các tổ hợp này."
+  action: "Review JAVA_OPTS and remove these combinations."
 ---
 
-## Vì sao
+## Why
 
-Các tổ hợp hiếm dùng nhưng tốn chi phí kiểm thử cho mọi thay đổi.
+Rarely used combinations that cost testing effort on every change.

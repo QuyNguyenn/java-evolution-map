@@ -11,11 +11,11 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-CompletableFuture ở Java 8 không có timeout; các thư viện reactive cần một bộ interface chung.
+CompletableFuture in Java 8 had no timeouts; reactive libraries needed a common set of interfaces.
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 

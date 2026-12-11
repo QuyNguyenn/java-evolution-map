@@ -1,9 +1,9 @@
 ---
 id: clock-precision
-title: "Instant.now() độ chính xác cao hơn"
+title: "Higher-precision Instant.now()"
 short: "Clock µs/ns"
 track: core-api
-summary: "Clock hệ thống trả micro/nano giây (tùy OS) thay vì mili giây."
+summary: "The system clock returns micro- or nanoseconds (OS-dependent) instead of milliseconds."
 stages:
   - { version: 9, status: behavior-change }
 migration:
@@ -11,9 +11,9 @@ migration:
   at: [9]
   scope: test
   priority: medium
-  action: "Test so sánh `Instant` với giá trị đọc lại từ DB (ms/µs) có thể fail: dùng `truncatedTo(ChronoUnit.MILLIS)` hoặc inject `Clock` cố định."
+  action: "Tests comparing an `Instant` with a value read back from the database (ms/µs) may fail: use `truncatedTo(ChronoUnit.MILLIS)` or inject a fixed `Clock`."
 ---
 
-## Vì sao
+## Why
 
-Đồng hồ hệ điều hành hiện đại chính xác hơn mili giây; Java 9 tận dụng điều đó.
+Modern operating system clocks are more precise than a millisecond; Java 9 takes advantage of that.

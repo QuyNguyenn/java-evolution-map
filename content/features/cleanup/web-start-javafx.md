@@ -1,9 +1,9 @@
 ---
 id: web-start-javafx
-title: "Gỡ Java Web Start; JavaFX tách khỏi JDK"
+title: "Java Web Start removed; JavaFX split from the JDK"
 short: "Web Start/JavaFX"
 track: cleanup
-summary: "javaws, JNLP, appletviewer bị gỡ; JavaFX thành dự án OpenJFX độc lập."
+summary: "javaws, JNLP and appletviewer removed; JavaFX became the independent OpenJFX project."
 stages:
   - { version: 11, status: removed }
 migration:
@@ -11,9 +11,9 @@ migration:
   at: [11]
   scope: build
   priority: medium
-  action: "JavaFX → dependency `org.openjfx:javafx-*`; Web Start → jpackage hoặc OpenWebStart."
+  action: "JavaFX → `org.openjfx:javafx-*` dependencies; Web Start → jpackage or OpenWebStart."
 ---
 
-## Vì sao
+## Why
 
-Công nghệ phân phối desktop qua trình duyệt đã lỗi thời; JavaFX phát triển nhanh hơn khi tách khỏi chu kỳ JDK.
+Delivering desktop apps through the browser was obsolete; JavaFX evolves faster outside the JDK release cycle.

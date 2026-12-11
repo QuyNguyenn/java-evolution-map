@@ -3,7 +3,7 @@ id: executor-autocloseable
 title: "ExecutorService implements AutoCloseable"
 short: "Executor close"
 track: core-api
-summary: "`close()` chờ các task hoàn tất – dùng trong try-with-resources."
+summary: "`close()` waits for submitted tasks to finish – usable in try-with-resources."
 stages:
   - { version: 19, status: final }
 migration:
@@ -12,6 +12,6 @@ migration:
 related: [virtual-threads]
 ---
 
-## Vì sao
+## Why
 
-Quên `shutdown()` executor là lỗi phổ biến gây rò rỉ thread; cùng với virtual threads, executor thường là ngắn hạn.
+Forgetting to `shutdown()` an executor is a common thread leak; with virtual threads, executors are often short-lived.

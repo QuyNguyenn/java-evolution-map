@@ -24,8 +24,8 @@ const CATEGORY_OF: Record<StageStatus, Category> = {
 export const CATEGORY_LABEL: Record<Category, string> = {
   early: 'Incubator / experimental',
   preview: 'Preview',
-  effective: 'Final / có hiệu lực',
-  removal: 'Deprecated / gỡ bỏ',
+  effective: 'Final / in effect',
+  removal: 'Deprecated / removed',
 };
 
 export const STATUS_LABEL: Record<StageStatus, string> = {
@@ -33,13 +33,13 @@ export const STATUS_LABEL: Record<StageStatus, string> = {
   experimental: 'Experimental',
   preview: 'Preview',
   final: 'Final',
-  'default-change': 'Đổi mặc định',
-  'behavior-change': 'Đổi hành vi',
-  ecosystem: 'Hệ sinh thái',
+  'default-change': 'Default change',
+  'behavior-change': 'Behaviour change',
+  ecosystem: 'Ecosystem',
   deprecated: 'Deprecated',
   'deprecated-for-removal': 'Deprecated for removal',
-  removed: 'Gỡ bỏ',
-  withdrawn: 'Rút lại',
+  removed: 'Removed',
+  withdrawn: 'Withdrawn',
 };
 
 export function categoryOf(status: StageStatus): Category {

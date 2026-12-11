@@ -1,27 +1,27 @@
 ---
 id: value-based-classes
-title: "Cảnh báo value-based class"
+title: "Value-based class warnings"
 short: "Value-based"
 track: valhalla
-summary: "Deprecate constructor của wrapper (`new Integer(..)`), cảnh báo `synchronized` trên value-based class."
+summary: "Wrapper constructors (`new Integer(..)`) deprecated; warnings for `synchronized` on value-based classes."
 stages:
-  - { version: 9, status: deprecated, note: "constructor wrapper" }
+  - { version: 9, status: deprecated, note: "wrapper constructors" }
   - { version: 16, status: deprecated-for-removal, jep: 390 }
 migration:
   impact: adjust
   at: [16]
   scope: source
   priority: low
-  action: "Thay `new Integer/Long/...` bằng `valueOf`/autoboxing; không dùng value-based object làm lock."
+  action: "Replace `new Integer/Long/...` with `valueOf` or autoboxing; never lock on value-based objects."
 related: [value-classes]
 ---
 
-## Vì sao
+## Why
 
-Valhalla sẽ biến `Integer`, `LocalDate`, `Optional`… thành value class – không có identity. Code dựa vào identity
-(so sánh `==`, khóa `synchronized`, `new Integer`) sẽ hỏng. JEP 390 là bước dọn đường từ sớm.
+Valhalla will turn `Integer`, `LocalDate`, `Optional` and others into value classes without identity. Code that relies
+on identity (`==` comparison, `synchronized` locks, `new Integer`) will break. JEP 390 clears the way early.
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 
@@ -33,6 +33,6 @@ synchronized (count) { ... }
 **Java 16+**
 
 ```java
-Integer count = Integer.valueOf(5);   // hoặc autoboxing
-synchronized (lock) { ... }           // lock là Object riêng
+Integer count = Integer.valueOf(5);   // or autoboxing
+synchronized (lock) { ... }           // lock is a dedicated Object
 ```

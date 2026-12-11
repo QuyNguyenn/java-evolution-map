@@ -1,9 +1,9 @@
 ---
 id: hidden-classes
-title: "Hidden classes thay Unsafe.defineAnonymousClass"
+title: "Hidden classes replace Unsafe.defineAnonymousClass"
 short: "Hidden classes"
 track: integrity
-summary: "API chuẩn cho framework sinh class lúc runtime (15); `Unsafe.defineAnonymousClass` bị gỡ (17)."
+summary: "A standard API for frameworks that generate classes at run time (15); `Unsafe.defineAnonymousClass` removed (17)."
 stages:
   - { version: 15, status: final, jep: 371 }
   - { version: 17, status: removed, note: "Unsafe.defineAnonymousClass" }
@@ -12,11 +12,11 @@ migration:
   at: [17]
   scope: build
   priority: medium
-  action: "Nâng cấp framework sinh class runtime (ByteBuddy, cglib, Groovy, Javassist...)."
+  action: "Upgrade frameworks that generate classes at run time (ByteBuddy, cglib, Groovy, Javassist...)."
 related: [strong-encapsulation]
 ---
 
-## Vì sao
+## Why
 
-Framework (lambda, proxy, Groovy, ByteBuddy…) cần sinh class tạm thời. Trước đây chỉ có API nội bộ của Unsafe. Hidden
-classes cung cấp cách chính thống, sau đó lối cũ bị đóng.
+Frameworks (lambdas, proxies, Groovy, ByteBuddy…) need to generate short-lived classes. Previously only an internal
+Unsafe API could do it. Hidden classes provide the supported way, after which the old path was closed.

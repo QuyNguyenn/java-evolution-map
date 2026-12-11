@@ -3,23 +3,23 @@ id: local-var-inference
 title: "Local-variable type inference (`var`)"
 short: "var"
 track: amber-syntax
-summary: "Suy luận kiểu cho biến local có giá trị khởi tạo; Java 11 cho phép `var` ở tham số lambda."
+summary: "Type inference for local variables with an initializer; Java 11 allows `var` in lambda parameters."
 stages:
   - { version: 10, status: final, jep: 286 }
-  - { version: 11, status: final, jep: 323, note: "var trong tham số lambda" }
+  - { version: 11, status: final, jep: 323, note: "var in lambda parameters" }
 migration:
   impact: aware
   priority: low
 related: [restricted-identifiers]
 ---
 
-## Vì sao
+## Why
 
-Khai báo kiểu lặp lại hai lần (`Map<String, List<Order>> m = new HashMap<String, List<Order>>()`) là nhiễu thuần túy.
-`var` chỉ áp dụng cho biến local để giữ API công khai luôn có kiểu tường minh. `var` trong lambda (11) tồn tại chủ yếu
-để gắn annotation lên tham số.
+Writing a type twice (`Map<String, List<Order>> m = new HashMap<String, List<Order>>()`) is pure noise. `var` applies
+only to local variables so public APIs always keep explicit types. `var` in lambdas (11) exists mainly to allow
+annotations on parameters.
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 
@@ -37,6 +37,6 @@ for (var e : ordersByCustomer.entrySet()) { ... }
 BiFunction<String, String, String> f = (@NonNull var a, @NonNull var b) -> a + b; // Java 11
 ```
 
-## Lưu ý
+## Notes
 
-Dùng `var` khi kiểu đã rõ ở vế phải; tránh khi làm khó đọc (vd `var x = service.process();`).
+Use `var` when the type is obvious from the right-hand side; avoid it when it hurts readability (e.g. `var x = service.process();`).

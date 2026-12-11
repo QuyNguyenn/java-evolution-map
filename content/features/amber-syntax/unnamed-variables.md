@@ -3,7 +3,7 @@ id: unnamed-variables
 title: "Unnamed variables & patterns (`_`)"
 short: "Unnamed _"
 track: amber-syntax
-summary: "Dùng `_` cho biến/pattern không dùng tới: `catch (Exception _)`, `case Point(var x, _)`."
+summary: "Use `_` for variables and patterns you do not need: `catch (Exception _)`, `case Point(var x, _)`."
 stages:
   - { version: 21, status: preview, jep: 443 }
   - { version: 22, status: final, jep: 456 }
@@ -13,14 +13,14 @@ migration:
 related: [underscore-identifier, record-patterns]
 ---
 
-## Vì sao
+## Why
 
-Biến bắt buộc khai báo nhưng không dùng (exception bị nuốt, tham số lambda thừa, thành phần record không cần) làm
-nhiễu code và sinh cảnh báo. `_` nói rõ ý định "cố tình bỏ qua".
+Variables that must be declared but are never used (swallowed exceptions, extra lambda parameters, unneeded record
+components) clutter code and trigger warnings. `_` states the intent: deliberately ignored.
 
-## Trước / sau
+## Before / after
 
-**Trước**
+**Before**
 
 ```java
 try { ... } catch (NumberFormatException ignored) { return 0; }

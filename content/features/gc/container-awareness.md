@@ -1,9 +1,9 @@
 ---
 id: container-awareness
-title: "JVM nhận biết container"
+title: "Container-aware JVM"
 short: "Container aware"
 track: gc
-summary: "JVM đọc giới hạn CPU/RAM từ cgroup; hỗ trợ cgroup v2 từ 15."
+summary: "The JVM reads CPU/RAM limits from cgroups; cgroup v2 support from 15."
 stages:
   - { version: 10, status: final, note: "UseContainerSupport" }
   - { version: 15, status: final, note: "cgroup v2" }
@@ -14,11 +14,11 @@ backports:
   - { release: "8u191", date: 2018-10-16 }
 ---
 
-## Vì sao
+## Why
 
-JVM trong Docker từng nhìn thấy RAM/CPU của cả máy host và bị OOM-kill. Container awareness là điều kiện để Java chạy
-đúng trên Kubernetes.
+A JVM in Docker used to see the host's RAM and CPUs and get OOM-killed. Container awareness is a prerequisite for
+running Java correctly on Kubernetes.
 
-## Lưu ý
+## Notes
 
-Dùng `-XX:MaxRAMPercentage` thay `-Xmx` cố định trong container.
+Use `-XX:MaxRAMPercentage` instead of a fixed `-Xmx` in containers.

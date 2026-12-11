@@ -3,7 +3,7 @@ id: switch-expressions
 title: "Switch expressions"
 short: "Switch expr"
 track: amber-syntax
-summary: "Switch trả về giá trị, cú pháp `case X ->` không fall-through, nhiều nhãn trên một case, `yield`."
+summary: "Switch returns a value, `case X ->` syntax without fall-through, several labels per case, `yield`."
 stages:
   - { version: 12, status: preview, jep: 325 }
   - { version: 13, status: preview, jep: 354 }
@@ -14,12 +14,12 @@ migration:
 related: [pattern-matching-switch, restricted-identifiers]
 ---
 
-## Vì sao
+## Why
 
-Switch statement kế thừa từ C dễ quên `break` và buộc phải gán biến trung gian. Switch expression sửa hai lỗi đó và
-là bước đệm cho pattern matching trong switch (Java 21).
+The switch statement inherited from C makes it easy to forget `break` and forces a temporary variable. Switch
+expressions fix both and pave the way for pattern matching in switch (Java 21).
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 
@@ -28,10 +28,10 @@ String label;
 switch (day) {
     case SATURDAY:
     case SUNDAY:
-        label = "Cuối tuần";
+        label = "Weekend";
         break;
     default:
-        label = "Ngày thường";
+        label = "Weekday";
 }
 ```
 
@@ -39,7 +39,7 @@ switch (day) {
 
 ```java
 String label = switch (day) {
-    case SATURDAY, SUNDAY -> "Cuối tuần";
-    default -> "Ngày thường";
+    case SATURDAY, SUNDAY -> "Weekend";
+    default -> "Weekday";
 };
 ```

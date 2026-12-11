@@ -15,7 +15,7 @@ Read `docs/conventions/content-style.md` and `docs/domain/glossary.md` first if 
 3. **Pick the track** from `content/tracks.yml` (the OpenJDK project if there is one; otherwise the principle or continuous track that explains *why* the change exists).
 4. **Scaffold** (new feature only): `npm run new-feature -- --track <track> --id <kebab-id> --version <first version>`.
 5. **Fill front matter**: `title`, `short` (≤ 16 chars, plain), `summary`, every `stages` entry in ascending order, `migration`. Decide `adjust` vs `aware` with the glossary; for `adjust` set `at`, `scope`, `priority`, `action`. Add `backports` only for verified 8uXX releases with dates. Add `related` both ways when meaningful.
-6. **Write the body**: `## Vì sao` (problem → why this solution), `## Trước / sau` for language/API/Loom features (Java 8 vs new, compiling code, correct fence language), optional `## Lưu ý`.
+6. **Write the body**: `## Why` (problem → why this solution), `## Before / after` for language/API/Loom features (Java 8 vs new, compiling code, correct fence language), optional `## Notes`.
 7. **Verify**: `npm run validate`, then `npm run build:site` and open `dist/index.html#<id>`: the feature appears on the right track at the right versions; the detail renders.
 8. **Gate**: `npm run check`.
 

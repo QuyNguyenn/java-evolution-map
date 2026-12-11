@@ -1,9 +1,9 @@
 ---
 id: pack200-removal
-title: "Gỡ Pack200"
-short: "Gỡ Pack200"
+title: "Pack200 removed"
+short: "Pack200 removed"
 track: cleanup
-summary: "Công cụ và API `java.util.jar.Pack200` bị gỡ."
+summary: "The tools and the `java.util.jar.Pack200` API were removed."
 stages:
   - { version: 11, status: deprecated-for-removal, jep: 336 }
   - { version: 14, status: removed, jep: 367 }
@@ -12,9 +12,9 @@ migration:
   at: [14]
   scope: source
   priority: low
-  action: "Dùng nén chuẩn (zip/gzip) hoặc thư viện ngoài."
+  action: "Use standard compression (zip/gzip) or an external library."
 ---
 
-## Vì sao
+## Why
 
-Pack200 nén JAR cho applet/Web Start qua mạng chậm – không còn lý do tồn tại.
+Pack200 compressed JARs for applets/Web Start over slow networks – no longer a reason to exist.

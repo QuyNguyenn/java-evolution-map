@@ -1,7 +1,7 @@
 ---
 id: crypto-algorithms
-title: "Thuật toán mật mã mới"
-short: "Crypto mới"
+title: "New cryptographic algorithms"
+short: "New crypto"
 track: security
 summary: "DRBG, SHA-3 (9); X25519, ChaCha20 (11); EdDSA (15); KEM API (21)."
 stages:
@@ -16,6 +16,7 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-Chuẩn mật mã liên tục thay đổi; JDK phải hỗ trợ thuật toán hiện đại để ứng dụng không phụ thuộc Bouncy Castle.
+Cryptographic standards keep changing; the JDK has to support modern algorithms so applications do not depend on
+Bouncy Castle.

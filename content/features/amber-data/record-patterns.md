@@ -3,7 +3,7 @@ id: record-patterns
 title: "Record patterns"
 short: "Record patterns"
 track: amber-data
-summary: "Phân rã record ngay trong instanceof/switch, hỗ trợ lồng nhau."
+summary: "Deconstruct records directly in instanceof/switch, including nested patterns."
 stages:
   - { version: 19, status: preview, jep: 405 }
   - { version: 20, status: preview, jep: 432 }
@@ -14,12 +14,12 @@ migration:
 related: [records, pattern-matching-switch, unnamed-variables]
 ---
 
-## Vì sao
+## Why
 
-Khi đã biết record "chính là dữ liệu của nó", compiler có thể tách các thành phần ra ngay trong pattern – giống
-destructuring ở các ngôn ngữ hàm.
+Once a record is known to *be* its data, the compiler can pull the components out in the pattern itself – like
+destructuring in functional languages.
 
-## Trước / sau
+## Before / after
 
 **Java 16**
 

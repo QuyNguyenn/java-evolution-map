@@ -1,31 +1,31 @@
 ---
 id: strong-encapsulation
-title: "Đóng gói mạnh nội bộ JDK"
+title: "Strong encapsulation of JDK internals"
 short: "Encapsulation"
 track: integrity
-summary: "API nội bộ (sun.*, com.sun.*) bị khóa dần: 9 cảnh báo, 16 chặn mặc định, 17 bỏ hẳn lối thoát `--illegal-access`."
+summary: "Internal APIs (sun.*, com.sun.*) were locked down step by step: warnings in 9, denied by default in 16, no escape hatch in 17."
 stages:
-  - { version: 9, status: final, jep: 260, note: "đóng gói API nội bộ, --illegal-access=permit" }
-  - { version: 16, status: default-change, jep: 396, note: "--illegal-access=deny mặc định" }
-  - { version: 17, status: removed, jep: 403, note: "bỏ option --illegal-access" }
+  - { version: 9, status: final, jep: 260, note: "internal APIs encapsulated, --illegal-access=permit" }
+  - { version: 16, status: default-change, jep: 396, note: "--illegal-access=deny by default" }
+  - { version: 17, status: removed, jep: 403, note: "--illegal-access option removed" }
 migration:
   impact: adjust
   at: [16, 17]
   scope: build
   priority: high
-  action: "Chạy `jdeps --jdk-internals`; thay API nội bộ (vd `sun.misc.BASE64Encoder` → `java.util.Base64`); nâng cấp thư viện; chỉ dùng `--add-opens` cụ thể như giải pháp tạm."
+  action: "Run `jdeps --jdk-internals`; replace internal APIs (e.g. `sun.misc.BASE64Encoder` → `java.util.Base64`); upgrade libraries; use targeted `--add-opens` only as a stopgap."
 related: [module-system, unsafe-memory-access]
 ---
 
-## Vì sao
+## Why
 
-Hàng nghìn thư viện dùng reflection chọc vào nội bộ JDK. Hệ quả: JDK không thể sửa hay tối ưu phần nội bộ mà không
-làm vỡ hệ sinh thái, và mọi bảo đảm an toàn đều có thể bị vượt qua. Lộ trình 9 → 16 → 17 cho hệ sinh thái 4 năm để
-thích nghi. Đây là thay đổi gây lỗi khi migrate nhiều nhất.
+Thousands of libraries used reflection to reach into JDK internals. As a result the JDK could not change or optimise
+its internals without breaking the ecosystem, and every safety guarantee could be bypassed. The 9 → 16 → 17 path gave
+the ecosystem four years to adapt. This is the change that breaks the most applications during migration.
 
-## Trước / sau
+## Before / after
 
-**Lỗi điển hình (Java 17+)**
+**Typical error (Java 17+)**
 
 ```text
 java.lang.reflect.InaccessibleObjectException:
@@ -33,12 +33,12 @@ java.lang.reflect.InaccessibleObjectException:
   module java.base does not "opens java.lang" to unnamed module
 ```
 
-**Cách xử lý**
+**How to handle it**
 
 ```bash
-# 1. Ưu tiên: nâng cấp thư viện (Lombok, Mockito, Spring, Hibernate, Gson, XStream...)
-# 2. Tạm thời: mở đúng package cần thiết
+# 1. Preferred: upgrade the library (Lombok, Mockito, Spring, Hibernate, Gson, XStream...)
+# 2. Temporary: open exactly the package that is needed
 java --add-opens java.base/java.lang=ALL-UNNAMED -jar app.jar
-# Phát hiện phụ thuộc API nội bộ
+# Find dependencies on internal APIs
 jdeps --jdk-internals app.jar
 ```

@@ -1,9 +1,9 @@
 ---
 id: version-string
-title: "Định dạng version string mới"
+title: "New version-string format"
 short: "Version string"
 track: defaults
-summary: "`java.version` là \"9\", \"11.0.2\", \"25.0.1\" thay vì \"1.8.0_xxx\"."
+summary: "`java.version` is \"9\", \"11.0.2\", \"25.0.1\" instead of \"1.8.0_xxx\"."
 stages:
   - { version: 9, status: behavior-change, jep: 223 }
 migration:
@@ -11,20 +11,21 @@ migration:
   at: [9]
   scope: source
   priority: medium
-  action: "Sửa code/script parse `java.version` kiểu `1.x`; dùng `Runtime.version()`."
+  action: "Fix code/scripts that parse `java.version` as `1.x`; use `Runtime.version()`."
 ---
 
-## Vì sao
+## Why
 
-Đánh số `1.x` là di sản từ thời Java 1.2. Chuẩn hóa `$FEATURE.$INTERIM.$UPDATE` chuẩn bị cho mô hình phát hành mới.
+The `1.x` numbering was a leftover from Java 1.2. The `$FEATURE.$INTERIM.$UPDATE` scheme prepared for the new release
+model.
 
-## Trước / sau
+## Before / after
 
-**Có thể vỡ khi migrate**
+**May break on migration**
 
 ```java
 String v = System.getProperty("java.version");     // "1.8.0_202"
-int major = Integer.parseInt(v.split("\\.")[1]);  // Java 25: "25.0.1" -> 0 hoặc lỗi
+int major = Integer.parseInt(v.split("\\.")[1]);  // Java 25: "25.0.1" -> 0 or an error
 ```
 
 **Java 9+**

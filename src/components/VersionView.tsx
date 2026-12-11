@@ -28,7 +28,7 @@ export function VersionView() {
               <>
                 Java {v.id}
                 {v.lts && <span class="lts-tag">LTS</span>}
-                {v.status === 'upcoming' && <span class="upcoming-tag">dự kiến</span>}
+                {v.status === 'upcoming' && <span class="upcoming-tag">upcoming</span>}
                 <span class="muted">
                   {' '}
                   · {v.ga} · class file {v.classFile}
@@ -81,14 +81,14 @@ function HopSummary({ from, to, features }: { from: Version; to: Version; featur
   return (
     <div class="hop">
       <div class="hop-title">
-        Chặng Java {from.id} → {to.id}
+        Hop Java {from.id} → {to.id}
       </div>
       <div class="hop-col">
-        <b>Nhận được ({gains.length})</b>
+        <b>You gain ({gains.length})</b>
         <div>{gains.map((f) => chip(f))}</div>
       </div>
       <div class="hop-col">
-        <b>⚠ Phải điều chỉnh ({fixes.length})</b>
+        <b>⚠ You must adjust ({fixes.length})</b>
         <div>{fixes.map((f) => chip(f))}</div>
       </div>
     </div>

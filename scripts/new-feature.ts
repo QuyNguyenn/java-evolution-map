@@ -22,27 +22,27 @@ const fail = (m: string): never => {
 };
 
 const { content } = loadContent();
-const track = values.track ?? fail('thiếu --track');
-const id = values.id ?? fail('thiếu --id');
-if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) fail('id phải là kebab-case');
+const track = values.track ?? fail('missing --track');
+const id = values.id ?? fail('missing --id');
+if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) fail('id must be kebab-case');
 if (!content.tracks.some((t) => t.id === track))
-  fail(`track không tồn tại: ${track}. Có: ${content.tracks.map((t) => t.id).join(', ')}`);
-if (content.features.some((f) => f.meta.id === id)) fail(`id đã tồn tại: ${id}`);
+  fail(`unknown track: ${track}. Available: ${content.tracks.map((t) => t.id).join(', ')}`);
+if (content.features.some((f) => f.meta.id === id)) fail(`id already exists: ${id}`);
 const version = Number(
   values.version ?? Math.max(...content.versions.filter((v) => v.status === 'released').map((v) => v.id)),
 );
 
 const file = join(ROOT, 'content', 'features', track, `${id}.md`);
-if (existsSync(file)) fail(`file đã tồn tại: ${file}`);
+if (existsSync(file)) fail(`file already exists: ${file}`);
 mkdirSync(join(ROOT, 'content', 'features', track), { recursive: true });
 writeFileSync(
   file,
   `---
 id: ${id}
-title: "${values.title ?? 'TODO tiêu đề'}"
+title: "${values.title ?? 'TODO title'}"
 short: "TODO"
 track: ${track}
-summary: "TODO một câu mô tả thay đổi."
+summary: "TODO one sentence describing the change."
 stages:
   - { version: ${version}, status: preview, jep: 0 }
 migration:
@@ -50,23 +50,23 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-TODO: vấn đề mà Java gặp phải trước thay đổi này, và vì sao giải pháp được chọn. Ghi nguồn (JEP/release notes).
+TODO: the problem Java had before this change, and why this solution was chosen. Cite sources (JEP/release notes).
 
-## Trước / sau
+## Before / after
 
-**Trước**
+**Before**
 
 \`\`\`java
 // TODO
 \`\`\`
 
-**Sau (Java ${version})**
+**After (Java ${version})**
 
 \`\`\`java
 // TODO
 \`\`\`
 `,
 );
-console.log(`✓ đã tạo ${file}\n  Sửa mọi TODO (jep: 0 là placeholder), rồi chạy: npm run validate`);
+console.log(`✓ created ${file}\n  Fill in every TODO (jep: 0 is a placeholder), then run: npm run validate`);

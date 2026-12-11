@@ -39,7 +39,7 @@ describe('semantic checks', () => {
     features: [
       {
         file: 'content/features/t/a.md',
-        sections: { 'Vì sao': 'because' },
+        sections: { Why: 'because' },
         meta: {
           id: 'a',
           title: 'A',
@@ -63,10 +63,10 @@ describe('semantic checks', () => {
     c.features[0].meta.related = ['missing'];
     const msgs = semanticChecks(c).map((p) => p.message);
     expect(msgs.some((m) => m.includes('30'))).toBe(true);
-    expect(msgs.some((m) => m.includes('track không tồn tại'))).toBe(true);
+    expect(msgs.some((m) => m.includes('unknown track'))).toBe(true);
     expect(msgs.some((m) => m.includes('missing'))).toBe(true);
   });
-  it('rejects unsorted stages, missing "Vì sao" and migration.at outside stages', () => {
+  it('rejects unsorted stages, missing "Why" and migration.at outside stages', () => {
     const c = base();
     c.features[0].meta.stages = [
       { version: 9, status: 'final' },
@@ -81,8 +81,8 @@ describe('semantic checks', () => {
       action: 'do something',
     };
     const msgs = semanticChecks(c).map((p) => p.message);
-    expect(msgs.some((m) => m.includes('tăng dần'))).toBe(true);
-    expect(msgs.some((m) => m.includes('Vì sao'))).toBe(true);
+    expect(msgs.some((m) => m.includes('ascending'))).toBe(true);
+    expect(msgs.some((m) => m.includes('Why'))).toBe(true);
     expect(msgs.some((m) => m.includes('migration.at'))).toBe(true);
   });
 });

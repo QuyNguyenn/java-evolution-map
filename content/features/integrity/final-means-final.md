@@ -3,7 +3,7 @@ id: final-means-final
 title: "Prepare to make final mean final"
 short: "Final = final"
 track: integrity
-summary: "Cảnh báo khi dùng deep reflection để sửa field `final` (sau Java 25)."
+summary: "Warnings when deep reflection mutates `final` fields (after Java 25)."
 stages:
   - { version: 26, status: behavior-change, jep: 500 }
 migration:
@@ -12,11 +12,11 @@ migration:
 related: [strong-encapsulation]
 ---
 
-## Vì sao
+## Why
 
-Nếu field `final` có thể bị sửa qua reflection, JIT không dám tối ưu coi nó là hằng số. Bước tiếp theo của
-integrity by default, mở đường cho tối ưu hiệu năng.
+If a `final` field can be changed through reflection, the JIT cannot treat it as a constant. The next step of
+integrity by default, opening the way for performance optimisations.
 
-## Lưu ý
+## Notes
 
-Ngoài phạm vi migrate lên 25, nhưng nên kiểm tra sớm: thư viện serialization/DI có thể sửa field final.
+Outside the scope of a migration to 25, but worth checking early: serialization/DI libraries may mutate final fields.

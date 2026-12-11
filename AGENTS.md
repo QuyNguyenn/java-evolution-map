@@ -42,7 +42,7 @@ npx openspec list          # changes in flight
 3. **Content changes go through skills**: `add-feature`, `add-java-version`, `review-content`. Follow them step by step.
 4. **Behaviour, convention or model changes go through OpenSpec**: propose → owner approves → apply → archive. Content-only additions use a change with `skip_specs: true`.
 5. **Never edit generated output** (`dist/`, the Excel file) or `openspec/specs/` directly.
-6. **Write content in Vietnamese, keep technical terms in English** – see `docs/conventions/content-style.md`.
+6. **English everywhere**: content, UI, code, comments, docs, specs, commit messages, branch names and PR text – see `docs/conventions/content-style.md`.
 7. **Work on a branch, open a PR** to `master`; never push to `master`.
 
 ## Definition of done

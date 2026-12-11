@@ -1,9 +1,9 @@
 ---
 id: this-escape-lint
-title: "Cảnh báo this-escape"
+title: "this-escape warning"
 short: "this-escape"
 track: tooling
-summary: "javac cảnh báo khi constructor để lộ `this` trước khi khởi tạo xong."
+summary: "javac warns when a constructor leaks `this` before initialisation completes."
 stages:
   - { version: 21, status: final }
 migration:
@@ -11,10 +11,10 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-Gọi method có thể override trong constructor là lỗi tinh vi kinh điển.
+Calling an overridable method from a constructor is a classic subtle bug.
 
-## Lưu ý
+## Notes
 
-Build dùng `-Werror` kèm `-Xlint:all` có thể fail vì cảnh báo mới.
+Builds using `-Werror` with `-Xlint:all` may fail because of the new warning.

@@ -33,7 +33,7 @@ export function MetroMap() {
   const todayX = layout.xOfDate(today);
 
   return (
-    <section class="map" aria-label="Bản đồ tiến hóa Java">
+    <section class="map" aria-label="Java evolution map">
       <div class="map-legend">
         {CATEGORIES.map((c) => (
           <span key={c} class="legend-item">
@@ -41,9 +41,9 @@ export function MetroMap() {
           </span>
         ))}
         <span class="legend-item">
-          <span class="legend-swatch tentative" /> Dự kiến
+          <span class="legend-swatch tentative" /> Expected
         </span>
-        <span class="legend-hint">Bấm vào ga để xem chi tiết · bấm tên tuyến để thu gọn/mở rộng</span>
+        <span class="legend-hint">Click a station for details · click a line name to collapse/expand</span>
       </div>
       <div class="map-body" ref={bodyRef}>
         <div class="map-labels" style={{ height: `${layout.height}px` }}>
@@ -67,7 +67,7 @@ export function MetroMap() {
           )}
         </div>
         <div class="map-scroll" ref={scrollRef}>
-          <svg width={layout.width} height={layout.height} role="img" aria-label="Metro map các phiên bản Java">
+          <svg width={layout.width} height={layout.height} role="img" aria-label="Metro map of Java releases">
             {layout.columns.map((c) =>
               c.lts ? (
                 <rect key={`lts${c.version}`} class="lts-band" x={c.x - 48} y={0} width={96} height={layout.height} />
@@ -94,7 +94,7 @@ export function MetroMap() {
               <g class="today">
                 <line x1={todayX} x2={todayX} y1={L.axisH - 14} y2={layout.height} />
                 <text x={todayX + 4} y={L.axisH - 4}>
-                  Hôm nay
+                  Today
                 </text>
               </g>
             )}

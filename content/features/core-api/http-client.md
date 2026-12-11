@@ -1,6 +1,6 @@
 ---
 id: http-client
-title: "HTTP Client chuẩn"
+title: "Standard HTTP Client"
 short: "HTTP Client"
 track: core-api
 summary: "java.net.http: HTTP/2, async, WebSocket (11); AutoCloseable (21); HTTP/3 (26)."
@@ -14,11 +14,11 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-`HttpURLConnection` từ thời Java 1.1 khó dùng, không hỗ trợ HTTP/2; ai cũng phải dùng Apache HttpClient hoặc OkHttp.
+`HttpURLConnection` from Java 1.1 is awkward and has no HTTP/2; everyone used Apache HttpClient or OkHttp instead.
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 

@@ -39,7 +39,7 @@ export async function buildSite(outDir = join(ROOT, 'dist')): Promise<{ file: st
   const { content, problems } = loadContent();
   if (problems.length) {
     for (const p of problems) console.error(`  ${p.file}: ${p.message}`);
-    throw new Error(`${problems.length} vấn đề trong content/ – chạy npm run validate`);
+    throw new Error(`${problems.length} problem(s) in content/ – run npm run validate`);
   }
 
   const order = new Map(content.tracks.map((t, i) => [t.id, i]));
@@ -51,9 +51,9 @@ export async function buildSite(outDir = join(ROOT, 'dist')): Promise<{ file: st
         summary: marked.parseInline(meta.summary) as string,
         action: marked.parseInline(meta.migration.action ?? '') as string,
         note: marked.parseInline(meta.migration.note ?? '') as string,
-        why: md(sections['Vì sao']),
-        code: md(sections['Trước / sau']),
-        notes: md(sections['Lưu ý']),
+        why: md(sections['Why']),
+        code: md(sections['Before / after']),
+        notes: md(sections['Notes']),
       },
       text: plain(
         [
@@ -62,9 +62,9 @@ export async function buildSite(outDir = join(ROOT, 'dist')): Promise<{ file: st
           meta.short,
           meta.summary,
           ...meta.stages.map((s) => (s.jep ? `jep ${s.jep}` : '')),
-          sections['Vì sao'],
-          sections['Trước / sau'],
-          sections['Lưu ý'],
+          sections['Why'],
+          sections['Before / after'],
+          sections['Notes'],
           meta.migration.action ?? '',
         ].join(' '),
       ).toLowerCase(),
@@ -97,12 +97,12 @@ export async function buildSite(outDir = join(ROOT, 'dist')): Promise<{ file: st
   const json = JSON.stringify(dataset).replace(/</g, '\\u003c');
 
   const html = `<!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Java 8 → 25: bản đồ tiến hóa</title>
-<meta name="claude:search" content="Bản đồ tương tác các thay đổi của Java từ Java 8 đến Java 25, kèm hướng đi 26–28. Metro map theo dự án OpenJDK (Amber, Loom, Panama, Valhalla, Leyden, Jigsaw) và theo phiên bản, với chi tiết từng tính năng, code trước/sau và đánh dấu việc cần làm khi migrate. Giống một roadmap hay timeline JEP có bộ lọc và tìm kiếm.">
+<title>Java 8 → 25: evolution map</title>
+<meta name="claude:search" content="Interactive map of how Java changed from Java 8 to Java 25, with direction for 26–28. A metro map by OpenJDK project (Amber, Loom, Panama, Valhalla, Leyden, Jigsaw) and by release, with details for each feature, before/after code and markers for what a migration must change. Works like a JEP roadmap or release timeline with search and filters.">
 <style>${css}</style>
 </head>
 <body>

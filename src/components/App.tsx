@@ -17,32 +17,32 @@ export function App() {
   return (
     <main>
       <header class="page-header">
-        <h1>Java 8 → 25: bản đồ tiến hóa</h1>
+        <h1>Java 8 → 25: evolution map</h1>
         <p class="lead">
-          {total} thay đổi từ Java {lts[0].id} đến {lastLts}
-          {after.length > 0 && ` (kèm hướng đi ${after[0]}–${after[after.length - 1]})`}, xếp theo các{' '}
-          <b>dự án OpenJDK</b>, <b>nguyên tắc định hướng</b> và <b>cải tiến liên tục</b>. Mỗi tuyến là một dự án; mỗi ga
-          là một giai đoạn ở một phiên bản. {adjust} thay đổi được đánh dấu <span class="impact">⚠</span> cần điều chỉnh
-          khi migrate.
+          {total} changes from Java {lts[0].id} to {lastLts}
+          {after.length > 0 && ` (plus direction for ${after[0]}–${after[after.length - 1]})`}, organised by{' '}
+          <b>OpenJDK project</b>, <b>guiding principle</b> and <b>continuous improvement</b>. Each line is a project;
+          each station is one stage in one release. {adjust} changes marked <span class="impact">⚠</span> need
+          adjustment when migrating.
         </p>
         <details class="howto">
-          <summary>Cách đọc</summary>
+          <summary>How to read this map</summary>
           <ul>
             <li>
-              Trục ngang là thời gian thật: khoảng trống 8 → 9 dài 3,5 năm là lý do Java chuyển sang phát hành 6
-              tháng/bản.
+              The horizontal axis is real time: the 3.5-year gap between 8 and 9 is why Java moved to a six-month
+              release cadence.
             </li>
             <li>
-              Một tính năng lớn đi qua nhiều ga: incubator → preview (nhiều vòng) → final. Các ga của cùng tính năng
-              được nối bằng đường mảnh.
+              A large feature passes through several stations: incubator → preview (several rounds) → final. Stations of
+              the same feature are joined by a thin line.
             </li>
             <li>
-              Tuyến "Backport về Java 8" cho biết thay đổi nào đã có trong các bản update 8uXXX – baseline thật của dự
-              án là bản update cụ thể.
+              The "Backported to Java 8" lane shows changes already shipped in 8uXXX updates – a project's real baseline
+              is its specific Java 8 update.
             </li>
             <li>
-              Bên dưới bản đồ: xem theo dự án (đọc ngang) hoặc theo phiên bản (đọc dọc). Mỗi bản LTS có tóm tắt chặng:
-              nhận được gì, phải sửa gì.
+              Below the map: browse by project (read across) or by release (read down). Each LTS release summarises its
+              hop: what you gain and what you must fix.
             </li>
           </ul>
         </details>
@@ -51,7 +51,7 @@ export function App() {
       <MetroMap />
       {view === 'track' ? <TrackView /> : <VersionView />}
       <footer class="page-footer">
-        Nguồn: openjdk.org (JEP & trang JDK N), release notes. Dữ liệu build lúc{' '}
+        Sources: openjdk.org (JEPs & JDK project pages), release notes. Data built at{' '}
         {data.builtAt.slice(0, 16).replace('T', ' ')} UTC ·{' '}
         <a href="https://github.com/QuyNguyenn/java-evolution-map" target="_blank" rel="noopener">
           GitHub

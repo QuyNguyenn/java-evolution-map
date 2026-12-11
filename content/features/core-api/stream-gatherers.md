@@ -1,9 +1,9 @@
 ---
 id: stream-gatherers
-title: "Stream Gatherers"
+title: "Stream gatherers"
 short: "Gatherers"
 track: core-api
-summary: "`Stream.gather()` cho intermediate operation tùy biến: windowFixed, windowSliding, fold, scan, mapConcurrent."
+summary: "`Stream.gather()` for custom intermediate operations: windowFixed, windowSliding, fold, scan, mapConcurrent."
 stages:
   - { version: 22, status: preview, jep: 461 }
   - { version: 23, status: preview, jep: 473 }
@@ -14,14 +14,14 @@ migration:
 related: [stream-api]
 ---
 
-## Vì sao
+## Why
 
-Collector cho phép tùy biến thao tác kết thúc, nhưng thao tác trung gian bị giới hạn ở tập có sẵn. Gatherer mở rộng
-Stream theo cách Collector đã làm.
+Collectors made terminal operations extensible, but intermediate operations were limited to the built-in set.
+Gatherers extend Stream the way Collectors did.
 
-## Trước / sau
+## Before / after
 
-**Java 8 – chia batch**
+**Java 8 – batching**
 
 ```java
 List<List<Order>> batches = new ArrayList<>();

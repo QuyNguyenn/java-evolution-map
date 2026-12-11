@@ -1,9 +1,9 @@
 ---
 id: obsolete-jvm-flags
-title: "JVM flags lỗi thời"
+title: "Obsolete JVM flags"
 short: "JVM flags"
 track: tooling
-summary: "Nhiều flag cũ bị bỏ qua kèm cảnh báo hoặc khiến JVM không khởi động ('Unrecognized VM option')."
+summary: "Many old flags are ignored with a warning or make the JVM refuse to start ('Unrecognized VM option')."
 stages:
   - { version: 9, status: behavior-change, note: "GC logging flags" }
   - { version: 14, status: behavior-change, note: "CMS flags" }
@@ -14,11 +14,11 @@ migration:
   at: [9, 14, 17, 24]
   scope: runtime
   priority: high
-  action: "Rà toàn bộ JAVA_OPTS/Dockerfile/script; chạy thử `java <flags> -version` trên JDK đích."
+  action: "Review all JAVA_OPTS/Dockerfiles/scripts; run `java <flags> -version` on the target JDK."
 related: [unified-logging, cms-removal]
 ---
 
-## Vì sao
+## Why
 
-JVM dọn dẹp flag theo vòng deprecated → obsolete (bỏ qua) → expired (lỗi). Cấu hình tích lũy nhiều năm trong
-Dockerfile, systemd, script là nơi dễ sót.
+The JVM retires flags in rounds: deprecated → obsolete (ignored) → expired (error). Configuration accumulated over
+years in Dockerfiles, systemd units and scripts is where they hide.

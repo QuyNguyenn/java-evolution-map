@@ -23,9 +23,9 @@
 
 ## Groups and tracks
 
-- **Dự án OpenJDK** – long-running projects delivering in stages: Amber (language), Loom (concurrency), Panama (native interop, SIMD), Valhalla (value types), Leyden & Lilliput (startup, footprint), Jigsaw (modules).
-- **Nguyên tắc định hướng** – cross-cutting directions: Integrity by default, legacy cleanup, modern defaults.
-- **Cải tiến liên tục** – steady improvements without a named project: GC & runtime, core API, tooling, security, observability, platform & release.
+- **OpenJDK projects** – long-running projects delivering in stages: Amber (language), Loom (concurrency), Panama (native interop, SIMD), Valhalla (value types), Leyden & Lilliput (startup, footprint), Jigsaw (modules).
+- **Guiding principles** – cross-cutting directions: Integrity by default, legacy cleanup, modern defaults.
+- **Continuous improvement** – steady improvements without a named project: GC & runtime, core API, tooling, security, observability, platform & release.
 
 ## Other terms
 

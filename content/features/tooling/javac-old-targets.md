@@ -1,9 +1,9 @@
 ---
 id: javac-old-targets
-title: "javac bỏ target cũ"
-short: "Target cũ"
+title: "javac drops old targets"
+short: "Old targets"
 track: tooling
-summary: "Bỏ hỗ trợ 1.5 (9), 6 (12), 7 (20)."
+summary: "Support for 1.5 (9), 6 (12) and 7 (20) removed."
 stages:
   - { version: 9, status: removed, note: "1.5" }
   - { version: 12, status: removed, note: "6" }
@@ -13,9 +13,9 @@ migration:
   at: [20]
   scope: build
   priority: low
-  action: "Nâng target tối thiểu lên 8."
+  action: "Raise the minimum target to 8."
 ---
 
-## Vì sao
+## Why
 
-Hỗ trợ target quá cũ tốn chi phí kiểm thử mà gần như không ai dùng.
+Supporting very old targets costs testing effort while almost nobody uses them.

@@ -3,7 +3,7 @@ id: javac-release
 title: "javac --release"
 short: "--release"
 track: tooling
-summary: "Biên dịch cho phiên bản đích với đúng API của phiên bản đó."
+summary: "Compile for a target release against exactly that release's API."
 stages:
   - { version: 9, status: final, jep: 247 }
 migration:
@@ -11,11 +11,11 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-`-source 8 -target 8` trên JDK mới vẫn cho phép gọi API không tồn tại trong Java 8 – lỗi chỉ lộ ra lúc chạy.
-`--release` kiểm tra cả API.
+`-source 8 -target 8` on a newer JDK still lets code call APIs that do not exist in Java 8 – the error only shows up
+at run time. `--release` checks the API too.
 
-## Lưu ý
+## Notes
 
-Maven: `<maven.compiler.release>`. Rất hữu ích ở giai đoạn 1 của migrate: chạy JDK 25 nhưng vẫn build `--release 8`.
+Maven: `<maven.compiler.release>`. Very useful in phase 1 of a migration: run on JDK 25 while still building with `--release 8`.

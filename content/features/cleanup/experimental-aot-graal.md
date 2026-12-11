@@ -1,9 +1,9 @@
 ---
 id: experimental-aot-graal
-title: "Gỡ jaotc & Graal JIT thử nghiệm"
-short: "Gỡ jaotc"
+title: "jaotc & experimental Graal JIT removed"
+short: "jaotc removed"
 track: cleanup
-summary: "AOT compiler thử nghiệm (9) và Graal JIT (10) bị gỡ khỏi JDK chuẩn ở 17."
+summary: "The experimental AOT compiler (9) and Graal JIT (10) were removed from the standard JDK in 17."
 stages:
   - { version: 9, status: experimental, jep: 295, note: "jaotc" }
   - { version: 10, status: experimental, jep: 317, note: "Graal JIT" }
@@ -13,10 +13,11 @@ migration:
   at: [17]
   scope: runtime
   priority: low
-  action: "Bỏ flag `-XX:+UseJVMCICompiler`/jaotc; dùng GraalVM nếu cần native image."
+  action: "Drop `-XX:+UseJVMCICompiler`/jaotc flags; use GraalVM if you need native images."
 related: [aot-cache]
 ---
 
-## Vì sao
+## Why
 
-Ít người dùng, chi phí bảo trì lớn; GraalVM tiếp tục phát triển độc lập. Leyden về sau chọn hướng AOT khác.
+Few users and a large maintenance cost; GraalVM continues independently. Leyden later chose a different AOT
+direction.

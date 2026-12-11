@@ -1,9 +1,9 @@
 ---
 id: scoped-values
-title: "Scoped Values"
-short: "Scoped Values"
+title: "Scoped values"
+short: "Scoped values"
 track: loom
-summary: "Chia sẻ dữ liệu bất biến trong phạm vi lời gọi – thay thế ThreadLocal, hiệu quả với virtual threads."
+summary: "Share immutable data within a call scope – a replacement for ThreadLocal that suits virtual threads."
 stages:
   - { version: 20, status: incubator, jep: 429 }
   - { version: 21, status: preview, jep: 446 }
@@ -17,12 +17,13 @@ migration:
 related: [virtual-threads, structured-concurrency]
 ---
 
-## Vì sao
+## Why
 
-ThreadLocal có ba vấn đề: giá trị sửa được ở bất cứ đâu, vòng đời không rõ (dễ rò rỉ trong thread pool), và tốn bộ
-nhớ khi có hàng triệu virtual thread kế thừa. Scoped value bất biến và tự hết hiệu lực khi ra khỏi phạm vi.
+ThreadLocal has three problems: the value can be changed anywhere, its lifetime is unclear (easy to leak in thread
+pools), and it costs memory when millions of virtual threads inherit it. A scoped value is immutable and expires when
+the scope ends.
 
-## Trước / sau
+## Before / after
 
 **ThreadLocal**
 
@@ -37,5 +38,5 @@ try { handle(request); } finally { CURRENT.remove(); }
 ```java
 static final ScopedValue<User> CURRENT = ScopedValue.newInstance();
 ScopedValue.where(CURRENT, user).run(() -> handle(request));
-// bên trong: CURRENT.get()
+// inside: CURRENT.get()
 ```

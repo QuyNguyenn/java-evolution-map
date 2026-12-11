@@ -14,7 +14,7 @@ license: MIT
 ## Claude artifact (optional, when the owner uses it)
 
 1. `npm run build:site`.
-2. Publish `dist/index.html` as `index.html` to the existing artifact (find it with the artifact list tool by title "Java 8 → 25: bản đồ tiến hóa"; republish with its slug and current version) – do not create a second artifact.
+2. Publish `dist/index.html` as `index.html` to the existing artifact (find it with the artifact list tool by title "Java 8 → 25: evolution map"; republish with its slug and current version) – do not create a second artifact.
 3. Tell the owner what changed in one sentence.
 
 ## Excel

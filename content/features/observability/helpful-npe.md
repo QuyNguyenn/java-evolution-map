@@ -3,20 +3,20 @@ id: helpful-npe
 title: "Helpful NullPointerExceptions"
 short: "Helpful NPE"
 track: observability
-summary: "Message NPE chỉ rõ biến/biểu thức nào null."
+summary: "NPE messages name the variable or expression that was null."
 stages:
   - { version: 14, status: final, jep: 358 }
-  - { version: 15, status: default-change, note: "bật mặc định" }
+  - { version: 15, status: default-change, note: "enabled by default" }
 migration:
   impact: aware
   priority: low
 ---
 
-## Vì sao
+## Why
 
-`NullPointerException` ở dòng `a.b().c().d()` không cho biết phần nào null.
+A `NullPointerException` on `a.b().c().d()` did not say which part was null.
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 
@@ -32,6 +32,6 @@ Exception in thread "main" java.lang.NullPointerException:
   Cannot invoke "Address.city()" because the return value of "User.address()" is null
 ```
 
-## Lưu ý
+## Notes
 
-Test assert trên message của NPE có thể cần cập nhật.
+Tests asserting on NPE messages may need updating.

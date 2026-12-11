@@ -1,9 +1,9 @@
 ---
 id: lambda-expressions
-title: "Lambda & method reference"
+title: "Lambdas & method references"
 short: "Lambda"
 track: amber-syntax
-summary: "Hàm như giá trị: lambda, method reference, functional interface – mốc xuất phát của Java hiện đại."
+summary: "Functions as values: lambdas, method references and functional interfaces – the starting point of modern Java."
 stages:
   - { version: 8, status: final, note: "JSR 335" }
 migration:
@@ -12,12 +12,12 @@ migration:
 related: [stream-api, default-methods]
 ---
 
-## Vì sao
+## Why
 
-Trước Java 8, truyền hành vi cho một method phải dùng anonymous class dài dòng. Lambda giúp viết API kiểu hàm
-(Stream, Optional, CompletableFuture) và là nền móng cho gần như mọi cải tiến API sau này.
+Before Java 8, passing behaviour to a method required a verbose anonymous class. Lambdas made functional-style APIs
+(Stream, Optional, CompletableFuture) practical and underpin almost every later API improvement.
 
-## Trước / sau
+## Before / after
 
 **Java 7**
 

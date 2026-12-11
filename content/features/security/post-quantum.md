@@ -1,9 +1,9 @@
 ---
 id: post-quantum
-title: "Mật mã hậu lượng tử (PQC)"
+title: "Post-quantum cryptography (PQC)"
 short: "Post-quantum"
 track: security
-summary: "ML-KEM, ML-DSA (24); KDF API (25); PEM (25, preview); hybrid key exchange cho TLS 1.3 (27)."
+summary: "ML-KEM, ML-DSA (24); KDF API (25); PEM (25, preview); hybrid key exchange for TLS 1.3 (27)."
 stages:
   - { version: 24, status: final, jep: 496, note: "ML-KEM" }
   - { version: 24, status: final, jep: 497, note: "ML-DSA" }
@@ -16,7 +16,7 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-Máy tính lượng tử tương lai có thể phá RSA/ECC; dữ liệu mã hóa hôm nay có thể bị lưu lại để giải mã sau
-("harvest now, decrypt later"). Chuyển dịch sang thuật toán chuẩn FIPS 203/204 cần bắt đầu sớm.
+Future quantum computers may break RSA/ECC; data encrypted today can be stored and decrypted later ("harvest now,
+decrypt later"). Moving to the FIPS 203/204 algorithms has to start early.

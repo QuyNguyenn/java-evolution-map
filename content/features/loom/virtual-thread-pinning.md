@@ -1,9 +1,9 @@
 ---
 id: virtual-thread-pinning
-title: "synchronized không còn pin virtual thread"
-short: "Hết pinning"
+title: "synchronized no longer pins virtual threads"
+short: "No pinning"
 track: loom
-summary: "Từ 24, block trong `synchronized` không còn giữ chặt carrier thread."
+summary: "From 24, blocking inside `synchronized` no longer holds on to the carrier thread."
 stages:
   - { version: 24, status: final, jep: 491 }
 migration:
@@ -12,11 +12,11 @@ migration:
 related: [virtual-threads]
 ---
 
-## Vì sao
+## Why
 
-Ở Java 21–23, virtual thread bị "ghim" (pinned) vào carrier thread khi block bên trong `synchronized`, làm mất lợi
-ích scalability – một hạn chế lớn khi dùng thư viện cũ. Java 24 sửa tận gốc trong JVM.
+In Java 21–23 a virtual thread was pinned to its carrier thread when it blocked inside `synchronized`, losing the
+scalability benefit – a major limitation with older libraries. Java 24 fixes it in the JVM itself.
 
-## Lưu ý
+## Notes
 
-Nếu dừng ở Java 21: đổi `synchronized` quanh I/O dài sang `ReentrantLock`, theo dõi JFR event `jdk.VirtualThreadPinned`.
+If you stop at Java 21: switch `synchronized` around long I/O to `ReentrantLock` and watch the JFR event `jdk.VirtualThreadPinned`.

@@ -1,25 +1,25 @@
 ---
 id: annotation-processing
-title: "javac không tự chạy annotation processor"
+title: "javac no longer runs annotation processors implicitly"
 short: "Annotation proc."
 track: tooling
-summary: "Processor trên classpath (Lombok, MapStruct...) không chạy nếu không cấu hình tường minh."
+summary: "Processors found on the classpath (Lombok, MapStruct...) do not run unless configured explicitly."
 stages:
-  - { version: 21, status: behavior-change, note: "cảnh báo" }
+  - { version: 21, status: behavior-change, note: "warning" }
   - { version: 23, status: default-change }
 migration:
   impact: adjust
   at: [23]
   scope: build
   priority: high
-  action: "Khai báo `annotationProcessorPaths` (Maven) / `annotationProcessor` (Gradle), hoặc thêm `-proc:full`."
+  action: "Declare `annotationProcessorPaths` (Maven) / `annotationProcessor` (Gradle), or add `-proc:full`."
 ---
 
-## Vì sao
+## Why
 
-Tự động chạy mọi processor tìm thấy trên classpath là rủi ro: một dependency bắc cầu có thể chạy code lúc biên dịch.
+Running every processor found on the classpath is a risk: a transitive dependency could execute code at compile time.
 
-## Trước / sau
+## Before / after
 
 **Maven**
 
@@ -34,7 +34,7 @@ Tự động chạy mọi processor tìm thấy trên classpath là rủi ro: m�
 </plugin>
 ```
 
-**Hoặc**
+**Or**
 
 ```bash
 javac -proc:full ...

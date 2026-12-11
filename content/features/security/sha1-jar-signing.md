@@ -1,9 +1,9 @@
 ---
 id: sha1-jar-signing
-title: "JAR ký bằng SHA-1 bị coi như không ký"
-short: "SHA-1 JAR"
+title: "SHA-1 signed JARs treated as unsigned"
+short: "SHA-1 JARs"
 track: security
-summary: "Chữ ký SHA-1 trên JAR bị vô hiệu."
+summary: "SHA-1 signatures on JARs are no longer accepted."
 stages:
   - { version: 18, status: default-change }
 migration:
@@ -11,9 +11,9 @@ migration:
   at: [18]
   scope: build
   priority: low
-  action: "Ký lại JAR bằng SHA-256 trở lên."
+  action: "Re-sign JARs with SHA-256 or stronger."
 ---
 
-## Vì sao
+## Why
 
-SHA-1 đã bị phá về mặt thực tế (va chạm có chủ đích).
+SHA-1 is practically broken (chosen-prefix collisions).

@@ -1,9 +1,9 @@
 ---
 id: javah-removal
-title: "Gỡ công cụ javah"
-short: "Gỡ javah"
+title: "javah tool removed"
+short: "javah removed"
 track: cleanup
-summary: "Sinh header JNI bằng `javac -h`."
+summary: "Generate JNI headers with `javac -h`."
 stages:
   - { version: 10, status: removed, jep: 313 }
 migration:
@@ -11,9 +11,9 @@ migration:
   at: [10]
   scope: build
   priority: low
-  action: "Dùng `javac -h <dir>`."
+  action: "Use `javac -h <dir>`."
 ---
 
-## Vì sao
+## Why
 
-Chức năng đã được tích hợp vào javac từ Java 8.
+The functionality had already been part of javac since Java 8.

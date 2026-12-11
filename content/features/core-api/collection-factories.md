@@ -12,11 +12,12 @@ migration:
   priority: medium
 ---
 
-## Vì sao
+## Why
 
-Tạo một collection nhỏ bất biến trong Java 8 cần 3–4 dòng hoặc `Arrays.asList` (sửa được phần tử).
+Creating a small immutable collection in Java 8 took three or four lines, or `Arrays.asList` (whose elements can be
+changed).
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 
@@ -33,6 +34,6 @@ List<String> roles = List.of("ADMIN", "USER");
 Map<String, Integer> m = Map.of("a", 1, "b", 2);
 ```
 
-## Lưu ý
+## Notes
 
-Không chấp nhận null; thứ tự lặp `Set.of`/`Map.of` thay đổi giữa các lần chạy JVM – không viết test phụ thuộc thứ tự.
+Nulls are rejected; iteration order of `Set.of`/`Map.of` changes between JVM runs – do not write tests that depend on it.

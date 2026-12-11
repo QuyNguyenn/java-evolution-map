@@ -1,9 +1,9 @@
 ---
 id: class-file-versions
-title: "Class file version tăng theo từng bản"
+title: "Class-file version bumps every release"
 short: "Class file ver."
 track: tooling
-summary: "Java 8 = 52, 11 = 55, 17 = 61, 21 = 65, 25 = 69 – thư viện bytecode cũ không đọc được class mới."
+summary: "Java 8 = 52, 11 = 55, 17 = 61, 21 = 65, 25 = 69 – old bytecode libraries cannot read newer classes."
 stages:
   - { version: 11, status: behavior-change, note: "55" }
   - { version: 17, status: behavior-change, note: "61" }
@@ -14,27 +14,27 @@ migration:
   at: [11, 17, 21, 25]
   scope: build
   priority: high
-  action: "Nâng cấp mọi thư viện/plugin thao tác bytecode lên bản hỗ trợ JDK đích."
+  action: "Upgrade every bytecode-processing library and plugin to a version that supports the target JDK."
 related: [class-file-api]
 ---
 
-## Vì sao
+## Why
 
-Mỗi bản Java mới tăng major version của class file. Mọi công cụ đọc bytecode (ASM, ByteBuddy, JaCoCo, Lombok, Spring…)
-phải biết phiên bản đó – nguyên nhân phổ biến nhất của lỗi khi nâng cấp JDK.
+Each Java release increments the class-file major version. Every tool that reads bytecode (ASM, ByteBuddy, JaCoCo,
+Lombok, Spring…) must know that version – the most common cause of failures when upgrading the JDK.
 
-## Trước / sau
+## Before / after
 
-**Lỗi điển hình**
+**Typical error**
 
 ```text
 java.lang.IllegalArgumentException: Unsupported class file major version 69
 ```
 
-**Cách xử lý**
+**How to handle it**
 
 ```bash
-# Nâng cấp: ASM, ByteBuddy, Javassist, Lombok, JaCoCo, Mockito, AspectJ,
-# Spring, Hibernate, maven-compiler/surefire/shade plugin, Gradle
+# Upgrade: ASM, ByteBuddy, Javassist, Lombok, JaCoCo, Mockito, AspectJ,
+# Spring, Hibernate, maven-compiler/surefire/shade plugins, Gradle
 mvn versions:display-dependency-updates
 ```

@@ -1,9 +1,9 @@
 ---
 id: unlimited-crypto
-title: "Unlimited crypto policy mặc định"
+title: "Unlimited crypto policy by default"
 short: "Unlimited crypto"
 track: defaults
-summary: "Không cần cài JCE Unlimited Strength Policy."
+summary: "No need to install the JCE Unlimited Strength Policy files."
 stages:
   - { version: 9, status: default-change }
 migration:
@@ -13,10 +13,10 @@ backports:
   - { release: "8u161", date: 2018-01-16 }
 ---
 
-## Vì sao
+## Why
 
-Hạn chế xuất khẩu mật mã của Mỹ đã được nới từ lâu; bước cài đặt thủ công chỉ còn gây phiền phức.
+US export restrictions on cryptography were relaxed long ago; the manual install step only caused friction.
 
-## Lưu ý
+## Notes
 
-Gỡ bước cài JCE policy khỏi Dockerfile/script.
+Remove the JCE policy install step from Dockerfiles and scripts.

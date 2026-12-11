@@ -18,7 +18,7 @@ Content never contains code; code never contains content. Adding a Java release 
 
 - **Version** – release: id, GA date, LTS, class-file major, `released | upcoming`.
 - **Group → Track** – rows of the map. Groups: projects, principles, continuous.
-- **Feature** – the unit. `stages[]` (version, status, jep?, note?, tentative?), `migration` (impact, at[], scope, priority, action/note), `backports[]` (8uXX + date), `related[]`, Markdown body with sections `Vì sao` (required), `Trước / sau`, `Lưu ý`.
+- **Feature** – the unit. `stages[]` (version, status, jep?, note?, tentative?), `migration` (impact, at[], scope, priority, action/note), `backports[]` (8uXX + date), `related[]`, Markdown body with sections `Why` (required), `Before / after`, `Notes`.
 - **Stage status → category** (`src/model/stages.ts`): 11 statuses map to 4 colours: early, preview, effective, removal.
 
 ## Page (`src/`)

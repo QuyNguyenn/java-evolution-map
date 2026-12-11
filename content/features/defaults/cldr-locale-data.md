@@ -1,42 +1,42 @@
 ---
 id: cldr-locale-data
-title: "CLDR là locale data mặc định"
+title: "CLDR is the default locale data"
 short: "CLDR"
 track: defaults
-summary: "Format ngày/số/tiền tệ theo locale đổi sang dữ liệu Unicode CLDR (9); CLDR 42 dùng NNBSP (20); gỡ COMPAT (23)."
+summary: "Locale-sensitive date/number/currency formatting switches to Unicode CLDR data (9); CLDR 42 uses NNBSP (20); COMPAT removed (23)."
 stages:
   - { version: 9, status: default-change, jep: 252 }
-  - { version: 20, status: behavior-change, note: "CLDR 42: U+202F trước AM/PM" }
-  - { version: 23, status: removed, note: "locale provider COMPAT" }
+  - { version: 20, status: behavior-change, note: "CLDR 42: U+202F before AM/PM" }
+  - { version: 23, status: removed, note: "COMPAT locale provider" }
 migration:
   impact: adjust
   at: [9, 20, 23]
   scope: test
   priority: high
-  action: "Dùng pattern tường minh cho dữ liệu trao đổi; cập nhật test so sánh chuỗi format. `-Djava.locale.providers=COMPAT` chỉ là tạm thời và không còn từ 23."
+  action: "Use explicit patterns for exchanged data; update tests that compare formatted strings. `-Djava.locale.providers=COMPAT` is only a stopgap and is gone from 23."
 related: [utf8-default]
 ---
 
-## Vì sao
+## Why
 
-Dữ liệu locale riêng của JDK lỗi thời và khác các nền tảng khác. CLDR là chuẩn chung của Unicode, được cập nhật
-liên tục – đổi lại, output format có thể khác Java 8.
+The JDK's own locale data was outdated and differed from other platforms. CLDR is the Unicode standard and is updated
+continuously – in exchange, formatted output can differ from Java 8.
 
-## Trước / sau
+## Before / after
 
-**Có thể vỡ khi migrate**
+**May break on migration**
 
 ```java
-// Output phụ thuộc locale data -> khác giữa Java 8 và 9+
+// Output depends on locale data -> differs between Java 8 and 9+
 String s = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
         .withLocale(Locale.of("vi", "VN")).format(date);
-LocalTime.parse("3:30 PM", DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)); // lỗi từ 20
+LocalTime.parse("3:30 PM", DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)); // fails from 20
 ```
 
-**An toàn**
+**Safe**
 
 ```java
-// Dữ liệu trao đổi: luôn dùng pattern tường minh
+// Exchanged data: always use explicit patterns
 DateTimeFormatter.ofPattern("dd/MM/yyyy");
 DateTimeFormatter.ofPattern("h:mm a", Locale.US);
 ```

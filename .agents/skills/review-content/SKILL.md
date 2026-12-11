@@ -16,7 +16,7 @@ Given a list of feature ids (or a track, or a version), for each feature:
 2. **Migration**: is `adjust` justified (something really breaks or must be configured)? Is `at` the version where it breaks, not where the feature first appeared? Is the `action` concrete and correct?
 3. **Backports**: the 8uXX release and date are documented.
 4. **Code**: compiles on the stated version (paste into `jshell` or a scratch file with the target JDK if available); before/after are equivalent in behaviour; fence language correct.
-5. **Style**: `docs/conventions/content-style.md` – Vietnamese prose, `short` ≤ 16 chars, no marketing, "Vì sao" explains cause.
+5. **Style**: `docs/conventions/content-style.md` – English prose, `short` ≤ 16 chars, no marketing, "Why" explains cause.
 
 ## Output
 

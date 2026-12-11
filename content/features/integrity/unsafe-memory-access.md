@@ -1,22 +1,22 @@
 ---
 id: unsafe-memory-access
-title: "sun.misc.Unsafe memory-access bị loại bỏ"
+title: "sun.misc.Unsafe memory access phased out"
 short: "Unsafe memory"
 track: integrity
-summary: "Deprecated for removal (23), cảnh báo lúc chạy ở lần dùng đầu tiên (24)."
+summary: "Deprecated for removal (23); warning at run time on first use (24)."
 stages:
   - { version: 23, status: deprecated-for-removal, jep: 471 }
-  - { version: 24, status: behavior-change, jep: 498, note: "cảnh báo lúc chạy" }
+  - { version: 24, status: behavior-change, jep: 498, note: "run-time warning" }
 migration:
   impact: adjust
   at: [23, 24]
   scope: build
   priority: medium
-  action: "Nâng cấp thư viện dùng Unsafe (Netty, Kryo, Chronicle, Hazelcast...). Tạm ẩn cảnh báo: `--sun-misc-unsafe-memory-access=allow`."
+  action: "Upgrade libraries that use Unsafe (Netty, Kryo, Chronicle, Hazelcast...). To silence the warning temporarily: `--sun-misc-unsafe-memory-access=allow`."
 related: [foreign-function-memory, var-handles]
 ---
 
-## Vì sao
+## Why
 
-`Unsafe` cho phép đọc/ghi bộ nhớ tùy ý – nguồn gốc của crash JVM và lỗ hổng. Đã có thay thế chính thống: VarHandle
-(9) cho on-heap, FFM API (22) cho off-heap. Lộ trình sẽ tiến tới ném exception.
+`Unsafe` allows arbitrary memory reads and writes – a source of JVM crashes and vulnerabilities. Supported
+replacements exist: VarHandle (9) on-heap and the FFM API (22) off-heap. The path leads to throwing exceptions.

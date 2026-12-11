@@ -1,9 +1,9 @@
 ---
 id: tls-legacy-disabled
-title: "Tắt TLS 1.0 và 1.1 mặc định"
-short: "Tắt TLS 1.0/1.1"
+title: "TLS 1.0 and 1.1 disabled by default"
+short: "TLS 1.0/1.1 off"
 track: defaults
-summary: "TLS 1.0/1.1 bị thêm vào `jdk.tls.disabledAlgorithms`."
+summary: "TLS 1.0/1.1 are added to `jdk.tls.disabledAlgorithms`."
 stages:
   - { version: 16, status: default-change }
 migration:
@@ -11,12 +11,12 @@ migration:
   at: [16]
   scope: runtime
   priority: medium
-  action: "Kết nối tới server cũ có thể lỗi SSLHandshakeException: nâng cấp server; tạm thời chỉnh `java.security`."
+  action: "Connections to old servers may fail with SSLHandshakeException: upgrade the server; adjust `java.security` only temporarily."
 backports:
   - { release: "8u291", date: 2021-04-20 }
 related: [tls-13]
 ---
 
-## Vì sao
+## Why
 
-TLS 1.0/1.1 có điểm yếu đã biết và bị các chuẩn (RFC 8996) loại bỏ.
+TLS 1.0/1.1 have known weaknesses and have been deprecated by the standards (RFC 8996).

@@ -3,7 +3,7 @@ id: epsilon-gc
 title: "Epsilon GC"
 short: "Epsilon"
 track: gc
-summary: "GC không thu hồi bộ nhớ – dùng để benchmark và test."
+summary: "A GC that never reclaims memory – for benchmarks and tests."
 stages:
   - { version: 11, status: experimental, jep: 318 }
 migration:
@@ -11,6 +11,6 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-Cần một GC "không làm gì" để đo chi phí thật của GC và cho các job ngắn hạn.
+A do-nothing collector is needed to measure the real cost of GC and for short-lived jobs.

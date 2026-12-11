@@ -1,9 +1,9 @@
 ---
 id: biased-locking
-title: "Biased locking bị tắt"
+title: "Biased locking disabled"
 short: "Biased locking"
 track: gc
-summary: "Tắt mặc định và deprecated (15)."
+summary: "Disabled by default and deprecated (15)."
 stages:
   - { version: 15, status: deprecated, jep: 374 }
 migration:
@@ -11,10 +11,11 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-Tối ưu cho `Vector`, `Hashtable`, `StringBuffer` thời Java 1.x, nay ít lợi ích nhưng rất phức tạp trong HotSpot.
+An optimisation for the Java 1.x-era `Vector`, `Hashtable` and `StringBuffer`; today it brings little benefit and a lot
+of complexity in HotSpot.
 
-## Lưu ý
+## Notes
 
-Code nặng `synchronized` không tranh chấp có thể chậm nhẹ; gỡ `-XX:+UseBiasedLocking` khỏi cấu hình.
+Code with heavy uncontended `synchronized` may be slightly slower; remove `-XX:+UseBiasedLocking` from configuration.

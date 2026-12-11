@@ -1,9 +1,9 @@
 ---
 id: jni-restrictions
-title: "Chuẩn bị hạn chế JNI"
+title: "Prepare to restrict JNI"
 short: "JNI warnings"
 track: integrity
-summary: "JVM cảnh báo khi load/gọi native chưa được cho phép; tương lai sẽ thành lỗi."
+summary: "The JVM warns when native code is loaded or called without permission; this will become an error."
 stages:
   - { version: 24, status: behavior-change, jep: 472 }
 migration:
@@ -11,11 +11,11 @@ migration:
   at: [24]
   scope: runtime
   priority: medium
-  action: "Thêm `--enable-native-access=ALL-UNNAMED` (hoặc tên module). Ảnh hưởng Netty native transport, RocksDB, sqlite-jdbc, JNA..."
+  action: "Add `--enable-native-access=ALL-UNNAMED` (or the module name). Affects Netty native transport, RocksDB, sqlite-jdbc, JNA..."
 related: [foreign-function-memory]
 ---
 
-## Vì sao
+## Why
 
-Code native vượt qua mọi bảo đảm của Java. Nguyên tắc "integrity by default": thao tác vượt rào phải được người vận
-hành cho phép tường minh, không để thư viện tự ý làm.
+Native code bypasses every Java guarantee. Integrity by default: operations that break the rules must be explicitly
+allowed by the operator, not done silently by a library.

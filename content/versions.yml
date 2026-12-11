@@ -6,67 +6,67 @@
   lts: true
   classFile: 52
   status: released
-  highlights: "Lambda, Stream API, java.time, Optional, default method, Metaspace"
+  highlights: "Lambdas, Stream API, java.time, Optional, default methods, Metaspace"
 - id: 9
   ga: 2017-09-21
   lts: false
   classFile: 53
   status: released
-  highlights: "Module system, jshell, G1 mặc định, List.of, CLDR mặc định, -Xlog"
+  highlights: "Module system, jshell, G1 by default, List.of, CLDR by default, -Xlog"
 - id: 10
   ga: 2018-03-20
   lts: false
   classFile: 54
   status: released
-  highlights: "var, container awareness, AppCDS, phát hành 6 tháng/bản"
+  highlights: "var, container awareness, AppCDS, six-month release cadence"
 - id: 11
   ga: 2018-09-25
   lts: true
   classFile: 55
   status: released
-  highlights: "HTTP Client, gỡ Java EE & CORBA, String API, JFR mã nguồn mở, TLS 1.3"
+  highlights: "HTTP Client, Java EE & CORBA removed, String API, JFR open-sourced, TLS 1.3"
 - id: 12
   ga: 2019-03-19
   lts: false
   classFile: 56
   status: released
-  highlights: "Switch expression (preview), Shenandoah (experimental), CDS mặc định"
+  highlights: "Switch expressions (preview), Shenandoah (experimental), default CDS archive"
 - id: 13
   ga: 2019-09-17
   lts: false
   classFile: 57
   status: released
-  highlights: "Text blocks (preview), Socket API mới, dynamic CDS"
+  highlights: "Text blocks (preview), new Socket API, dynamic CDS"
 - id: 14
   ga: 2020-03-17
   lts: false
   classFile: 58
   status: released
-  highlights: "Switch expression final, helpful NPE, gỡ CMS, JFR streaming"
+  highlights: "Switch expressions final, helpful NPEs, CMS removed, JFR streaming"
 - id: 15
   ga: 2020-09-15
   lts: false
   classFile: 59
   status: released
-  highlights: "Text blocks final, hidden classes, gỡ Nashorn, ZGC/Shenandoah production"
+  highlights: "Text blocks final, hidden classes, Nashorn removed, ZGC/Shenandoah production"
 - id: 16
   ga: 2021-03-16
   lts: false
   classFile: 60
   status: released
-  highlights: "Records, pattern instanceof, strong encapsulation mặc định, Stream.toList"
+  highlights: "Records, pattern matching for instanceof, strong encapsulation by default, Stream.toList"
 - id: 17
   ga: 2021-09-14
   lts: true
   classFile: 61
   status: released
-  highlights: "Sealed classes, bỏ --illegal-access, PRNG mới, Security Manager deprecated"
+  highlights: "Sealed classes, --illegal-access removed, new PRNGs, Security Manager deprecated"
 - id: 18
   ga: 2022-03-22
   lts: false
   classFile: 62
   status: released
-  highlights: "UTF-8 mặc định, jwebserver, @snippet, finalization deprecated for removal"
+  highlights: "UTF-8 by default, jwebserver, @snippet, finalization deprecated for removal"
 - id: 19
   ga: 2022-09-20
   lts: false
@@ -78,52 +78,52 @@
   lts: false
   classFile: 64
   status: released
-  highlights: "Scoped values (incubator), Thread.stop ném UOE, CLDR 42"
+  highlights: "Scoped values (incubator), Thread.stop throws UOE, CLDR 42"
 - id: 21
   ga: 2023-09-19
   lts: true
   classFile: 65
   status: released
-  highlights: "Virtual threads, pattern switch, record patterns, Sequenced Collections, Generational ZGC"
+  highlights: "Virtual threads, pattern matching for switch, record patterns, sequenced collections, generational ZGC"
 - id: 22
   ga: 2024-03-19
   lts: false
   classFile: 66
   status: released
-  highlights: "FFM API final, unnamed variables, chạy chương trình nhiều file nguồn"
+  highlights: "FFM API final, unnamed variables, multi-file source launch"
 - id: 23
   ga: 2024-09-17
   lts: false
   classFile: 67
   status: released
-  highlights: "Markdown javadoc, ZGC generational mặc định, annotation processing tắt mặc định, gỡ COMPAT"
+  highlights: "Markdown Javadoc, generational ZGC by default, annotation processing off by default, COMPAT removed"
 - id: 24
   ga: 2025-03-18
   lts: false
   classFile: 68
   status: released
-  highlights: "Stream Gatherers, Class-File API, AOT cache, synchronized không pin, Security Manager bị vô hiệu"
+  highlights: "Stream gatherers, Class-File API, AOT cache, synchronized without pinning, Security Manager disabled"
 - id: 25
   ga: 2025-09-16
   lts: true
   classFile: 69
   status: released
-  highlights: "Scoped values, flexible constructor, compact source file, module import, compact object headers"
+  highlights: "Scoped values, flexible constructor bodies, compact source files, module imports, compact object headers"
 - id: 26
   ga: 2026-03-17
   lts: false
   classFile: 70
   status: released
-  highlights: "Gỡ Applet API, HTTP/3, AOT object caching, cảnh báo sửa field final"
+  highlights: "Applet API removed, HTTP/3, AOT object caching, warnings on mutating final fields"
 - id: 27
   ga: 2026-09-15
   lts: false
   classFile: 71
   status: released
-  highlights: "G1 mặc định ở mọi môi trường, hybrid post-quantum key exchange cho TLS 1.3"
+  highlights: "G1 default in all environments, hybrid post-quantum key exchange for TLS 1.3"
 - id: 28
   ga: 2027-03-01
   lts: false
   classFile: 72
   status: upcoming
-  highlights: "Dự kiến: những tính năng Valhalla đầu tiên, Simple JSON API (incubator)"
+  highlights: "Expected: first Valhalla features, Simple JSON API (incubator)"

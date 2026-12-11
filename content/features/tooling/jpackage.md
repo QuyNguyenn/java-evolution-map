@@ -3,7 +3,7 @@ id: jpackage
 title: "jpackage"
 short: "jpackage"
 track: tooling
-summary: "Đóng gói ứng dụng thành installer native (msi, dmg, deb, rpm)."
+summary: "Package an application as a native installer (msi, dmg, deb, rpm)."
 stages:
   - { version: 14, status: incubator, jep: 343 }
   - { version: 16, status: final, jep: 392 }
@@ -13,6 +13,6 @@ migration:
 related: [web-start-javafx]
 ---
 
-## Vì sao
+## Why
 
-Sau khi Web Start bị gỡ, cần cách chính thống để phân phối ứng dụng desktop Java.
+After Web Start was removed, a supported way to distribute Java desktop applications was needed.

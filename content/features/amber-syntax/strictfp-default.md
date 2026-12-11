@@ -1,9 +1,9 @@
 ---
 id: strictfp-default
-title: "Always-strict floating-point"
+title: "Always-strict floating point"
 short: "strictfp"
 track: amber-syntax
-summary: "Mọi phép toán floating-point đều strict; modifier `strictfp` thừa."
+summary: "All floating-point operations are strict; the `strictfp` modifier is redundant."
 stages:
   - { version: 17, status: behavior-change, jep: 306 }
 migration:
@@ -11,11 +11,11 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-Khác biệt giữa strict và default floating-point chỉ còn ý nghĩa với phần cứng x87 cũ. Thống nhất về một chế độ giúp
-kết quả giống nhau trên mọi nền tảng và đơn giản hóa đặc tả.
+The difference between strict and default floating point only mattered on old x87 hardware. Unifying on one mode
+gives identical results on every platform and simplifies the specification.
 
-## Lưu ý
+## Notes
 
-javac cảnh báo khi gặp `strictfp`; có thể xóa an toàn.
+javac warns about `strictfp`; it can be removed safely.

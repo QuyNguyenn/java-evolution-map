@@ -1,22 +1,22 @@
 ---
 id: underscore-identifier
-title: "`_` không còn là identifier"
-short: "_ bị cấm"
+title: "`_` is no longer an identifier"
+short: "_ forbidden"
 track: amber-syntax
-summary: "Dùng `_` làm tên biến là lỗi biên dịch từ Java 9; từ Java 22 `_` mang nghĩa biến không dùng tới."
+summary: "Using `_` as a variable name is a compile error from Java 9; from Java 22 `_` means an unused variable."
 stages:
-  - { version: 8, status: deprecated, note: "javac cảnh báo" }
-  - { version: 9, status: removed, jep: 213, note: "lỗi biên dịch" }
+  - { version: 8, status: deprecated, note: "javac warning" }
+  - { version: 9, status: removed, jep: 213, note: "compile error" }
 migration:
   impact: adjust
   at: [9]
   scope: source
   priority: medium
-  action: "Đổi tên mọi biến/tham số tên `_` (hay gặp trong lambda và code sinh tự động)."
+  action: "Rename every variable or parameter named `_` (common in lambdas and generated code)."
 related: [unnamed-variables]
 ---
 
-## Vì sao
+## Why
 
-`_` được giữ lại để sau này dùng làm ký hiệu "biến không đặt tên". Java 9 cấm dùng nó làm tên biến, và Java 22
-dùng đúng ký hiệu này cho unnamed variables.
+`_` was reserved so it could later mean "unnamed variable". Java 9 forbids it as a name, and Java 22 uses exactly this
+symbol for unnamed variables.

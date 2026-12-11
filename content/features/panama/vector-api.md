@@ -3,7 +3,7 @@ id: vector-api
 title: "Vector API"
 short: "Vector API"
 track: panama
-summary: "Tính toán SIMD trên CPU từ Java – incubator suốt từ 16, chờ Valhalla."
+summary: "SIMD computation on the CPU from Java – an incubator since 16, waiting for Valhalla."
 stages:
   - { version: 16, status: incubator, jep: 338 }
   - { version: 17, status: incubator, jep: 414 }
@@ -22,11 +22,12 @@ migration:
 related: [value-classes]
 ---
 
-## Vì sao
+## Why
 
-Machine learning, xử lý ảnh, mã hóa cần tận dụng lệnh SIMD. JIT tự vector hóa được một phần nhưng không đáng tin.
-API vẫn ở incubator vì chờ Valhalla: vector nên là value type để không tốn chi phí object.
+Machine learning, image processing and cryptography need SIMD instructions. The JIT auto-vectorises some code, but
+not reliably. The API stays in incubation because it waits for Valhalla: vectors should be value types with no object
+overhead.
 
-## Lưu ý
+## Notes
 
-Dùng với `--add-modules jdk.incubator.vector`. Ví dụ rõ nhất về sự phụ thuộc giữa các dự án (Panama chờ Valhalla).
+Use with `--add-modules jdk.incubator.vector`. The clearest example of a dependency between projects (Panama waits for Valhalla).

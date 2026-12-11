@@ -3,7 +3,7 @@ id: compact-source-files
 title: "Compact source files & instance main"
 short: "Compact source"
 track: amber-onramp
-summary: "`void main() { IO.println(\"Hi\"); }` – không cần khai báo class; class `java.lang.IO`."
+summary: "`void main() { IO.println(\"Hi\"); }` – no class declaration needed; new `java.lang.IO` class."
 stages:
   - { version: 21, status: preview, jep: 445, note: "unnamed classes" }
   - { version: 22, status: preview, jep: 463 }
@@ -15,14 +15,14 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-`public static void main(String[] args)` buộc người mới học 5 khái niệm trước dòng code đầu tiên. Mục tiêu là
-"on-ramp": bắt đầu nhỏ rồi lớn dần thành chương trình đầy đủ mà không phải viết lại.
+`public static void main(String[] args)` forces a beginner through five concepts before the first line of code. The
+goal is an on-ramp: start small and grow into a full program without rewriting.
 
-## Trước / sau
+## Before / after
 
-**Trước**
+**Before**
 
 ```java
 public class Hello {

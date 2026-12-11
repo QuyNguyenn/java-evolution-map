@@ -3,7 +3,7 @@ id: sealed-classes
 title: "Sealed classes & interfaces"
 short: "Sealed"
 track: amber-data
-summary: "Giới hạn tập subclass bằng `sealed ... permits ...`."
+summary: "Restrict the set of subclasses with `sealed ... permits ...`."
 stages:
   - { version: 15, status: preview, jep: 360 }
   - { version: 16, status: preview, jep: 397 }
@@ -14,18 +14,18 @@ migration:
 related: [records, pattern-matching-switch]
 ---
 
-## Vì sao
+## Why
 
-Kế thừa trong Java là "mở cho tất cả" hoặc "đóng hoàn toàn" (`final`). Nhiều mô hình nghiệp vụ là tập đóng (vd
-`PaymentResult` chỉ có `Success`/`Failure`). Sealed cho compiler biết tập đó, nhờ vậy switch có thể kiểm tra
-exhaustiveness – thêm subtype mới thì compiler chỉ ra mọi chỗ cần xử lý.
+Inheritance in Java was either open to everyone or fully closed (`final`). Many domain models are closed sets (a
+`PaymentResult` is only `Success` or `Failure`). Sealed types tell the compiler the set, so switch can check
+exhaustiveness – add a subtype and the compiler points to every place that must handle it.
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 
 ```java
-// Không cách nào ngăn class khác implement PaymentResult
+// Nothing stops another class from implementing PaymentResult
 interface PaymentResult {}
 final class Success implements PaymentResult { ... }
 final class Failure implements PaymentResult { ... }

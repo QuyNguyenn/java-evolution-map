@@ -1,22 +1,22 @@
 ---
 id: launch-source-file
-title: "Chạy trực tiếp file nguồn"
+title: "Run source files directly"
 short: "java File.java"
 track: amber-onramp
-summary: "`java Hello.java` chạy không cần javac (11); chương trình nhiều file nguồn (22)."
+summary: "`java Hello.java` runs without javac (11); multi-file source programs (22)."
 stages:
   - { version: 11, status: final, jep: 330 }
-  - { version: 22, status: final, jep: 458, note: "nhiều file nguồn" }
+  - { version: 22, status: final, jep: 458, note: "multi-file programs" }
 migration:
   impact: aware
   priority: low
 ---
 
-## Vì sao
+## Why
 
-Để chạy một chương trình nhỏ, Java cần biên dịch rồi mới chạy. Bỏ bước đó giúp Java dùng được như ngôn ngữ script và
-dễ học hơn.
+Running a small program meant compiling it first. Removing that step lets Java be used like a scripting language and
+makes it easier to learn.
 
-## Lưu ý
+## Notes
 
-Có thể viết script tiện ích (vd kiểm tra cấu hình khi migrate) bằng Java thay vì bash.
+Utility scripts (e.g. checking configuration during migration) can be written in Java instead of bash.

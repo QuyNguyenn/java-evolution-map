@@ -1,6 +1,6 @@
 ---
 id: string-api
-title: "String API mới"
+title: "New String API"
 short: "String API"
 track: core-api
 summary: "isBlank, lines, strip, repeat (11); indent, transform (12); formatted (15); StringBuilder.repeat (21)."
@@ -14,11 +14,11 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-Các thao tác chuỗi phổ biến nhất trước đây cần Apache Commons Lang.
+The most common string operations used to require Apache Commons Lang.
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 
@@ -36,6 +36,6 @@ String line = "-".repeat(20);
 String msg = "Hello %s".formatted(name);
 ```
 
-## Lưu ý
+## Notes
 
-`strip()` hiểu khoảng trắng Unicode, khác `trim()`.
+`strip()` understands Unicode whitespace, unlike `trim()`.

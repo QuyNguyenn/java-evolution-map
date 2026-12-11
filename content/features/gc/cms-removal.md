@@ -1,9 +1,9 @@
 ---
 id: cms-removal
-title: "Gỡ CMS GC"
-short: "Gỡ CMS"
+title: "CMS GC removed"
+short: "CMS removed"
 track: gc
-summary: "Concurrent Mark Sweep deprecated (9), bị gỡ (14)."
+summary: "Concurrent Mark Sweep deprecated (9), removed (14)."
 stages:
   - { version: 9, status: deprecated, jep: 291 }
   - { version: 14, status: removed, jep: 363 }
@@ -12,10 +12,10 @@ migration:
   at: [14]
   scope: runtime
   priority: high
-  action: "Gỡ `-XX:+UseConcMarkSweepGC` và các flag `CMS*` (JVM bỏ qua kèm cảnh báo rồi dùng GC mặc định); tune lại với G1/ZGC."
+  action: "Remove `-XX:+UseConcMarkSweepGC` and `CMS*` flags (the JVM ignores them with a warning and uses the default GC); retune with G1/ZGC."
 ---
 
-## Vì sao
+## Why
 
-CMS phân mảnh heap và khó bảo trì; G1 (rồi ZGC, Shenandoah) thay thế tốt hơn. Duy trì nhiều GC làm chậm mọi thay
-đổi trong HotSpot.
+CMS fragments the heap and is hard to maintain; G1 (then ZGC and Shenandoah) replace it. Maintaining many collectors
+slows down every change in HotSpot.

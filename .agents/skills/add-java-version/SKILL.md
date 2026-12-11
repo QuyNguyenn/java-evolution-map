@@ -28,5 +28,5 @@ The owner approves the plan; you do the rest. Work on branch `content/java-<N>`.
 
 1. `npm run check` and `npx openspec validate --all --strict --no-interactive`.
 2. `npm run coverage` – the new version has a sensible count; no new missing-code gaps in language/API tracks without a reason.
-3. Open `dist/index.html`: the new column appears, in-flight features continue on their lanes, "Theo phiên bản" shows the release.
+3. Open `dist/index.html`: the new column appears, in-flight features continue on their lanes, "By release" shows the release.
 4. `npx openspec archive add-java-<N> --yes`, commit (`content: add Java <N>`), push, open a PR with the template. Optionally run the `release` skill to republish the artifact.

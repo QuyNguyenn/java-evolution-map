@@ -3,7 +3,7 @@ id: simple-json-api
 title: "Simple JSON API"
 short: "JSON API"
 track: core-api
-summary: "API chuẩn parse/tạo JSON không cần thư viện ngoài (incubator)."
+summary: "A standard API to parse and create JSON without external libraries (incubator)."
 stages:
   - { version: 28, status: incubator, jep: 540, tentative: true }
 migration:
@@ -11,10 +11,10 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-JSON là định dạng phổ biến nhất nhưng JDK chưa có API nào – mọi project đều kéo Jackson/Gson.
+JSON is the most common data format, yet the JDK has no API for it – every project pulls in Jackson or Gson.
 
-## Lưu ý
+## Notes
 
-Đã được target cho JDK 28 – hướng đi tương lai, không ảnh hưởng migrate lên 25.
+Targeted to JDK 28 – a future direction that does not affect a migration to 25.

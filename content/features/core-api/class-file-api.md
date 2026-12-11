@@ -3,7 +3,7 @@ id: class-file-api
 title: "Class-File API"
 short: "Class-File API"
 track: core-api
-summary: "API chuẩn đọc/ghi/biến đổi class file – thay ASM nội bộ JDK."
+summary: "A standard API to read, write and transform class files – replacing the JDK's internal ASM copy."
 stages:
   - { version: 22, status: preview, jep: 457 }
   - { version: 23, status: preview, jep: 466 }
@@ -14,7 +14,8 @@ migration:
 related: [class-file-versions]
 ---
 
-## Vì sao
+## Why
 
-JDK nhúng một bản ASM nội bộ, luôn trễ một nhịp so với định dạng class file mới – vòng luẩn quẩn khi phát hành 6 tháng
-một lần. API riêng của JDK luôn đồng bộ với chính nó; về lâu dài giảm lỗi "Unsupported class file major version".
+The JDK embedded its own copy of ASM, which always lagged one step behind the newest class-file format – a vicious
+circle with six-month releases. An API owned by the JDK is always in sync with it; in the long run this reduces
+"Unsupported class file major version" errors.

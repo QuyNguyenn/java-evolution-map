@@ -1,24 +1,24 @@
 ---
 id: runtime-internals
-title: "Tối ưu runtime nội bộ"
-short: "Runtime nội bộ"
+title: "Internal runtime optimisations"
+short: "Runtime opt."
 track: gc
-summary: "Nối chuỗi qua invokedynamic (9), thread-local handshakes (10), nest-based access (11), reflection qua method handles (18)."
+summary: "String concatenation via invokedynamic (9), thread-local handshakes (10), nest-based access (11), reflection via method handles (18)."
 stages:
   - { version: 9, status: final, jep: 280, note: "indify string concat" }
   - { version: 10, status: final, jep: 312, note: "thread-local handshakes" }
   - { version: 11, status: final, jep: 181, note: "nest-based access" }
-  - { version: 18, status: final, jep: 416, note: "reflection dùng method handles" }
+  - { version: 18, status: final, jep: 416, note: "reflection via method handles" }
 migration:
   impact: aware
   priority: low
 ---
 
-## Vì sao
+## Why
 
-Các thay đổi vô hình nhưng tích lũy: mỗi bản JVM nhanh hơn khi chạy cùng một bytecode. Một phần lý do "nâng cấp JDK
-là tăng hiệu năng miễn phí".
+Invisible but cumulative changes: each JVM release runs the same bytecode faster. Part of why "upgrading the JDK is a
+free performance boost".
 
-## Lưu ý
+## Notes
 
-Stack trace qua reflection có thể khác từ 18.
+Stack traces through reflection may look different from 18.

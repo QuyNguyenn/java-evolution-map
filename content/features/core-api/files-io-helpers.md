@@ -1,6 +1,6 @@
 ---
 id: files-io-helpers
-title: "Tiện ích Files & I/O"
+title: "Files & I/O helpers"
 short: "Files.readString"
 track: core-api
 summary: "InputStream.transferTo/readAllBytes (9), Files.readString/writeString (11), Files.mismatch (12)."
@@ -13,11 +13,11 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-Đọc một file text hay copy stream là thao tác hằng ngày nhưng cần vòng lặp hoặc Commons IO.
+Reading a text file or copying a stream is everyday work but needed a loop or Commons IO.
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 

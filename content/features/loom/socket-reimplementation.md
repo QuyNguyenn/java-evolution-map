@@ -1,9 +1,9 @@
 ---
 id: socket-reimplementation
-title: "Viết lại Socket & DatagramSocket API"
-short: "Socket mới"
+title: "Reimplemented Socket & DatagramSocket APIs"
+short: "New sockets"
 track: loom
-summary: "Implementation mới cho java.net.Socket (13) và DatagramSocket (15) – nền móng cho virtual threads."
+summary: "New implementation of java.net.Socket (13) and DatagramSocket (15) – groundwork for virtual threads."
 stages:
   - { version: 13, status: behavior-change, jep: 353 }
   - { version: 15, status: behavior-change, jep: 373 }
@@ -13,12 +13,12 @@ migration:
 related: [virtual-threads]
 ---
 
-## Vì sao
+## Why
 
-Implementation cũ từ JDK 1.0 dùng native code và khóa theo cách không tương thích với virtual threads. Loom phải viết
-lại tầng I/O trước khi có thể ra mắt virtual threads – ví dụ điển hình của việc một dự án lớn chuẩn bị nền móng nhiều
-năm trước.
+The legacy implementation from JDK 1.0 used native code and locking that did not work with virtual threads. Loom had
+to rewrite the I/O layer before virtual threads could ship – a typical example of a large project laying groundwork
+years in advance.
 
-## Lưu ý
+## Notes
 
-Hành vi biên (timeout, nội dung exception) có thể khác nhẹ so với Java 8.
+Edge behaviour (timeouts, exception messages) may differ slightly from Java 8.

@@ -1,9 +1,9 @@
 ---
 id: javadoc-evolution
-title: "Javadoc hiện đại"
+title: "Modern Javadoc"
 short: "Javadoc"
 track: tooling
-summary: "HTML5 + tìm kiếm (9), `@snippet` (18), Markdown doc comment `///` (23)."
+summary: "HTML5 + search (9), `@snippet` (18), Markdown doc comments `///` (23)."
 stages:
   - { version: 9, status: final, jep: 224, note: "HTML5" }
   - { version: 18, status: final, jep: 413, note: "@snippet" }
@@ -13,6 +13,6 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-Viết Javadoc bằng HTML thủ công khó đọc; ví dụ code trong doc không được kiểm tra.
+Hand-written HTML in Javadoc is hard to read, and code examples in documentation were never checked.

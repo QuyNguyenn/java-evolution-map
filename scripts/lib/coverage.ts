@@ -27,10 +27,10 @@ export function coverage(c: Content): Coverage {
   });
   const perTrack = c.tracks.map((t) => {
     const fs = c.features.filter((f) => f.meta.track === t.id);
-    return { track: t.id, features: fs.length, withCode: fs.filter((f) => f.sections['Trước / sau']).length };
+    return { track: t.id, features: fs.length, withCode: fs.filter((f) => f.sections['Before / after']).length };
   });
   const missingCode = c.features
-    .filter((f) => CODE_EXPECTED_TRACKS.includes(f.meta.track) && !f.sections['Trước / sau'])
+    .filter((f) => CODE_EXPECTED_TRACKS.includes(f.meta.track) && !f.sections['Before / after'])
     .map((f) => f.meta.id);
   return {
     perVersion,
@@ -46,23 +46,23 @@ export function formatCoverage(cov: Coverage): string {
   const lines = [
     '# Coverage report',
     '',
-    `Tổng: ${cov.totalFeatures} features, ${cov.adjustFeatures} cần điều chỉnh khi migrate, ${cov.stagesWithoutJep} stage không có JEP.`,
+    `Total: ${cov.totalFeatures} features, ${cov.adjustFeatures} need adjustment when migrating, ${cov.stagesWithoutJep} stages without a JEP.`,
     '',
-    '## Theo phiên bản',
+    '## By version',
     '',
-    '| Version | Features | Cần điều chỉnh |',
+    '| Version | Features | Adjust |',
     '|---|---|---|',
     ...cov.perVersion.map((v) => `| ${v.version} | ${v.features} | ${v.adjust} |`),
     '',
-    '## Theo track',
+    '## By track',
     '',
-    '| Track | Features | Có code ví dụ |',
+    '| Track | Features | With code example |',
     '|---|---|---|',
     ...cov.perTrack.map((t) => `| ${t.track} | ${t.features} | ${t.withCode} |`),
     '',
-    `## Thiếu code ví dụ (track: ${CODE_EXPECTED_TRACKS.join(', ')})`,
+    `## Missing code examples (tracks: ${CODE_EXPECTED_TRACKS.join(', ')})`,
     '',
-    cov.missingCode.length ? cov.missingCode.map((id) => `- ${id}`).join('\n') : '_Không có._',
+    cov.missingCode.length ? cov.missingCode.map((id) => `- ${id}`).join('\n') : '_None._',
   ];
   return lines.join('\n') + '\n';
 }

@@ -1,9 +1,9 @@
 ---
 id: system-class-loader
-title: "System class loader không còn là URLClassLoader"
+title: "System class loader is no longer a URLClassLoader"
 short: "ClassLoader"
 track: jigsaw
-summary: "Cast `(URLClassLoader) ClassLoader.getSystemClassLoader()` ném ClassCastException."
+summary: "Casting `(URLClassLoader) ClassLoader.getSystemClassLoader()` throws ClassCastException."
 stages:
   - { version: 9, status: behavior-change, jep: 261 }
 migration:
@@ -11,11 +11,11 @@ migration:
   at: [9]
   scope: source
   priority: medium
-  action: "Tạo `URLClassLoader` riêng cho plugin, hoặc dùng `Instrumentation.appendToSystemClassLoaderSearch`."
+  action: "Create a dedicated `URLClassLoader` for plugins, or use `Instrumentation.appendToSystemClassLoaderSearch`."
 related: [module-system]
 ---
 
-## Vì sao
+## Why
 
-Hệ thống class loader được thiết kế lại theo module (boot, platform, application). Mẹo thêm JAR vào classpath lúc
-runtime bằng `addURL` qua reflection không còn hợp lệ.
+The class loader hierarchy was redesigned around modules (boot, platform, application). The trick of adding JARs to
+the classpath at run time via `addURL` and reflection no longer works.

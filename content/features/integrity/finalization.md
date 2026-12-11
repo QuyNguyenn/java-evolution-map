@@ -1,6 +1,6 @@
 ---
 id: finalization
-title: "Finalization bị loại bỏ dần"
+title: "Finalization phased out"
 short: "Finalization"
 track: integrity
 summary: "`Object.finalize()` deprecated (9), deprecated for removal (18)."
@@ -12,15 +12,15 @@ migration:
   at: [18]
   scope: source
   priority: medium
-  action: "Chuyển sang try-with-resources hoặc `java.lang.ref.Cleaner`; chạy thử với `--finalization=disabled`."
+  action: "Move to try-with-resources or `java.lang.ref.Cleaner`; test with `--finalization=disabled`."
 ---
 
-## Vì sao
+## Why
 
-Finalizer chạy không xác định thời điểm, có thể không bao giờ chạy, làm chậm GC và có thể "hồi sinh" object. Không
-có cách nào sửa – chỉ có thể thay bằng cơ chế tốt hơn.
+Finalizers run at unpredictable times, may never run, slow down GC and can resurrect objects. There is no way to fix
+them – only to replace them with something better.
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 

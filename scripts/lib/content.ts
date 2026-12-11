@@ -17,8 +17,8 @@ import type { FeatureMeta, Group, Track, Version } from '../../src/model/types';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CONTENT = join(ROOT, 'content');
 
-export const REQUIRED_SECTIONS = ['Vì sao'] as const;
-export const KNOWN_SECTIONS = ['Vì sao', 'Trước / sau', 'Lưu ý'] as const;
+export const REQUIRED_SECTIONS = ['Why'] as const;
+export const KNOWN_SECTIONS = ['Why', 'Before / after', 'Notes'] as const;
 
 export interface RawFeature {
   meta: FeatureMeta;
@@ -123,7 +123,7 @@ export function semanticChecks(c: Content): Problem[] {
     const seen = new Set<string | number>();
     for (const it of items) {
       const k = key(it);
-      if (seen.has(k)) out.push({ file, message: `${what} trùng: ${k}` });
+      if (seen.has(k)) out.push({ file, message: `duplicate ${what}: ${k}` });
       seen.add(k);
     }
   };
@@ -134,42 +134,41 @@ export function semanticChecks(c: Content): Problem[] {
   const sorted = [...c.versions].sort((a, b) => a.id - b.id);
   sorted.forEach((v, i) => {
     if (i > 0 && v.ga <= sorted[i - 1].ga)
-      out.push({ file: 'content/versions.yml', message: `ngày GA của ${v.id} phải sau ${sorted[i - 1].id}` });
+      out.push({ file: 'content/versions.yml', message: `GA date of ${v.id} must be after ${sorted[i - 1].id}` });
   });
   for (const t of c.tracks)
     if (!groupIds.has(t.group))
-      out.push({ file: 'content/tracks.yml', message: `track ${t.id}: group không tồn tại: ${t.group}` });
+      out.push({ file: 'content/tracks.yml', message: `track ${t.id}: unknown group: ${t.group}` });
 
   for (const f of c.features) {
     const { meta, file } = f;
-    if (featureIds.has(meta.id)) out.push({ file, message: `feature id trùng với ${featureIds.get(meta.id)}` });
+    if (featureIds.has(meta.id))
+      out.push({ file, message: `duplicate feature id, also in ${featureIds.get(meta.id)}` });
     featureIds.set(meta.id, file);
-    if (basename(file, '.md') !== meta.id) out.push({ file, message: `tên file phải là ${meta.id}.md` });
-    if (basename(dirname(file)) !== meta.track)
-      out.push({ file, message: `file phải nằm trong thư mục features/${meta.track}/` });
-    if (!trackIds.has(meta.track)) out.push({ file, message: `track không tồn tại: ${meta.track}` });
+    if (basename(file, '.md') !== meta.id) out.push({ file, message: `file name must be ${meta.id}.md` });
+    if (basename(dirname(file)) !== meta.track) out.push({ file, message: `file must be in features/${meta.track}/` });
+    if (!trackIds.has(meta.track)) out.push({ file, message: `unknown track: ${meta.track}` });
 
     let prev = 0;
     for (const s of meta.stages) {
-      if (!versionIds.has(s.version))
-        out.push({ file, message: `stage version ${s.version} không có trong versions.yml` });
-      if (s.version < prev) out.push({ file, message: 'stages phải sắp xếp tăng dần theo version' });
+      if (!versionIds.has(s.version)) out.push({ file, message: `stage version ${s.version} is not in versions.yml` });
+      if (s.version < prev) out.push({ file, message: 'stages must be in ascending version order' });
       prev = s.version;
     }
     for (const v of meta.migration.at ?? [])
       if (!meta.stages.some((s) => s.version === v))
-        out.push({ file, message: `migration.at chứa ${v} nhưng không có stage nào ở version đó` });
+        out.push({ file, message: `migration.at contains ${v} but no stage has that version` });
     for (const name of REQUIRED_SECTIONS)
-      if (!f.sections[name]) out.push({ file, message: `thiếu mục bắt buộc "## ${name}"` });
+      if (!f.sections[name]) out.push({ file, message: `missing required section "## ${name}"` });
     for (const name of Object.keys(f.sections))
       if (!(KNOWN_SECTIONS as readonly string[]).includes(name))
-        out.push({ file, message: `mục không hợp lệ "## ${name}" (chỉ dùng: ${KNOWN_SECTIONS.join(', ')})` });
+        out.push({ file, message: `unknown section "## ${name}" (allowed: ${KNOWN_SECTIONS.join(', ')})` });
   }
 
   for (const f of c.features)
     for (const r of f.meta.related ?? []) {
-      if (r === f.meta.id) out.push({ file: f.file, message: 'related không được trỏ tới chính nó' });
-      else if (!featureIds.has(r)) out.push({ file: f.file, message: `related trỏ tới feature không tồn tại: ${r}` });
+      if (r === f.meta.id) out.push({ file: f.file, message: 'related must not point to the feature itself' });
+      else if (!featureIds.has(r)) out.push({ file: f.file, message: `related points to an unknown feature: ${r}` });
     }
   return out;
 }

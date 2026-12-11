@@ -1,19 +1,19 @@
 ---
 id: lazy-constants
-title: "Lazy constants (Stable Values)"
+title: "Lazy constants (stable values)"
 short: "Lazy constants"
 track: core-api
-summary: "Giá trị khởi tạo lười một lần, JVM coi như hằng số – thay double-checked locking. Vẫn preview."
+summary: "Values initialised lazily exactly once and treated by the JVM as constants – a replacement for double-checked locking. Still in preview."
 stages:
   - { version: 25, status: preview, jep: 502, note: "Stable Values" }
-  - { version: 26, status: preview, note: "đổi tên Lazy Constants" }
+  - { version: 26, status: preview, note: "renamed Lazy Constants" }
   - { version: 27, status: preview, jep: 531 }
 migration:
   impact: aware
   priority: low
 ---
 
-## Vì sao
+## Why
 
-Khởi tạo lười an toàn đa luồng cần double-checked locking hoặc holder class – dễ sai, và JIT không tối ưu như hằng
-số `static final`.
+Thread-safe lazy initialisation needs double-checked locking or a holder class – easy to get wrong, and the JIT
+cannot optimise it like a `static final` constant.

@@ -1,9 +1,9 @@
 ---
 id: unix-domain-sockets
 title: "Unix-domain socket channels"
-short: "Unix socket"
+short: "Unix sockets"
 track: core-api
-summary: "SocketChannel/ServerSocketChannel hỗ trợ AF_UNIX."
+summary: "SocketChannel/ServerSocketChannel support AF_UNIX."
 stages:
   - { version: 16, status: final, jep: 380 }
 migration:
@@ -11,6 +11,6 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-IPC trên cùng host (Docker socket, sidecar) nhanh và an toàn hơn TCP loopback.
+IPC on the same host (Docker socket, sidecars) is faster and safer than TCP loopback.

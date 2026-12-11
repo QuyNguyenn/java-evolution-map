@@ -3,7 +3,7 @@ id: stream-api
 title: "Stream API & Optional"
 short: "Stream/Optional"
 track: core-api
-summary: "Mốc 8, bổ sung ở 9 (takeWhile, ofNullable), 10 (orElseThrow), 11 (isEmpty), 16 (toList), 24 (gatherers)."
+summary: "Introduced in 8, extended in 9 (takeWhile, ofNullable), 10 (orElseThrow), 11 (isEmpty), 16 (toList), 24 (gatherers)."
 stages:
   - { version: 8, status: final, note: "JSR 335" }
   - { version: 9, status: final, note: "takeWhile, dropWhile, ofNullable, Optional.or/stream" }
@@ -16,12 +16,12 @@ migration:
 related: [stream-gatherers, collection-factories]
 ---
 
-## Vì sao
+## Why
 
-Stream và Optional ở Java 8 còn thiếu những thao tác phổ biến. Các bản sau lấp dần khoảng trống mà trước đó phải dùng
-Guava/StreamEx.
+Stream and Optional in Java 8 lacked common operations. Later releases closed the gaps that previously required Guava
+or StreamEx.
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 
@@ -39,10 +39,10 @@ String name = opt.isPresent() ? opt.get() : fallback();
 List<String> names = users.stream()
         .map(User::getName)
         .filter(Predicate.not(String::isBlank))
-        .toList();                       // chú ý: kết quả KHÔNG sửa được
+        .toList();                       // note: the result is NOT modifiable
 String name = opt.or(this::fallbackOpt).orElseThrow();
 ```
 
-## Lưu ý
+## Notes
 
-`Stream.toList()` trả về list unmodifiable, khác `Collectors.toList()` – đừng thay máy móc nếu code sau đó gọi `add/remove`.
+`Stream.toList()` returns an unmodifiable list, unlike `Collectors.toList()` – do not replace it blindly when later code calls `add/remove`.

@@ -1,9 +1,9 @@
 ---
 id: deprecated-constructors
-title: "Constructor Locale & URL deprecated"
+title: "Locale & URL constructors deprecated"
 short: "Locale/URL ctor"
 track: cleanup
-summary: "`new Locale(...)` (19) và `new URL(String)` (20) bị deprecated."
+summary: "`new Locale(...)` (19) and `new URL(String)` (20) are deprecated."
 stages:
   - { version: 19, status: deprecated, note: "Locale" }
   - { version: 20, status: deprecated, note: "URL" }
@@ -12,14 +12,14 @@ migration:
   at: [19, 20]
   scope: source
   priority: low
-  action: "Dùng `Locale.of(...)`/`Locale.forLanguageTag(...)` và `URI.create(s).toURL()`."
+  action: "Use `Locale.of(...)`/`Locale.forLanguageTag(...)` and `URI.create(s).toURL()`."
 ---
 
-## Vì sao
+## Why
 
-`new URL(String)` parse không nhất quán và không validate; `Locale` có factory method rõ nghĩa hơn.
+`new URL(String)` parses inconsistently and does not validate; `Locale` has clearer factory methods.
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 

@@ -3,7 +3,7 @@ id: virtual-threads
 title: "Virtual threads"
 short: "Virtual threads"
 track: loom
-summary: "Thread nhẹ do JVM quản lý – hàng triệu thread, code blocking đơn giản vẫn scale."
+summary: "Lightweight threads managed by the JVM – millions of threads, simple blocking code still scales."
 stages:
   - { version: 19, status: preview, jep: 425 }
   - { version: 20, status: preview, jep: 436 }
@@ -14,20 +14,20 @@ migration:
 related: [virtual-thread-pinning, scoped-values, structured-concurrency, socket-reimplementation]
 ---
 
-## Vì sao
+## Why
 
-Mỗi platform thread ứng với một OS thread (~1MB stack), nên server bị giới hạn vài nghìn request đồng thời. Giải pháp
-cũ là lập trình reactive/async – khó viết, khó debug, stack trace vô nghĩa. Virtual thread cho phép giữ phong cách
-"một request một thread" dễ hiểu mà vẫn scale.
+Each platform thread maps to an OS thread (~1 MB stack), so a server is limited to a few thousand concurrent
+requests. The old workaround was reactive/async programming – hard to write, hard to debug, with meaningless stack
+traces. Virtual threads keep the easy "one thread per request" style and still scale.
 
-## Trước / sau
+## Before / after
 
-**Java 8 – thread pool giới hạn**
+**Java 8 – bounded thread pool**
 
 ```java
 ExecutorService pool = Executors.newFixedThreadPool(200);
 for (Request r : requests) {
-    pool.submit(() -> handle(r));   // tối đa 200 request blocking cùng lúc
+    pool.submit(() -> handle(r));   // at most 200 blocking requests at once
 }
 ```
 
@@ -36,12 +36,12 @@ for (Request r : requests) {
 ```java
 try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
     for (Request r : requests) {
-        executor.submit(() -> handle(r));   // mỗi task một virtual thread
+        executor.submit(() -> handle(r));   // one virtual thread per task
     }
 }
 Thread.ofVirtual().start(() -> handle(request));
 ```
 
-## Lưu ý
+## Notes
 
-Không pool virtual thread; hạn chế ThreadLocal nặng. Spring Boot 3.2+: `spring.threads.virtual.enabled=true`. Trên 21–23, block lâu trong `synchronized` sẽ pin carrier thread.
+Do not pool virtual threads; avoid heavy ThreadLocals. Spring Boot 3.2+: `spring.threads.virtual.enabled=true`. On 21–23, blocking inside `synchronized` pins the carrier thread.

@@ -1,18 +1,18 @@
 ---
 id: metaspace
-title: "PermGen bị thay bằng Metaspace"
+title: "PermGen replaced by Metaspace"
 short: "Metaspace"
 track: gc
-summary: "Metadata class lưu ở native memory; `-XX:MaxPermSize` hết tác dụng; elastic metaspace (16)."
+summary: "Class metadata lives in native memory; `-XX:MaxPermSize` has no effect; elastic metaspace (16)."
 stages:
   - { version: 8, status: final, jep: 122 }
   - { version: 16, status: final, jep: 387, note: "Elastic Metaspace" }
 migration:
   impact: aware
   priority: low
-  note: "Nếu cấu hình JVM còn sót -XX:PermSize/-XX:MaxPermSize, hãy gỡ; dùng -XX:MaxMetaspaceSize khi cần giới hạn."
+  note: "If JVM options still contain -XX:PermSize/-XX:MaxPermSize, remove them; use -XX:MaxMetaspaceSize when a limit is needed."
 ---
 
-## Vì sao
+## Why
 
-`OutOfMemoryError: PermGen space` là lỗi quen thuộc vì PermGen có kích thước cố định. Metaspace tự giãn theo nhu cầu.
+`OutOfMemoryError: PermGen space` was a familiar error because PermGen had a fixed size. Metaspace grows as needed.

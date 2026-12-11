@@ -3,7 +3,7 @@ id: flexible-constructor-bodies
 title: "Flexible constructor bodies"
 short: "Flexible ctor"
 track: amber-syntax
-summary: "Cho phép câu lệnh trước `super(...)`/`this(...)` (validate, tính tham số) miễn không dùng `this`."
+summary: "Statements are allowed before `super(...)`/`this(...)` (validation, computing arguments) as long as they do not use `this`."
 stages:
   - { version: 22, status: preview, jep: 447, note: "statements before super(...)" }
   - { version: 23, status: preview, jep: 482 }
@@ -14,19 +14,20 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-Quy tắc "super() phải là câu lệnh đầu tiên" buộc developer viết helper static chỉ để validate tham số. Quy tắc thật
-sự cần là "không dùng `this` trước khi lớp cha được khởi tạo" – Java 25 chỉ giữ đúng ràng buộc đó.
+The rule "super() must be the first statement" forced developers to write static helpers just to validate
+arguments. The rule actually needed is "do not use `this` before the superclass is initialised" – Java 25 keeps only
+that constraint.
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 
 ```java
 class Employee extends Person {
     Employee(String name, int age) {
-        super(validate(name), age);           // phải gọi helper static
+        super(validate(name), age);           // a static helper is required
     }
     private static String validate(String n) {
         if (n.isBlank()) throw new IllegalArgumentException();

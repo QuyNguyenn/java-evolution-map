@@ -16,7 +16,7 @@ export function ImpactBadge({ f, version }: { f: Feature; version?: number }) {
   if (f.migration.impact !== 'adjust') return null;
   if (version !== undefined && !f.migration.at?.includes(version)) return null;
   return (
-    <span class={`impact prio-${f.migration.priority}`} title="Cần điều chỉnh khi migrate">
+    <span class={`impact prio-${f.migration.priority}`} title="Needs adjustment when migrating">
       ⚠ {SCOPE_LABEL[f.migration.scope!]}
     </span>
   );
@@ -77,14 +77,14 @@ function FeatureDetail({ f }: { f: Feature }) {
               </>
             )}
             {s.note && <span class="note"> · {s.note}</span>}
-            {s.tentative && <span class="note"> (dự kiến)</span>}
+            {s.tentative && <span class="note"> (expected)</span>}
           </li>
         ))}
       </ol>
       {m.impact === 'adjust' ? (
         <div class={`migration adjust prio-${m.priority}`}>
           <div class="migration-head">
-            ⚠ Cần điều chỉnh khi lên Java {m.at!.join(', ')} · {SCOPE_LABEL[m.scope!]} · Ưu tiên{' '}
+            ⚠ Adjust when upgrading to Java {m.at!.join(', ')} · {SCOPE_LABEL[m.scope!]} · Priority{' '}
             {PRIORITY_LABEL[m.priority]}
           </div>
           <div dangerouslySetInnerHTML={{ __html: f.html.action }} />
@@ -94,29 +94,29 @@ function FeatureDetail({ f }: { f: Feature }) {
       )}
       {f.backports?.length ? (
         <div class="backports">
-          Đã backport về Java 8: {f.backports.map((b) => `${b.release} (${b.date.slice(0, 7)})`).join(', ')} – có thể đã
-          có trong bản Java 8 bạn đang chạy.
+          Backported to Java 8: {f.backports.map((b) => `${b.release} (${b.date.slice(0, 7)})`).join(', ')} – may
+          already be in the Java 8 update you run.
         </div>
       ) : null}
       <section class="prose">
-        <h4>Vì sao</h4>
+        <h4>Why</h4>
         <div dangerouslySetInnerHTML={{ __html: f.html.why }} />
         {f.html.code && (
           <>
-            <h4>Trước / sau</h4>
+            <h4>Before / after</h4>
             <div dangerouslySetInnerHTML={{ __html: f.html.code }} />
           </>
         )}
         {f.html.notes && (
           <>
-            <h4>Lưu ý</h4>
+            <h4>Notes</h4>
             <div dangerouslySetInnerHTML={{ __html: f.html.notes }} />
           </>
         )}
       </section>
       {f.related?.length ? (
         <div class="related">
-          Liên quan:{' '}
+          Related:{' '}
           {f.related.map((id) => {
             const r = ctx.data.features.find((x) => x.id === id);
             return r ? (

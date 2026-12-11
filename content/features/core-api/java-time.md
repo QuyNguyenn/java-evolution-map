@@ -3,7 +3,7 @@ id: java-time
 title: "java.time (JSR 310)"
 short: "java.time"
 track: core-api
-summary: "LocalDate, ZonedDateTime, Instant, Duration... thay Date/Calendar – mốc 8; bổ sung ở 9."
+summary: "LocalDate, ZonedDateTime, Instant, Duration... replace Date/Calendar – introduced in 8, extended in 9."
 stages:
   - { version: 8, status: final, note: "JSR 310" }
   - { version: 9, status: final, note: "datesUntil, ofInstant, toXxxPart" }
@@ -12,12 +12,12 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-`java.util.Date` mutable, tháng đánh số từ 0, `SimpleDateFormat` không thread-safe. java.time (dựa trên Joda-Time) sửa
-toàn bộ.
+`java.util.Date` is mutable, months start at 0, and `SimpleDateFormat` is not thread-safe. java.time (based on
+Joda-Time) fixes all of it.
 
-## Trước / sau
+## Before / after
 
 **Java 7**
 

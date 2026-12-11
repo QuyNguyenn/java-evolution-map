@@ -1,9 +1,9 @@
 ---
 id: utf8-default
-title: "UTF-8 là charset mặc định"
-short: "UTF-8 mặc định"
+title: "UTF-8 is the default charset"
+short: "UTF-8 default"
 track: defaults
-summary: "API dùng charset mặc định (FileReader, String.getBytes()...) đổi sang UTF-8 thay vì charset của OS."
+summary: "APIs using the default charset (FileReader, String.getBytes()...) switch to UTF-8 instead of the OS charset."
 stages:
   - { version: 18, status: default-change, jep: 400 }
 migration:
@@ -11,27 +11,28 @@ migration:
   at: [18]
   scope: source
   priority: high
-  action: "Luôn truyền Charset tường minh. Kiểm tra nhanh hành vi cũ với `-Dfile.encoding=COMPAT`."
+  action: "Always pass an explicit Charset. Check the old behaviour quickly with `-Dfile.encoding=COMPAT`."
 related: [cldr-locale-data]
 ---
 
-## Vì sao
+## Why
 
-Cùng một chương trình cho kết quả khác nhau trên Windows (windows-1252) và Linux (UTF-8) – nguồn lỗi kinh điển.
-Chuẩn hóa về UTF-8 loại bỏ khác biệt đó, đổi lại code đọc file legacy không chỉ định charset sẽ đổi hành vi.
+The same program produced different results on Windows (windows-1252) and Linux (UTF-8) – a classic source of bugs.
+Standardising on UTF-8 removes the difference; in exchange, code reading legacy files without an explicit charset
+changes behaviour.
 
-## Trước / sau
+## Before / after
 
-**Có thể vỡ khi migrate**
+**May break on migration**
 
 ```java
-new FileReader("legacy-cp1252.txt");          // Java 8 trên Windows: cp1252; Java 18+: UTF-8
-"Xin chào".getBytes();                        // phụ thuộc charset mặc định
+new FileReader("legacy-cp1252.txt");          // Java 8 on Windows: cp1252; Java 18+: UTF-8
+"Grüße".getBytes();                           // depends on the default charset
 ```
 
-**An toàn**
+**Safe**
 
 ```java
-Files.newBufferedReader(path, Charset.forName("windows-1258"));
-"Xin chào".getBytes(StandardCharsets.UTF_8);
+Files.newBufferedReader(path, Charset.forName("windows-1252"));
+"Grüße".getBytes(StandardCharsets.UTF_8);
 ```

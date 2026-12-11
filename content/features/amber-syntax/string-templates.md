@@ -1,23 +1,24 @@
 ---
 id: string-templates
-title: "String Templates (đã bị rút)"
+title: "String Templates (withdrawn)"
 short: "String Templates"
 track: amber-syntax
-summary: "Nội suy chuỗi `STR.\"Hello \\{name}\"` – preview ở 21–22, bị gỡ khỏi JDK 23 để thiết kế lại."
+summary: "String interpolation `STR.\"Hello \\{name}\"` – preview in 21–22, removed from JDK 23 for a redesign."
 stages:
   - { version: 21, status: preview, jep: 430 }
   - { version: 22, status: preview, jep: 459 }
-  - { version: 23, status: withdrawn, note: "gỡ khỏi JDK để thiết kế lại" }
+  - { version: 23, status: withdrawn, note: "removed from the JDK for redesign" }
 migration:
   impact: adjust
   at: [23]
   scope: source
   priority: high
-  action: "Chỉ ảnh hưởng code bật --enable-preview: thay bằng `String.formatted()`, `MessageFormat` hoặc nối chuỗi."
+  action: "Only affects code compiled with --enable-preview: replace with `String.formatted()`, `MessageFormat` or concatenation."
 related: [string-api]
 ---
 
-## Vì sao
+## Why
 
-Ví dụ rõ nhất cho thấy preview feature có thể bị rút: sau phản hồi của cộng đồng, nhóm Amber kết luận thiết kế chưa
-đúng và gỡ hẳn thay vì đóng băng một API chưa tốt. Đây là lý do không nên dùng preview feature trong production.
+The clearest example that a preview feature can be withdrawn: after community feedback the Amber team concluded the
+design was not right and removed it rather than freeze a weak API. This is why preview features do not belong in
+production.

@@ -1,7 +1,7 @@
 ---
 id: new-ports
-title: "Port mới"
-short: "Port mới"
+title: "New ports"
+short: "New ports"
 track: platform
 summary: "Alpine/musl & Windows/AArch64 (16), macOS/AArch64 – Apple Silicon (17), Linux/RISC-V (19)."
 stages:
@@ -14,10 +14,10 @@ migration:
   priority: low
 ---
 
-## Vì sao
+## Why
 
-Phần cứng ARM phổ biến trên cloud (Graviton) và laptop (Apple Silicon); image Alpine nhỏ gọn cho container.
+ARM hardware is common in the cloud (Graviton) and on laptops (Apple Silicon); Alpine images are small for containers.
 
-## Lưu ý
+## Notes
 
-Chạy native trên AWS Graviton có thể giảm chi phí đáng kể.
+Running natively on AWS Graviton can cut costs significantly.

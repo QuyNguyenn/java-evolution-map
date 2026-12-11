@@ -35,14 +35,14 @@ export function Toolbar() {
     <div class="toolbar">
       <input
         type="search"
-        placeholder="Tìm: records, JEP 444, jakarta, UTF-8…"
+        placeholder="Search: records, JEP 444, jakarta, UTF-8…"
         value={s.query}
         onInput={(e) => store.set({ query: (e.target as HTMLInputElement).value })}
       />
-      <div class="seg" role="group" aria-label="Cách xem">
+      <div class="seg" role="group" aria-label="View">
         {(['track', 'version'] as ViewMode[]).map((v) => (
           <button key={v} class={s.view === v ? 'on' : ''} onClick={() => store.set({ view: v })}>
-            {v === 'track' ? 'Theo dự án' : 'Theo phiên bản'}
+            {v === 'track' ? 'By project' : 'By release'}
           </button>
         ))}
       </div>
@@ -71,13 +71,13 @@ export function Toolbar() {
           class={`toggle migrate ${s.migrateOnly ? 'on' : 'off'}`}
           onClick={() => store.set({ migrateOnly: !s.migrateOnly })}
         >
-          ⚠ Chỉ hiện cần migrate
+          ⚠ Migration only
         </button>
       </div>
       <div class="actions">
-        <button onClick={expandLevels}>Mở nhóm</button>
-        <button onClick={expandAll}>Mở tất cả</button>
-        <button onClick={() => store.set({ open: new Set() })}>Thu gọn</button>
+        <button onClick={expandLevels}>Expand groups</button>
+        <button onClick={expandAll}>Expand all</button>
+        <button onClick={() => store.set({ open: new Set() })}>Collapse all</button>
       </div>
     </div>
   );

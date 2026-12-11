@@ -1,9 +1,9 @@
 ---
 id: primitive-patterns
-title: "Primitive types trong pattern, instanceof, switch"
+title: "Primitive types in patterns, instanceof and switch"
 short: "Primitive pat."
 track: amber-data
-summary: "Pattern và switch trên kiểu nguyên thủy (long, float, double, boolean) – vẫn đang preview."
+summary: "Patterns and switch over primitive types (long, float, double, boolean) – still in preview."
 stages:
   - { version: 23, status: preview, jep: 455 }
   - { version: 24, status: preview, jep: 488 }
@@ -16,11 +16,11 @@ migration:
 related: [pattern-matching-switch]
 ---
 
-## Vì sao
+## Why
 
-Hoàn thiện tính đồng nhất của pattern matching: hiện tại pattern chỉ hoạt động tốt với kiểu tham chiếu. Tính năng
-này cũng là bước chuẩn bị cho Valhalla (value types).
+Completes the uniformity of pattern matching: today patterns work well only with reference types. It also prepares
+for Valhalla (value types).
 
-## Lưu ý
+## Notes
 
-Preview qua nhiều vòng – chưa nên dùng cho production.
+Many preview rounds – not ready for production.

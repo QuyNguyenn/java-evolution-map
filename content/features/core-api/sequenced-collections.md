@@ -1,9 +1,9 @@
 ---
 id: sequenced-collections
-title: "Sequenced Collections"
+title: "Sequenced collections"
 short: "Sequenced"
 track: core-api
-summary: "getFirst/getLast/addFirst/reversed() thống nhất cho List, Deque, LinkedHashSet, SortedSet, LinkedHashMap."
+summary: "Uniform getFirst/getLast/addFirst/reversed() for List, Deque, LinkedHashSet, SortedSet and LinkedHashMap."
 stages:
   - { version: 21, status: final, jep: 431 }
 migration:
@@ -11,15 +11,15 @@ migration:
   at: [21]
   scope: source
   priority: medium
-  action: "Class tự cài List/Deque có method `reversed()`/`getFirst()`... với kiểu trả về khác sẽ lỗi biên dịch; code Kotlin gọi `removeFirst()` giờ resolve sang method Java mới."
+  action: "Classes implementing List/Deque with their own `reversed()`/`getFirst()`... and a different return type fail to compile; Kotlin code calling `removeFirst()` now resolves to the new Java method."
 ---
 
-## Vì sao
+## Why
 
-Java có nhiều collection có thứ tự nhưng không có kiểu chung để biểu diễn "có thứ tự": lấy phần tử cuối của List,
-Deque, LinkedHashSet mỗi loại một cách.
+Java had many ordered collections but no common type for "ordered": getting the last element of a List, a Deque or a
+LinkedHashSet each worked differently.
 
-## Trước / sau
+## Before / after
 
 **Java 8**
 

@@ -1,9 +1,9 @@
 ---
 id: modular-runtime-image
-title: "Runtime image dạng module (gỡ rt.jar, tools.jar)"
-short: "Gỡ rt.jar"
+title: "Modular runtime image (rt.jar, tools.jar removed)"
+short: "No rt.jar"
 track: jigsaw
-summary: "rt.jar, tools.jar, lib/ext và endorsed dirs bị gỡ; class JDK đọc qua `jrt:/`."
+summary: "rt.jar, tools.jar, lib/ext and endorsed dirs are gone; JDK classes are read through `jrt:/`."
 stages:
   - { version: 9, status: removed, jep: 220 }
 migration:
@@ -11,11 +11,11 @@ migration:
   at: [9]
   scope: build
   priority: medium
-  action: "Sửa script/tool tham chiếu `rt.jar`, `tools.jar`; bỏ `-Djava.ext.dirs`, `-Djava.endorsed.dirs`, `-Xbootclasspath/p` (dùng `--patch-module`). Dùng `javax.tools.ToolProvider` thay tools.jar."
+  action: "Fix scripts/tools referring to `rt.jar` or `tools.jar`; drop `-Djava.ext.dirs`, `-Djava.endorsed.dirs`, `-Xbootclasspath/p` (use `--patch-module`). Use `javax.tools.ToolProvider` instead of tools.jar."
 related: [module-system]
 ---
 
-## Vì sao
+## Why
 
-Cấu trúc file của JDK là chi tiết cài đặt, nhưng nhiều công cụ và script phụ thuộc vào nó. Đổi sang runtime image dạng
-module cho phép JDK tự do tối ưu cách lưu trữ.
+The JDK's file layout is an implementation detail, yet many tools and scripts depended on it. A modular runtime image
+lets the JDK optimise how it stores classes.

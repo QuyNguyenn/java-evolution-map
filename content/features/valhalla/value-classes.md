@@ -3,21 +3,21 @@ id: value-classes
 title: "Value classes & objects"
 short: "Value classes"
 track: valhalla
-summary: "Class không có identity, JVM được lưu trữ phẳng như kiểu nguyên thủy – chưa có trong Java 25."
+summary: "Classes without identity that the JVM can store flat like primitives – not in Java 25."
 stages:
-  - { version: 28, status: preview, note: "dự kiến: những tính năng Valhalla đầu tiên", tentative: true }
+  - { version: 28, status: preview, note: "expected: first Valhalla features", tentative: true }
 migration:
   impact: aware
   priority: low
 related: [value-based-classes, vector-api, compact-object-headers]
 ---
 
-## Vì sao
+## Why
 
-Mỗi object Java có header và được truy cập qua con trỏ: một `Point[]` là mảng con trỏ trỏ đi khắp heap, gây cache miss
-và tốn bộ nhớ. Valhalla muốn "code như class, chạy như int". Đây là thay đổi sâu nhất về mô hình bộ nhớ từ Java 1.0,
-được nghiên cứu hơn 10 năm.
+Every Java object has a header and is reached through a pointer: a `Point[]` is an array of pointers scattered over
+the heap, causing cache misses and wasting memory. Valhalla aims for "codes like a class, works like an int". It is
+the deepest change to the memory model since Java 1.0, researched for more than ten years.
 
-## Lưu ý
+## Notes
 
-Ngoài phạm vi Java 25, nhưng là lý do của nhiều thay đổi đã có (JEP 390, Vector API chờ đợi).
+Outside the Java 25 scope, but the reason for several changes that already shipped (JEP 390, the waiting Vector API).
