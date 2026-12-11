@@ -18,9 +18,9 @@
 - [x] 3.1 Under 720 px: static toolbar, filters in a "Filters" fold, map min-height 60vh
 - [x] 3.2 Backport label truncation with "…" in `src/model/labels.ts`, with a unit test
 - [x] 3.3 Bring the top of the chosen view into sight on view switch
-- [ ] 3.4 Verify at 390×800 and in WebKit
+- [x] 3.4 Verify at 390×800 (Chrome) and in WebKit (owner checked in Safari)
 
 ## 4. Done
 
-- [ ] 4.1 `npm run check` and `openspec validate --all --strict` pass
-- [ ] 4.2 Archive the change in the same PR
+- [x] 4.1 `npm run check` and `openspec validate --all --strict` pass
+- [x] 4.2 Archive the change in the same PR
