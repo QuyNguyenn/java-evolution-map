@@ -5,7 +5,7 @@ short: "JSON API"
 track: core-api
 summary: "A standard API to parse and create JSON without external libraries (incubator)."
 stages:
-  - { version: 28, status: incubator, jep: 540, tentative: true }
+  - { version: 28, status: incubator, jep: 540 }
 migration:
   impact: aware
   priority: low

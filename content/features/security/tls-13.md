@@ -20,4 +20,4 @@ TLS 1.3 (RFC 8446) is the current standard – noticeably faster and safer.
 
 ## Notes
 
-Check compatibility with older proxies and load balancers.
+Check compatibility with older proxies and load balancers. In Java 8 updates from 8u261, TLS 1.3 is available but disabled by default for client connections; enable it with `-Djdk.tls.client.protocols=TLSv1.3,TLSv1.2`.

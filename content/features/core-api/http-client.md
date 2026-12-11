@@ -8,7 +8,7 @@ stages:
   - { version: 9, status: incubator, jep: 110 }
   - { version: 11, status: final, jep: 321 }
   - { version: 21, status: final, note: "AutoCloseable" }
-  - { version: 26, status: final, note: "HTTP/3" }
+  - { version: 26, status: final, jep: 517, note: "HTTP/3" }
 migration:
   impact: aware
   priority: low

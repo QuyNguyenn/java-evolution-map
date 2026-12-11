@@ -16,6 +16,8 @@ stages:
   - { version: 24, status: incubator, jep: 489 }
   - { version: 25, status: incubator, jep: 508 }
   - { version: 26, status: incubator, jep: 529 }
+  - { version: 27, status: incubator, jep: 537 }
+  - { version: 28, status: incubator, jep: 548 }
 migration:
   impact: aware
   priority: low

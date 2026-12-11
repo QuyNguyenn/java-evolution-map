@@ -7,6 +7,7 @@ summary: "Locale-sensitive date/number/currency formatting switches to Unicode C
 stages:
   - { version: 9, status: default-change, jep: 252 }
   - { version: 20, status: behavior-change, note: "CLDR 42: U+202F before AM/PM" }
+  - { version: 21, status: deprecated, note: "startup warning when COMPAT/JRE is selected" }
   - { version: 23, status: removed, note: "COMPAT locale provider" }
 migration:
   impact: adjust

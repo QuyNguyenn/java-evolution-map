@@ -9,6 +9,7 @@ stages:
   - { version: 15, status: final, jep: 379 }
   - { version: 24, status: experimental, jep: 404, note: "generational" }
   - { version: 25, status: final, jep: 521, note: "Generational Shenandoah" }
+  - { version: 28, status: default-change, jep: 535, note: "generational mode by default" }
 migration:
   impact: aware
   priority: low

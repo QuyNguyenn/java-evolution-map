@@ -5,7 +5,8 @@ short: "Value classes"
 track: valhalla
 summary: "Classes without identity that the JVM can store flat like primitives – not in Java 25."
 stages:
-  - { version: 28, status: preview, note: "expected: first Valhalla features", tentative: true }
+  - { version: 28, status: preview, jep: 539, note: "strict field initialization in the JVM" }
+  - { version: 28, status: preview, jep: 401, note: "Value Objects" }
 migration:
   impact: aware
   priority: low

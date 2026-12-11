@@ -12,7 +12,8 @@ stages:
   - { version: 23, status: preview, jep: 480 }
   - { version: 24, status: preview, jep: 499 }
   - { version: 25, status: preview, jep: 505, note: "new API: StructuredTaskScope.open()" }
-  - { version: 26, status: preview }
+  - { version: 26, status: preview, jep: 525 }
+  - { version: 27, status: preview, jep: 533 }
 migration:
   impact: aware
   priority: low

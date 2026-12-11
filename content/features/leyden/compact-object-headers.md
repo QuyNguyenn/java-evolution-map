@@ -7,6 +7,7 @@ summary: "Object headers shrink from 12 to 8 bytes on 64-bit – 10–20% less h
 stages:
   - { version: 24, status: experimental, jep: 450 }
   - { version: 25, status: final, jep: 519, note: "product feature, opt-in" }
+  - { version: 27, status: default-change, jep: 534, note: "enabled by default" }
 migration:
   impact: aware
   priority: low
@@ -20,4 +21,4 @@ memory and improve cache density.
 
 ## Notes
 
-Enable with `-XX:+UseCompactObjectHeaders`; benchmark before using in production.
+On 25–26 enable with `-XX:+UseCompactObjectHeaders`; from 27 it is the default. Benchmark before relying on it in production.
