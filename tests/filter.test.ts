@@ -30,6 +30,8 @@ const base: UiState = {
   selected: null,
   focusTick: 0,
   revealTick: 0,
+  mapFull: false,
+  zoom: 1,
 };
 
 describe('revealKeys', () => {

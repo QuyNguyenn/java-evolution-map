@@ -58,7 +58,7 @@ export function FeatureItem({ f, nodeKey, version }: { f: Feature; nodeKey: stri
   );
 }
 
-function FeatureDetail({ f }: { f: Feature }) {
+export function FeatureDetail({ f }: { f: Feature }) {
   const ctx = useApp();
   const m = f.migration;
   return (
