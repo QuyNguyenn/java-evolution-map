@@ -16,6 +16,8 @@ migration:
   scope: runtime
   priority: low
   action: "If you use ZGC: remove `-XX:+/-ZGenerational` (from 24 only generational mode exists)."
+  restore:
+    - { at: 23, where: "java", how: "-XX:-ZGenerational", until: 23, note: "Deprecated in 23; non-generational mode removed in 24" }
 ---
 
 ## Why

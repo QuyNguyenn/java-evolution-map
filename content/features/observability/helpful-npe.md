@@ -10,6 +10,8 @@ stages:
 migration:
   impact: aware
   priority: low
+  restore:
+    - { at: 15, where: "java", how: "-XX:-ShowCodeDetailsInExceptionMessages", note: "Only if messages must not show variable names" }
 ---
 
 ## Why

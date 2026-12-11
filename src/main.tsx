@@ -23,6 +23,7 @@ const store = createStore({
   zoom: 1,
   revealSkip: false,
   focusKey: null,
+  upgrade: { from: 8, to: Math.max(...data.versions.filter((v) => v.lts).map((v) => v.id)), mode: 'run' },
 });
 
 const ctx = { data, store };

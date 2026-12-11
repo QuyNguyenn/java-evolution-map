@@ -32,3 +32,12 @@
 - **LTS hop** – upgrade between consecutive LTS releases (8→11, 11→17, 17→21, 21→25).
 - **Backport** – a change also shipped in a Java 8 update release (8uXX), so it may already affect a "Java 8" application.
 - **Class file major version** – bytecode format version (8 = 52 … 25 = 69); tools reading bytecode must support the target.
+
+## Way back (`migration.restore`)
+
+A switch that brings a previous default back – a JVM option (`java`), a compiler option (`javac`) or a `java.security` edit (`security`). It is a temporary measure to keep an application running during an upgrade; `until` names the last release where it still works. The Upgrade view lists ways back for the chosen range and marks those that no longer work in the target release.
+
+## Change kinds (Upgrade view)
+
+Derived from stage statuses: **Removed** (removed, withdrawn), **Default changed** (default-change), **Behaviour changed** (behavior-change, ecosystem), **Deprecated** (deprecated, deprecated-for-removal), **New** (final, preview, incubator, experimental).
+

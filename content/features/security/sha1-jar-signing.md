@@ -12,6 +12,8 @@ migration:
   scope: build
   priority: low
   action: "Re-sign JARs with SHA-256 or stronger."
+  restore:
+    - { at: 18, where: "security", how: "Remove the SHA1 SignedJAR entries from jdk.certpath.disabledAlgorithms and jdk.jar.disabledAlgorithms", note: "At your own risk; re-sign with SHA-256" }
 backports:
   - { release: "8u351", date: 2022-10-18 }
 ---

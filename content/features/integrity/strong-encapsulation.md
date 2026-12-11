@@ -14,6 +14,8 @@ migration:
   scope: build
   priority: high
   action: "Run `jdeps --jdk-internals`; replace internal APIs (e.g. `sun.misc.BASE64Encoder` → `java.util.Base64`); upgrade libraries; use targeted `--add-opens` only as a stopgap."
+  restore:
+    - { at: 16, where: "java", how: "--illegal-access=permit", until: 16, note: "Obsolete from 17: open single packages with --add-opens" }
 related: [module-system, unsafe-memory-access]
 ---
 

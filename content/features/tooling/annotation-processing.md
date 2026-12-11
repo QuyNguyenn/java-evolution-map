@@ -13,6 +13,8 @@ migration:
   scope: build
   priority: high
   action: "Declare `annotationProcessorPaths` (Maven) / `annotationProcessor` (Gradle), or add `-proc:full`."
+  restore:
+    - { at: 23, where: "javac", how: "-proc:full", note: "Maven: maven.compiler.proc=full" }
 ---
 
 ## Why

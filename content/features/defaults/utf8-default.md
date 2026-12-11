@@ -12,6 +12,8 @@ migration:
   scope: source
   priority: high
   action: "Always pass an explicit Charset. Check the old behaviour quickly with `-Dfile.encoding=COMPAT`."
+  restore:
+    - { at: 18, where: "java", how: "-Dfile.encoding=COMPAT", note: "JEP 400: the pre-18 behaviour stays recoverable" }
 related: [cldr-locale-data]
 ---
 

@@ -4,6 +4,7 @@ import type { Dataset } from '../model/types';
 import type { Store } from '../state/store';
 import { toggled } from '../state/store';
 import { hopsOf } from '../model/hops';
+import { upgradePlan } from '../model/upgrade';
 
 export interface AppCtx {
   data: Dataset;
@@ -39,6 +40,16 @@ export function selectFeature(ctx: AppCtx, featureId: string, version?: number) 
     const inHops = hops.filter((h) => h.adjust.some((e) => e.feature.id === f.id));
     const hop =
       inHops.find((h) => h.adjust.find((e) => e.feature.id === f.id)!.at.includes(v)) ?? inHops[0] ?? undefined;
+    const inUpgrade =
+      s.view === 'upgrade' &&
+      upgradePlan(data.features, s.upgrade.from, s.upgrade.to, s.upgrade.mode).groups.some((g) =>
+        g.lines.some((l) => l.feature.id === f.id),
+      );
+    if (inUpgrade) {
+      focusKey = `u:${f.id}`;
+      open = toggled(open, focusKey, true);
+      return { open, selected: f.id, focusKey, focusTick: s.focusTick + 1 };
+    }
     if (s.view === 'track') {
       focusKey = `f:${f.id}`;
       open = toggled(toggled(toggled(open, `g:${track.group}`, true), `t:${track.id}`, true), focusKey, true);
@@ -52,6 +63,7 @@ export function selectFeature(ctx: AppCtx, featureId: string, version?: number) 
       open = toggled(toggled(open, `v:${v}`, true), focusKey, true);
     }
     return {
+      view: s.view === 'upgrade' ? ('version' as const) : s.view,
       open,
       selected: f.id,
       focusKey,
@@ -70,21 +82,15 @@ function scrollToViews() {
 /** "Migrating from Java 8": only adjustments, release by release, first LTS hop open. */
 export function startMigration(ctx: AppCtx) {
   const lts = ctx.data.versions.filter((v) => v.lts).sort((a, b) => a.id - b.id);
-  const firstHop = lts[1]?.id;
-  ctx.store.set((s) => {
-    // Only the first hop is open: the reader goes LTS by LTS.
-    const open = new Set([...s.open].filter((k) => !k.startsWith('h:') && !k.startsWith('hf:')));
-    if (firstHop) open.add(`h:${firstHop}`);
-    return { migrateOnly: true, view: 'version', open, revealSkip: true, selected: null };
+  // The Upgrade view from Java 8 to the latest LTS, keeping only what blocks compiling or running.
+  ctx.store.set({
+    view: 'upgrade',
+    upgrade: { from: lts[0].id, to: lts[lts.length - 1].id, mode: 'run' },
+    migrateOnly: false,
+    revealSkip: true,
+    selected: null,
   });
-  if (firstHop) {
-    setTimeout(
-      () => document.getElementById(`hop-${firstHop}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' }),
-      50,
-    );
-  } else {
-    scrollToViews();
-  }
+  scrollToViews();
 }
 
 /** "What's new in Java": the map. */

@@ -30,6 +30,7 @@ export function FiltersControl({ narrow }: { narrow: boolean }) {
   const { data, store } = useApp();
   const s = useStore(store, (x) => x);
   const [open, setOpen] = useState(false);
+  const upgrade = s.view === 'upgrade';
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -79,7 +80,7 @@ export function FiltersControl({ narrow }: { narrow: boolean }) {
               ))}
             </div>
           </div>
-          {narrow && (
+          {narrow && !upgrade && (
             <div class="filter-group">
               <span class="overline">Migration</span>
               <div class="filter-chips">
@@ -127,7 +128,7 @@ export function Toolbar() {
       <div class="toolbar-row">
         <SearchBox placeholder="Search: records, JEP 444, jakarta, UTF-8…" />
         <div class="seg" role="group" aria-label="View">
-          {(['track', 'version'] as ViewMode[]).map((v) => (
+          {(['track', 'version', 'upgrade'] as ViewMode[]).map((v) => (
             <button
               key={v}
               class={view === v ? 'on' : ''}
@@ -137,12 +138,12 @@ export function Toolbar() {
                 showDetailsTop();
               }}
             >
-              {v === 'track' ? 'By project' : 'By release'}
+              {v === 'track' ? 'By project' : v === 'version' ? 'By release' : 'Upgrade A → B'}
             </button>
           ))}
         </div>
         <FiltersControl narrow={narrow} />
-        {!narrow && <MigrateToggle />}
+        {!narrow && view !== 'upgrade' && <MigrateToggle />}
       </div>
     </div>
   );

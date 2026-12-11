@@ -5,7 +5,13 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { Category } from '../model/stages';
 
-export type ViewMode = 'track' | 'version';
+export type ViewMode = 'track' | 'version' | 'upgrade';
+export interface UpgradeRange {
+  from: number;
+  to: number;
+  /** 'run': keep it compiling and running; 'all': everything that changed. */
+  mode: 'run' | 'all';
+}
 export type Zoom = 'fit' | 0.5 | 0.75 | 1;
 
 export interface UiState {
@@ -30,6 +36,8 @@ export interface UiState {
   revealSkip: boolean;
   /** Accordion key of the place a navigation went to; only that place is highlighted and scrolled to. */
   focusKey: string | null;
+  /** Range and mode of the Upgrade view. */
+  upgrade: UpgradeRange;
 }
 
 type Listener = () => void;

@@ -30,6 +30,7 @@ export function revealKeys(data: Dataset, s: UiState): string[] {
   const hits = data.features.filter((f) => matches(f, s, data));
   const deep = hits.length <= REVEAL_FEATURE_LIMIT;
   const keys = new Set<string>();
+  if (s.view === 'upgrade') return deep ? hits.map((f) => `u:${f.id}`) : [];
   if (s.view === 'version' && s.migrateOnly) {
     // Migration view: open the LTS hops that hold the matches.
     for (const hop of hopsOf(data.versions, hits)) {
