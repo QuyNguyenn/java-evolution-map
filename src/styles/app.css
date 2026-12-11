@@ -208,16 +208,41 @@ button {
   color: var(--muted);
   margin-left: auto;
 }
+.accordion {
+  /* Keep the top of the views clear of the sticky toolbar when scrolled to. */
+  scroll-margin-top: 150px;
+}
 .map-body {
-  display: flex;
+  /* One scroller for both axes; the axis row and the label column stick to its edges. */
+  --labels-w: 200px;
+  display: grid;
+  grid-template-rows: auto auto;
   max-height: 78vh;
-  overflow-y: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.map-corner,
+.map-axis,
+.map-labels {
+  position: sticky;
+  background: var(--surface);
+}
+.map-corner {
+  top: 0;
+  left: 0;
+  z-index: 3;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.map-axis {
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid var(--line);
 }
 .map-labels {
-  position: relative;
-  flex: 0 0 200px;
+  left: 0;
+  z-index: 1;
   border-right: 1px solid var(--line);
-  background: var(--surface);
 }
 .row-label {
   position: absolute;
@@ -252,10 +277,6 @@ button {
 .row-label .caret {
   color: var(--muted);
   width: 12px;
-}
-.map-scroll {
-  overflow-x: auto;
-  flex: 1 1 auto;
 }
 .map svg {
   display: block;
@@ -680,8 +701,30 @@ button {
 }
 
 @media (max-width: 720px) {
-  .map-labels {
-    flex-basis: 130px;
+  .toolbar {
+    position: static;
+  }
+  .filters-fold {
+    flex: 1 1 100%;
+  }
+  .filters-fold > summary {
+    cursor: pointer;
+    color: var(--muted);
+    padding: 2px 0;
+  }
+  .filters-fold[open] > summary {
+    margin-bottom: 8px;
+  }
+  .filters-fold .actions {
+    margin-top: 8px;
+  }
+  .map-body {
+    --labels-w: 130px;
+    max-height: 85vh;
+    min-height: 60vh;
+  }
+  .accordion {
+    scroll-margin-top: 8px;
   }
   .hop {
     grid-template-columns: 1fr;
