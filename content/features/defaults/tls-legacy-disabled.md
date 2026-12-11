@@ -19,4 +19,10 @@ related: [tls-13]
 
 ## Why
 
-TLS 1.0/1.1 have known weaknesses and have been deprecated by the standards (RFC 8996).
+TLS 1.0/1.1 have known weaknesses and RFC 8996 formally deprecates them. Before Java 16 the JDK still offered them
+by default, so a client could silently negotiate a weak protocol with an old server. Disabling them by default makes
+the handshake fail instead, so the weak endpoint is found and upgraded.
+
+## Notes
+
+The change (JDK-8202343) also reached OpenJDK 8u292 and 11.0.11.

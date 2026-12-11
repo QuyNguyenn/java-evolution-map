@@ -21,4 +21,4 @@ running Java correctly on Kubernetes.
 
 ## Notes
 
-Use `-XX:MaxRAMPercentage` instead of a fixed `-Xmx` in containers. cgroup v2 detection reached OpenJDK 8u372 and 11.0.16 – older Java 8 builds ignore container limits on cgroup v2 hosts.
+Use `-XX:MaxRAMPercentage` instead of a fixed `-Xmx` in containers. cgroup v2 detection (JDK-8230305) reached OpenJDK 8u372 and 11.0.16 – older Java 8 builds ignore container limits on cgroup v2 hosts.
