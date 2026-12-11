@@ -15,6 +15,8 @@ migration:
   scope: test
   priority: high
   action: "Use explicit patterns for exchanged data; update tests that compare formatted strings. `-Djava.locale.providers=COMPAT` is only a stopgap and is gone from 23."
+  restore:
+    - { at: 9, where: "java", how: "-Djava.locale.providers=COMPAT,CLDR", until: 22, note: "Startup warning from 21; no effect from 23 (JDK-8174269)" }
 related: [utf8-default]
 ---
 

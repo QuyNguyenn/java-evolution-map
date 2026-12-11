@@ -12,6 +12,8 @@ migration:
   scope: runtime
   priority: medium
   action: "Connections to old servers may fail with SSLHandshakeException: upgrade the server; adjust `java.security` only temporarily."
+  restore:
+    - { at: 16, where: "security", how: "Remove TLSv1, TLSv1.1 from jdk.tls.disabledAlgorithms", note: "At your own risk; upgrade the server instead" }
 backports:
   - { release: "8u291", date: 2021-04-20 }
 related: [tls-13]

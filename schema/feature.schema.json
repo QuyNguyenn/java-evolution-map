@@ -107,6 +107,41 @@
         "note": {
           "type": "string",
           "maxLength": 300
+        },
+        "restore": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Ways to get a previous default back, each tied to the stage it undoes. Temporary measures; 'until' is the last release where the switch still works.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["at", "where", "how"],
+            "properties": {
+              "at": {
+                "type": "integer",
+                "minimum": 8,
+                "description": "Stage version whose default change this undoes"
+              },
+              "where": {
+                "enum": ["java", "javac", "security"],
+                "description": "java = launcher/JVM option, javac = compiler option, security = java.security edit"
+              },
+              "how": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 200
+              },
+              "until": {
+                "type": "integer",
+                "minimum": 8,
+                "description": "Last release where the switch still works; omit if it still works"
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 140
+              }
+            }
+          }
         }
       },
       "if": {

@@ -158,6 +158,12 @@ export function semanticChecks(c: Content): Problem[] {
     for (const v of meta.migration.at ?? [])
       if (!meta.stages.some((s) => s.version === v))
         out.push({ file, message: `migration.at contains ${v} but no stage has that version` });
+    for (const r of meta.migration.restore ?? []) {
+      if (!meta.stages.some((st) => st.version === r.at))
+        out.push({ file, message: `migration.restore "${r.how}" has at ${r.at} but no stage has that version` });
+      if (r.until !== undefined && r.until < r.at)
+        out.push({ file, message: `migration.restore "${r.how}" has until ${r.until} earlier than at ${r.at}` });
+    }
     for (const name of REQUIRED_SECTIONS)
       if (!f.sections[name]) out.push({ file, message: `missing required section "## ${name}"` });
     for (const name of Object.keys(f.sections))

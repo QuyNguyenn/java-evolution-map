@@ -25,6 +25,7 @@ The content is the product. These rules keep 100+ files written by different age
 | `summary` | one sentence, ≤ 220 chars, what changed (not why) |
 | `stages` | ascending by version; one entry per preview round; `note` ≤ 80 chars |
 | `migration.impact` | `adjust` only if code/build/runtime/test must change when upgrading past `at`; otherwise `aware` |
+| `migration.restore` | optional list of ways back to a previous default, one per `default-change` stage that has a switch: `{ at, where: java \| javac \| security, how, until?, note? }`. `until` = last release where the switch still works. Only from a JEP or release-notes page read in the session; otherwise leave it out |
 | `migration.at` | versions where the action becomes necessary (drives hop summaries and Excel) |
 | `migration.priority` | high = common & breaks build/startup; medium = specific situations; low = rare or warning only |
 | `migration.action` | imperative, concrete: what to change and how, ≤ 400 chars |

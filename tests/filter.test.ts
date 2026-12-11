@@ -34,6 +34,7 @@ const base: UiState = {
   zoom: 1,
   revealSkip: false,
   focusKey: null,
+  upgrade: { from: 8, to: 25, mode: 'run' },
 };
 
 describe('revealKeys', () => {

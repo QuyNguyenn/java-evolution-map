@@ -64,6 +64,17 @@ export interface Migration {
   priority: Priority;
   action?: string;
   note?: string;
+  /** Ways back to a previous default (temporary). */
+  restore?: Restore[];
+}
+
+/** A switch that brings a previous default back, for the stage `at`; works up to `until` if given. */
+export interface Restore {
+  at: number;
+  where: 'java' | 'javac' | 'security';
+  how: string;
+  until?: number;
+  note?: string;
 }
 
 export interface Backport {

@@ -10,6 +10,9 @@ stages:
 migration:
   impact: aware
   priority: high
+  restore:
+    - { at: 9, where: "java", how: "-XX:+UseParallelGC", note: "Java 8's default collector" }
+    - { at: 27, where: "java", how: "-XX:+UseSerialGC", note: "Serial was chosen on one CPU / small heaps" }
 related: [g1-improvements]
 ---
 

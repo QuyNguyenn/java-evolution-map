@@ -9,6 +9,8 @@ stages:
 migration:
   impact: aware
   priority: low
+  restore:
+    - { at: 9, where: "java", how: "-Djava.util.PropertyResourceBundle.encoding=ISO-8859-1", note: "Malformed UTF-8 already falls back to ISO-8859-1" }
 ---
 
 ## Why
