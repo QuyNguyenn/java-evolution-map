@@ -49,4 +49,10 @@ describe('upgradePlan', () => {
     expect(md.startsWith('# Upgrade Java 8 → 11 (keep it compiling and running)')).toBe(true);
     expect(md).toMatch(/- \[ \] Java 11 · Java EE & CORBA modules removed · build – /);
   });
+  it('offers one way back per kind: the one that restores the From release', () => {
+    const g1 = (from: number, to: number) =>
+      line(upgradePlan(features, from, to, 'run'), 'g1-default')!.restore.map((r) => r.how);
+    expect(g1(8, 27)).toEqual(['-XX:+UseParallelGC']);
+    expect(g1(17, 27)).toEqual(['-XX:+UseSerialGC']);
+  });
 });

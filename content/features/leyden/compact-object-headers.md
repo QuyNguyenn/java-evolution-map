@@ -11,6 +11,11 @@ stages:
 migration:
   impact: aware
   priority: low
+  restore:
+    - at: 27
+      where: java
+      how: "-XX:-UseCompactObjectHeaders"
+      note: "Planned for deprecation and removal (JDK-8360700)"
 related: [value-classes]
 ---
 
@@ -21,4 +26,5 @@ memory and improve cache density.
 
 ## Notes
 
-On 25–26 enable with `-XX:+UseCompactObjectHeaders`; from 27 it is the default. Benchmark before relying on it in production.
+On 25–26 enable with `-XX:+UseCompactObjectHeaders`; from 27 it is the default and `-XX:-UseCompactObjectHeaders` turns it off (planned for deprecation and removal,
+JDK-8360700) – useful for A/B tests or for tools and agents that assume the old object layout. Benchmark before relying on it in production.

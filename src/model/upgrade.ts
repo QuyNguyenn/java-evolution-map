@@ -86,8 +86,12 @@ export function upgradePlan(features: readonly Feature[], from: number, to: numb
       if (!dueAt.length && !defaults.length) continue;
       relevant = stages.filter((s) => dueAt.includes(s.version) || s.status === 'default-change');
     }
+    // Several ways back of one kind (e.g. two GC flags) are alternatives: the earliest in range
+    // brings back the From release's behaviour, and combining them would conflict.
     const restore = (f.migration.restore ?? [])
       .filter((r) => inRange(r.at))
+      .sort((x, y) => x.at - y.at)
+      .filter((r, i, all) => all.findIndex((o) => o.where === r.where) === i)
       .map((r) => ({ ...r, expired: r.until !== undefined && r.until < to }));
     lines.push({
       feature: f,
