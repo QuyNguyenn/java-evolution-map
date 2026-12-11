@@ -17,6 +17,10 @@ export function App() {
   // Reveal matches once the reader pauses typing: open the nodes that hold them, then let the map scroll.
   useEffect(() => {
     const t = setTimeout(() => {
+      if (store.get().revealSkip) {
+        store.set({ revealSkip: false });
+        return;
+      }
       if (!isFiltering(store.get())) return;
       store.set((s) => ({ open: new Set([...s.open, ...revealKeys(data, s)]), revealTick: s.revealTick + 1 }));
     }, 300);

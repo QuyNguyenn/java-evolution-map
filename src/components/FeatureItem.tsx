@@ -23,7 +23,18 @@ export function ImpactBadge({ f, version }: { f: Feature; version?: number }) {
 }
 
 /** Accordion node for one feature. `version` narrows the header chip to one release (version view). */
-export function FeatureItem({ f, nodeKey, version }: { f: Feature; nodeKey: string; version?: number }) {
+export function FeatureItem({
+  f,
+  nodeKey,
+  version,
+  versions,
+}: {
+  f: Feature;
+  nodeKey: string;
+  version?: number;
+  /** Releases to show as chips (migration view: where the adjustment is due in this hop). */
+  versions?: number[];
+}) {
   const ctx = useApp();
   const { store } = ctx;
   const selected = useStore(store, (s) => s.selected === f.id);
@@ -33,7 +44,8 @@ export function FeatureItem({ f, nodeKey, version }: { f: Feature; nodeKey: stri
     if (selected && focusTick > 0) ref.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }, [focusTick]);
 
-  const chips = version !== undefined ? [version] : [...new Set(f.stages.map((s) => s.version))];
+  const chips = versions ?? (version !== undefined ? [version] : [...new Set(f.stages.map((s) => s.version))]);
+  const badgeVersion = versions ? versions[0] : version;
   return (
     <div ref={ref}>
       <Disclosure
@@ -48,7 +60,7 @@ export function FeatureItem({ f, nodeKey, version }: { f: Feature; nodeKey: stri
                 <StageChip key={v} f={f} version={v} />
               ))}
             </span>
-            <ImpactBadge f={f} version={version} />
+            <ImpactBadge f={f} version={badgeVersion} />
           </span>
         }
       >

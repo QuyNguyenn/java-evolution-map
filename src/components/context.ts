@@ -49,12 +49,20 @@ function scrollToViews() {
 export function startMigration(ctx: AppCtx) {
   const lts = ctx.data.versions.filter((v) => v.lts).sort((a, b) => a.id - b.id);
   const firstHop = lts[1]?.id;
-  ctx.store.set((s) => ({
-    migrateOnly: true,
-    view: 'version',
-    open: firstHop ? toggled(s.open, `v:${firstHop}`, true) : s.open,
-  }));
-  scrollToViews();
+  ctx.store.set((s) => {
+    // Only the first hop is open: the reader goes LTS by LTS.
+    const open = new Set([...s.open].filter((k) => !k.startsWith('h:') && !k.startsWith('hf:')));
+    if (firstHop) open.add(`h:${firstHop}`);
+    return { migrateOnly: true, view: 'version', open, revealSkip: true, selected: null };
+  });
+  if (firstHop) {
+    setTimeout(
+      () => document.getElementById(`hop-${firstHop}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' }),
+      50,
+    );
+  } else {
+    scrollToViews();
+  }
 }
 
 /** "What's new in Java": the map. */

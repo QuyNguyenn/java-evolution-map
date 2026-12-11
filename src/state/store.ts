@@ -26,6 +26,8 @@ export interface UiState {
   mapFull: boolean;
   /** Zoom of the full-screen map: 'fit' or a scale (0.5, 0.75, 1). The inline map is always 100 %. */
   zoom: Zoom;
+  /** Set by an entry point that opens nodes itself, so the next filter reveal leaves them as they are. */
+  revealSkip: boolean;
 }
 
 type Listener = () => void;

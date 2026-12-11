@@ -21,6 +21,7 @@ const store = createStore({
   revealTick: 0,
   mapFull: location.hash === '#map',
   zoom: 1,
+  revealSkip: false,
 });
 
 const ctx = { data, store };

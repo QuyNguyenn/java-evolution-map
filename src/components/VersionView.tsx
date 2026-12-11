@@ -1,5 +1,7 @@
 import { matches } from '../model/filter';
-import type { Feature, Version } from '../model/types';
+import { byPriority, hopsOf, plainTitle } from '../model/hops';
+import { PRIORITY_LABEL } from '../model/labels';
+import type { Feature } from '../model/types';
 import { useStore } from '../state/store';
 import { selectFeature, useApp } from './context';
 import { Disclosure } from './Disclosure';
@@ -11,6 +13,7 @@ export function VersionView() {
   const state = useStore(store, (s) => s);
   const visible = data.features.filter((f) => matches(f, state, data));
   const versions = [...data.versions].sort((a, b) => a.id - b.id);
+  if (state.migrateOnly) return <HopView visible={visible} />;
 
   return (
     <div class="accordion">
@@ -41,7 +44,7 @@ export function VersionView() {
             {() => (
               <>
                 <p class="track-why">{v.highlights}</p>
-                {v.lts && prevLts && <HopSummary from={prevLts} to={v} features={visible} />}
+                {v.lts && prevLts && <HopSummary from={prevLts.id} to={v.id} />}
                 {data.tracks.map((t) => {
                   const inTrack = fs.filter((f) => f.track === t.id);
                   if (!inTrack.length) return null;
@@ -63,25 +66,92 @@ export function VersionView() {
   );
 }
 
-/** Derived summary of an LTS-to-LTS hop: what you gain and what you must fix. No hand-written content. */
-function HopSummary({ from, to, features }: { from: Version; to: Version; features: Feature[] }) {
-  const ctx = useApp();
-  const inHop = (f: Feature) => (f.migration.at ?? []).some((v) => v > from.id && v <= to.id);
-  const gains = features.filter(
-    (f) =>
-      f.migration.impact === 'aware' &&
-      f.stages.some((s) => s.version > from.id && s.version <= to.id && s.status === 'final'),
+/** Migration view: adjustments grouped by the LTS upgrade where they are due, most urgent first. */
+function HopView({ visible }: { visible: Feature[] }) {
+  const { data } = useApp();
+  const versions = [...data.versions].sort((a, b) => a.id - b.id);
+  const hops = hopsOf(versions, visible);
+  return (
+    <div class="accordion">
+      {hops.map((hop) => (
+        <Disclosure
+          key={hop.key}
+          id={`hop-${hop.to ?? 'later'}`}
+          nodeKey={hop.key}
+          level={1}
+          header={
+            <>
+              {hop.label}
+              {hop.to !== null && <span class="lts-tag">LTS</span>}
+              {hop.adjust.length > 0 ? (
+                <span class="impact-count">⚠ {hop.adjust.length}</span>
+              ) : (
+                <span class="count">0</span>
+              )}
+            </>
+          }
+        >
+          {() => (
+            <>
+              {hop.to !== null && <HopSummary from={hop.from} to={hop.to} />}
+              {hop.adjust.length === 0 && (
+                <p class="track-why">Nothing to change in this hop for the current search.</p>
+              )}
+              {(['high', 'medium', 'low'] as const).map((prio) => {
+                const entries = hop.adjust.filter((e) => e.feature.migration.priority === prio);
+                if (!entries.length) return null;
+                return (
+                  <div key={prio} class="version-track">
+                    <h4>{PRIORITY_LABEL[prio]} priority</h4>
+                    {entries.map((e) => (
+                      <FeatureItem
+                        key={e.feature.id}
+                        f={e.feature}
+                        versions={e.at}
+                        nodeKey={`hf:${hop.key}:${e.feature.id}`}
+                      />
+                    ))}
+                  </div>
+                );
+              })}
+            </>
+          )}
+        </Disclosure>
+      ))}
+    </div>
   );
-  const fixes = features.filter((f) => f.migration.impact === 'adjust' && inHop(f));
-  const chip = (f: Feature) => (
-    <button key={f.id} class="link-chip" title={f.summary} onClick={() => selectFeature(ctx, f.id)}>
-      {f.short}
+}
+
+/**
+ * Derived summary of an LTS-to-LTS hop: what you gain and what you must fix. It always counts from all
+ * changes, whatever the search and filters, so it stays true in the migration view.
+ */
+function HopSummary({ from, to }: { from: number; to: number }) {
+  const ctx = useApp();
+  const all = ctx.data.features;
+  const inHop = (v: number) => v > from && v <= to;
+  const gains = all
+    .filter((f) => f.migration.impact === 'aware' && f.stages.some((s) => inHop(s.version) && s.status === 'final'))
+    .sort((a, b) => plainTitle(a).localeCompare(plainTitle(b)));
+  const fixes = all
+    .filter((f) => f.migration.impact === 'adjust' && (f.migration.at ?? []).some(inHop))
+    .sort(byPriority);
+  const chip = (f: Feature, prio?: boolean) => (
+    <button
+      key={f.id}
+      class={`link-chip ${prio ? `prio-${f.migration.priority}` : ''}`}
+      title={f.summary}
+      aria-label={prio ? `${plainTitle(f)}, ${f.migration.priority} priority` : plainTitle(f)}
+      onClick={() => selectFeature(ctx, f.id)}
+    >
+      {prio && f.migration.priority === 'high' && <span class="prio-mark">!</span>}
+      {plainTitle(f)}
     </button>
   );
   return (
     <div class="hop">
       <div class="hop-title">
-        Hop Java {from.id} → {to.id}
+        Hop Java {from} → {to}
       </div>
       <div class="hop-col">
         <b>You gain ({gains.length})</b>
@@ -89,7 +159,12 @@ function HopSummary({ from, to, features }: { from: Version; to: Version; featur
       </div>
       <div class="hop-col">
         <b>⚠ You must adjust ({fixes.length})</b>
-        <div>{fixes.map((f) => chip(f))}</div>
+        <div>{fixes.map((f) => chip(f, true))}</div>
+        {fixes.some((f) => f.migration.priority === 'high') && (
+          <p class="hop-note">
+            <span class="prio-mark">!</span> high priority, listed first
+          </p>
+        )}
       </div>
     </div>
   );

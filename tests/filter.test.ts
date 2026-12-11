@@ -32,6 +32,7 @@ const base: UiState = {
   revealTick: 0,
   mapFull: false,
   zoom: 1,
+  revealSkip: false,
 };
 
 describe('revealKeys', () => {
@@ -63,5 +64,15 @@ describe('fitLabel', () => {
     const cut = fitLabel('8u121 · Serial filter');
     expect(cut.endsWith('…')).toBe(true);
     expect(cut.length).toBeLessThanOrEqual(16);
+  });
+});
+
+describe('revealKeys in the migration view', () => {
+  const data = dataset();
+
+  it('opens the LTS hop where the adjustment is due', () => {
+    const keys = revealKeys(data, { ...base, view: 'version', migrateOnly: true, query: 'applet' });
+    expect(keys).toEqual(expect.arrayContaining(['h:17', 'hf:h:17:applet-api']));
+    expect(keys.some((k) => k.startsWith('v:'))).toBe(false);
   });
 });
