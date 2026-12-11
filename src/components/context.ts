@@ -37,7 +37,7 @@ export function selectFeature(ctx: AppCtx, featureId: string, version?: number) 
 }
 
 function scrollToViews() {
-  setTimeout(() => document.querySelector('.accordion')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 50);
+  setTimeout(() => document.getElementById('details')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 50);
 }
 
 /** "Migrating from Java 8": only adjustments, release by release, first LTS hop open. */

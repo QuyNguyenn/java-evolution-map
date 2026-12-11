@@ -11,6 +11,16 @@ function scrollMapTo(el: HTMLElement | null, x: number, y: number) {
   el?.scrollTo({ left: Math.max(0, x - 360), top: Math.max(0, y - L.axisH - 90), behavior: 'smooth' });
 }
 
+/** Squeeze a pill label that would overflow its pill (font metrics differ per platform). */
+function fitText(el: SVGTextElement | null) {
+  if (!el) return;
+  el.removeAttribute('textLength');
+  if (el.getComputedTextLength() > L.pillW - 8) {
+    el.setAttribute('textLength', String(L.pillW - 8));
+    el.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+  }
+}
+
 export function MetroMap() {
   const ctx = useApp();
   const { data, store } = ctx;
@@ -55,32 +65,51 @@ export function MetroMap() {
       window.removeEventListener('resize', check);
     };
   }, [layout.width]);
+  const [legendOpen, setLegendOpen] = useState(false);
   const today = new Date().toISOString().slice(0, 10);
   const todayX = layout.xOfDate(today);
 
   return (
     <section class="map" aria-label="Java evolution map">
-      <div class="map-legend">
+      <div class={`map-legend ${legendOpen ? 'open' : ''}`}>
         {CATEGORIES.map((c) => (
           <span key={c} class="legend-item">
-            <span class={`legend-swatch cat-${c}`} /> {CATEGORY_LABEL[c]}
+            <span class={`legend-swatch cat-${c}`} /> <span class="legend-label">{CATEGORY_LABEL[c]}</span>
           </span>
         ))}
-        <span class="legend-item">
+        <span class="legend-item legend-extra">
           <span class="legend-swatch tentative" /> Expected
         </span>
-        <span class="legend-item">
+        <span class="legend-item legend-extra">
           <svg class="mark-sample" width="14" height="14" aria-hidden="true">
             <circle class="silent-mark" cx="7" cy="7" r="4.5" />
           </svg>{' '}
-          Behaviour or default change – no code change, different result
+          Behaviour / default change
         </span>
-        <span class="legend-hint">Click a station for details · click a line name to collapse/expand</span>
+        <span class="legend-hint">Click a station for details</span>
+        <button class="text-btn legend-toggle" aria-expanded={legendOpen} onClick={() => setLegendOpen(!legendOpen)}>
+          Legend {legendOpen ? '▴' : '▾'}
+        </button>
       </div>
       <div class="map-frame">
         <div class="map-body" ref={bodyRef} style={{ gridTemplateColumns: `var(--labels-w) ${layout.width}px` }}>
           <div class="map-corner" />
           <svg class="map-axis" width={layout.width} height={L.axisH} aria-hidden="true">
+            <defs>
+              <pattern id="axis-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line class="hatch-line" x1="0" y1="0" x2="0" y2="8" />
+              </pattern>
+            </defs>
+            {layout.breaks.map((b) => (
+              <g key={`br${b.from}`} class="axis-break">
+                <text x={(b.x1 + b.x2) / 2} y={20}>
+                  {b.label.split(' ').slice(0, 2).join(' ')}
+                </text>
+                <text x={(b.x1 + b.x2) / 2} y={34}>
+                  {b.label.split(' ').slice(2).join(' ')}
+                </text>
+              </g>
+            ))}
             {layout.columns.map((c) =>
               c.lts ? (
                 <rect key={`lts${c.version}`} class="lts-band" x={c.x - 48} y={0} width={96} height={L.axisH} />
@@ -139,6 +168,11 @@ export function MetroMap() {
                 <rect key={`lts${c.version}`} class="lts-band" x={c.x - 48} y={0} width={96} height={layout.height} />
               ) : null,
             )}
+            {layout.breaks.map((b) => (
+              <g key={`brb${b.from}`} class="axis-break">
+                <rect x={b.x1} y={L.axisH} width={b.x2 - b.x1} height={layout.height - L.axisH} />
+              </g>
+            ))}
             {layout.rows
               .filter((r) => r.kind !== 'group')
               .map((r) => (
@@ -182,7 +216,7 @@ export function MetroMap() {
                 <g key={`${s.featureId}-${s.version}`} class={cls} opacity={dim(s.featureId)} onClick={onClick}>
                   <title>{s.tooltip}</title>
                   <rect x={s.x - L.pillW / 2} y={s.y - L.pillH / 2} width={L.pillW} height={L.pillH} rx={9} />
-                  <text x={s.x} y={s.y + 4}>
+                  <text x={s.x} y={s.y + 4} ref={fitText}>
                     {s.label}
                   </text>
                   {s.silent && (
@@ -200,7 +234,7 @@ export function MetroMap() {
               >
                 <title>{`${data.features.find((f) => f.id === b.featureId)?.title} → ${b.release} (${b.date})`}</title>
                 <rect x={b.x - L.pillW / 2} y={b.y - L.pillH / 2} width={L.pillW} height={L.pillH} rx={9} />
-                <text x={b.x} y={b.y + 4}>
+                <text x={b.x} y={b.y + 4} ref={fitText}>
                   {fitLabel(`${b.release} · ${data.features.find((f) => f.id === b.featureId)?.short}`)}
                 </text>
               </g>
@@ -213,6 +247,10 @@ export function MetroMap() {
           </div>
         )}
       </div>
+      <a class="map-foot" href="#details">
+        ↓ Details by {state.view === 'track' ? 'project' : 'release'} ·{' '}
+        {filtering ? `${visible.size} of ${data.features.length}` : data.features.length} changes
+      </a>
     </section>
   );
 }

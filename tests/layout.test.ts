@@ -52,3 +52,27 @@ describe('computeLayout', () => {
     expect(collapsed.height).toBeLessThan(layout.height);
   });
 });
+
+describe('time axis', () => {
+  const data = dataset();
+  const layout = computeLayout(data, new Set());
+  const x = (v: number) => layout.columns.find((c) => c.version === v)!.x;
+
+  it('shortens the 3.5-year gap between Java 8 and 9 and labels it', () => {
+    expect(x(9) - x(8)).toBe(L.breakW);
+    expect(layout.breaks).toEqual([expect.objectContaining({ from: 8, to: 9, label: '≈ 3.5 years' })]);
+  });
+
+  it('keeps six-month releases proportional to time', () => {
+    expect(x(10) - x(9)).toBeGreaterThanOrEqual(6 * L.pxPerMonth - 2);
+    expect(x(10) - x(9)).toBeLessThanOrEqual(6 * L.pxPerMonth + 2);
+  });
+
+  it('places a Java 8 update inside the shortened gap in date order', () => {
+    const bp = layout.backports.find((b) => b.release === '8u121')!;
+    expect(bp.x).toBeGreaterThan(x(8));
+    expect(bp.x).toBeLessThan(x(9));
+    const xs = [...layout.backports].sort((a, b) => a.date.localeCompare(b.date)).map((b) => b.x);
+    expect([...xs].sort((a, b) => a - b)).toEqual(xs);
+  });
+});
