@@ -93,7 +93,7 @@ function HopView({ visible }: { visible: Feature[] }) {
         >
           {() => (
             <>
-              {hop.to !== null && <HopSummary from={hop.from} to={hop.to} />}
+              {hop.to !== null && <HopSummary from={hop.from} to={hop.to} countsOnly />}
               {hop.adjust.length === 0 && (
                 <p class="track-why">Nothing to change in this hop for the current search.</p>
               )}
@@ -126,7 +126,8 @@ function HopView({ visible }: { visible: Feature[] }) {
  * Derived summary of an LTS-to-LTS hop: what you gain and what you must fix. It always counts from all
  * changes, whatever the search and filters, so it stays true in the migration view.
  */
-function HopSummary({ from, to }: { from: number; to: number }) {
+/** `countsOnly`: the adjustments are listed right below (migration view), so only their numbers are given here. */
+function HopSummary({ from, to, countsOnly }: { from: number; to: number; countsOnly?: boolean }) {
   const ctx = useApp();
   const all = ctx.data.features;
   const inHop = (v: number) => v > from && v <= to;
@@ -164,8 +165,20 @@ function HopSummary({ from, to }: { from: number; to: number }) {
       </div>
       <div class="hop-col">
         <b>⚠ You must adjust ({fixes.length})</b>
-        <div>{fixes.map((f) => chip(f, true))}</div>
-        {fixes.some((f) => f.migration.priority === 'high') && (
+        {countsOnly ? (
+          <p class="hop-counts">
+            Listed below, most urgent first:{' '}
+            {(['high', 'medium', 'low'] as const)
+              .map((p) => [p, fixes.filter((f) => f.migration.priority === p).length] as const)
+              .filter(([, n]) => n > 0)
+              .map(([p, n]) => `${n} ${p}`)
+              .join(' · ')}
+            .
+          </p>
+        ) : (
+          <div>{fixes.map((f) => chip(f, true))}</div>
+        )}
+        {!countsOnly && fixes.some((f) => f.migration.priority === 'high') && (
           <p class="hop-note">
             <span class="prio-mark">!</span> high priority, listed first
           </p>
