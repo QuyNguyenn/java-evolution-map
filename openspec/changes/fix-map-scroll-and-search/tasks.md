@@ -1,0 +1,26 @@
+# Tasks
+
+## 1. Map scrolling
+
+- [ ] 1.1 Make `.map-body` the single scroller and lay out corner / axis / labels / stations in a grid
+- [ ] 1.2 Move the axis into its own sticky SVG built from `layout.columns`; keep station y-coordinates unchanged
+- [ ] 1.3 Make the label column sticky on the left; keep the selection scroll (`focusTick`) working against the new scroller
+- [ ] 1.4 Verify in a browser at 1024×768: scroll down and right, labels and axis stay aligned
+
+## 2. Search reveals matches
+
+- [ ] 2.1 Add `revealKeys` to `src/model/filter.ts` with unit tests (≤ 20 matches → feature level, otherwise track level; both views)
+- [ ] 2.2 Merge reveal keys into `open` on filter change (debounced) and scroll the map to the first matching station
+- [ ] 2.3 Verify "JEP 444" shows Virtual threads in the view and its station on the map
+
+## 3. Small screens and details
+
+- [ ] 3.1 Under 720 px: static toolbar, filters in a "Filters" fold, map min-height 60vh
+- [ ] 3.2 Backport label truncation with "…" in `src/model/labels.ts`, with a unit test
+- [ ] 3.3 Bring the top of the chosen view into sight on view switch
+- [ ] 3.4 Verify at 390×800 and in WebKit
+
+## 4. Done
+
+- [ ] 4.1 `npm run check` and `openspec validate --all --strict` pass
+- [ ] 4.2 Archive the change in the same PR
