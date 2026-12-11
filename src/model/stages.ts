@@ -42,6 +42,29 @@ export const STATUS_LABEL: Record<StageStatus, string> = {
   withdrawn: 'Withdrawn',
 };
 
+/** What each status means, for the reading guide (kept in step with docs/domain/glossary.md). */
+export const STATUS_HELP: Record<StageStatus, string> = {
+  incubator: 'API in a jdk.incubator module; may change or disappear',
+  experimental: 'VM feature behind -XX:+UnlockExperimentalVMOptions',
+  preview: 'behind --enable-preview; may change between rounds or be withdrawn',
+  final: 'permanent part of Java SE / JDK',
+  'default-change': 'a default value or default component changed (GC, charset, locale data…)',
+  'behavior-change': 'existing code behaves differently without an API change',
+  ecosystem: 'not a JDK change, but a platform event that affects migration (framework baselines, licensing)',
+  deprecated: 'marked @Deprecated',
+  'deprecated-for-removal': '@Deprecated(forRemoval = true) – will be removed',
+  removed: 'gone from the JDK (or permanently disabled)',
+  withdrawn: 'a preview feature taken out before finalisation',
+};
+
+/**
+ * Statuses that change what existing code does without the code changing. They share the
+ * "in effect" colour with final features, so the map marks them separately.
+ */
+export function isSilentChange(status: StageStatus): boolean {
+  return status === 'behavior-change' || status === 'default-change';
+}
+
 export function categoryOf(status: StageStatus): Category {
   return CATEGORY_OF[status];
 }

@@ -700,6 +700,106 @@ button {
   color: light-dark(#6b6b9b, #a9a9d6);
 }
 
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.start-here {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  margin: 10px 0 6px;
+}
+.start-label {
+  align-self: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--muted);
+  margin-right: 4px;
+}
+.start-here button {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.start-here button:hover {
+  border-color: var(--accent);
+}
+.start-here button span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.guide h4 {
+  margin: 14px 0 4px;
+}
+.guide-statuses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 8px 20px;
+  margin: 0;
+}
+.guide-statuses dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.guide-statuses dd {
+  margin: 2px 0 0 28px;
+  font-size: 13.5px;
+}
+.guide-group ul {
+  margin-top: 0;
+}
+.silent-mark,
+svg .station circle.silent-mark {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: none;
+  filter: none;
+}
+.mark-sample {
+  vertical-align: -2px;
+}
+.map-frame {
+  position: relative;
+}
+.scroll-cue {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 72px;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 60px 14px 0 0;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--surface) 85%);
+}
+.scroll-cue span {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 @media (max-width: 720px) {
   .toolbar {
     position: static;

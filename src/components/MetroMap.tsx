@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { isFiltering, matches } from '../model/filter';
 import { fitLabel } from '../model/labels';
 import { computeLayout, L } from '../model/layout';
@@ -41,6 +41,20 @@ export function MetroMap() {
     const first = hits.reduce((a, b) => (b.x < a.x || (b.x === a.x && b.y < a.y) ? b : a));
     scrollMapTo(bodyRef.current, first.x, first.y);
   }, [state.revealTick]);
+  // Show a cue while part of the map lies beyond the right edge.
+  const [atEnd, setAtEnd] = useState(false);
+  useEffect(() => {
+    const el = bodyRef.current;
+    if (!el) return;
+    const check = () => setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 8);
+    check();
+    el.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => {
+      el.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+    };
+  }, [layout.width]);
   const today = new Date().toISOString().slice(0, 10);
   const todayX = layout.xOfDate(today);
 
@@ -55,139 +69,149 @@ export function MetroMap() {
         <span class="legend-item">
           <span class="legend-swatch tentative" /> Expected
         </span>
+        <span class="legend-item">
+          <svg class="mark-sample" width="14" height="14" aria-hidden="true">
+            <circle class="silent-mark" cx="7" cy="7" r="4.5" />
+          </svg>{' '}
+          Behaviour or default change – no code change, different result
+        </span>
         <span class="legend-hint">Click a station for details · click a line name to collapse/expand</span>
       </div>
-      <div class="map-body" ref={bodyRef} style={{ gridTemplateColumns: `var(--labels-w) ${layout.width}px` }}>
-        <div class="map-corner" />
-        <svg class="map-axis" width={layout.width} height={L.axisH} aria-hidden="true">
-          {layout.columns.map((c) =>
-            c.lts ? (
-              <rect key={`lts${c.version}`} class="lts-band" x={c.x - 48} y={0} width={96} height={L.axisH} />
-            ) : null,
-          )}
-          {layout.columns.map((c) => (
-            <g key={`ax${c.version}`} class={`axis ${c.upcoming ? 'upcoming' : ''}`}>
-              <line class="col-line" x1={c.x} x2={c.x} y1={L.axisH - 8} y2={L.axisH} />
-              <text class="axis-version" x={c.x} y={20}>
-                {c.version}
-              </text>
-              <text class="axis-meta" x={c.x} y={36}>
-                {c.lts ? 'LTS · ' : ''}
-                {c.ga.slice(0, 7)}
-              </text>
-            </g>
-          ))}
-          {todayX < layout.width && (
-            <g class="today">
-              <line x1={todayX} x2={todayX} y1={L.axisH - 14} y2={L.axisH} />
-              <text x={todayX + 4} y={L.axisH - 4}>
-                Today
-              </text>
-            </g>
-          )}
-        </svg>
-        <div class="map-labels" style={{ height: `${layout.height - L.axisH}px` }}>
-          {layout.rows.map((r) =>
-            r.kind === 'track' ? (
-              <button
-                key={r.id}
-                class={`row-label track ${r.collapsed ? 'collapsed' : ''}`}
-                style={{ top: `${r.y - L.axisH}px`, height: `${r.h}px` }}
-                title={data.tracks.find((t) => t.id === r.id)?.why}
-                onClick={() => store.set((s) => ({ collapsedTracks: toggled(s.collapsedTracks, r.id) }))}
-              >
-                <span class="caret">{r.collapsed ? '▸' : '▾'}</span> {r.title}
-              </button>
-            ) : (
-              <div key={r.id} class={`row-label ${r.kind}`} style={{ top: `${r.y - L.axisH}px`, height: `${r.h}px` }}>
-                {r.title}
-              </div>
-            ),
-          )}
-        </div>
-        <svg
-          class="map-stations"
-          width={layout.width}
-          height={layout.height - L.axisH}
-          viewBox={`0 ${L.axisH} ${layout.width} ${layout.height - L.axisH}`}
-          role="img"
-          aria-label="Metro map of Java releases"
-        >
-          {layout.columns.map((c) =>
-            c.lts ? (
-              <rect key={`lts${c.version}`} class="lts-band" x={c.x - 48} y={0} width={96} height={layout.height} />
-            ) : null,
-          )}
-          {layout.rows
-            .filter((r) => r.kind !== 'group')
-            .map((r) => (
-              <line key={`rl${r.id}`} class="row-line" x1={0} x2={layout.width} y1={r.y + r.h} y2={r.y + r.h} />
-            ))}
-          {layout.columns.map((c) => (
-            <line
-              key={`cl${c.version}`}
-              class={`col-line ${c.upcoming ? 'upcoming' : ''}`}
-              x1={c.x}
-              x2={c.x}
-              y1={L.axisH}
-              y2={layout.height}
-            />
-          ))}
-          {todayX < layout.width && (
-            <g class="today">
-              <line x1={todayX} x2={todayX} y1={L.axisH} y2={layout.height} />
-            </g>
-          )}
-          {layout.links.map((l) => (
-            <polyline
-              key={`ln${l.featureId}`}
-              class={`link ${l.featureId === selected ? 'selected' : ''}`}
-              points={l.points.map((p) => p.join(',')).join(' ')}
-              opacity={dim(l.featureId)}
-            />
-          ))}
-          {layout.stations.map((s) => {
-            const sel = s.featureId === selected;
-            const rel = related.has(s.featureId);
-            const cls = `station cat-${s.category} ${s.tentative ? 'tentative' : ''} ${sel ? 'selected' : ''} ${rel ? 'related' : ''}`;
-            const onClick = () => selectFeature(ctx, s.featureId, s.version);
-            return s.dot ? (
-              <circle
-                key={`${s.featureId}-${s.version}`}
-                class={cls}
-                cx={s.x}
-                cy={s.y}
-                r={5}
-                opacity={dim(s.featureId)}
-                onClick={onClick}
-              >
-                <title>{s.tooltip}</title>
-              </circle>
-            ) : (
-              <g key={`${s.featureId}-${s.version}`} class={cls} opacity={dim(s.featureId)} onClick={onClick}>
-                <title>{s.tooltip}</title>
-                <rect x={s.x - L.pillW / 2} y={s.y - L.pillH / 2} width={L.pillW} height={L.pillH} rx={9} />
-                <text x={s.x} y={s.y + 4}>
-                  {s.label}
+      <div class="map-frame">
+        <div class="map-body" ref={bodyRef} style={{ gridTemplateColumns: `var(--labels-w) ${layout.width}px` }}>
+          <div class="map-corner" />
+          <svg class="map-axis" width={layout.width} height={L.axisH} aria-hidden="true">
+            {layout.columns.map((c) =>
+              c.lts ? (
+                <rect key={`lts${c.version}`} class="lts-band" x={c.x - 48} y={0} width={96} height={L.axisH} />
+              ) : null,
+            )}
+            {layout.columns.map((c) => (
+              <g key={`ax${c.version}`} class={`axis ${c.upcoming ? 'upcoming' : ''}`}>
+                <line class="col-line" x1={c.x} x2={c.x} y1={L.axisH - 8} y2={L.axisH} />
+                <text class="axis-version" x={c.x} y={20}>
+                  {c.version}
+                </text>
+                <text class="axis-meta" x={c.x} y={36}>
+                  {c.lts ? 'LTS · ' : ''}
+                  {c.ga.slice(0, 7)}
                 </text>
               </g>
-            );
-          })}
-          {layout.backports.map((b) => (
-            <g
-              key={`bp${b.featureId}${b.release}`}
-              class={`station backport ${b.featureId === selected ? 'selected' : ''}`}
-              opacity={dim(b.featureId)}
-              onClick={() => selectFeature(ctx, b.featureId)}
-            >
-              <title>{`${data.features.find((f) => f.id === b.featureId)?.title} → ${b.release} (${b.date})`}</title>
-              <rect x={b.x - L.pillW / 2} y={b.y - L.pillH / 2} width={L.pillW} height={L.pillH} rx={9} />
-              <text x={b.x} y={b.y + 4}>
-                {fitLabel(`${b.release} · ${data.features.find((f) => f.id === b.featureId)?.short}`)}
-              </text>
-            </g>
-          ))}
-        </svg>
+            ))}
+            {todayX < layout.width && (
+              <g class="today">
+                <line x1={todayX} x2={todayX} y1={L.axisH - 14} y2={L.axisH} />
+                <text x={todayX + 4} y={L.axisH - 4}>
+                  Today
+                </text>
+              </g>
+            )}
+          </svg>
+          <div class="map-labels" style={{ height: `${layout.height - L.axisH}px` }}>
+            {layout.rows.map((r) =>
+              r.kind === 'track' ? (
+                <button
+                  key={r.id}
+                  class={`row-label track ${r.collapsed ? 'collapsed' : ''}`}
+                  style={{ top: `${r.y - L.axisH}px`, height: `${r.h}px` }}
+                  title={data.tracks.find((t) => t.id === r.id)?.why}
+                  onClick={() => store.set((s) => ({ collapsedTracks: toggled(s.collapsedTracks, r.id) }))}
+                >
+                  <span class="caret">{r.collapsed ? '▸' : '▾'}</span> {r.title}
+                </button>
+              ) : (
+                <div key={r.id} class={`row-label ${r.kind}`} style={{ top: `${r.y - L.axisH}px`, height: `${r.h}px` }}>
+                  {r.title}
+                </div>
+              ),
+            )}
+          </div>
+          <svg
+            class="map-stations"
+            width={layout.width}
+            height={layout.height - L.axisH}
+            viewBox={`0 ${L.axisH} ${layout.width} ${layout.height - L.axisH}`}
+            role="img"
+            aria-label="Metro map of Java releases"
+          >
+            {layout.columns.map((c) =>
+              c.lts ? (
+                <rect key={`lts${c.version}`} class="lts-band" x={c.x - 48} y={0} width={96} height={layout.height} />
+              ) : null,
+            )}
+            {layout.rows
+              .filter((r) => r.kind !== 'group')
+              .map((r) => (
+                <line key={`rl${r.id}`} class="row-line" x1={0} x2={layout.width} y1={r.y + r.h} y2={r.y + r.h} />
+              ))}
+            {layout.columns.map((c) => (
+              <line
+                key={`cl${c.version}`}
+                class={`col-line ${c.upcoming ? 'upcoming' : ''}`}
+                x1={c.x}
+                x2={c.x}
+                y1={L.axisH}
+                y2={layout.height}
+              />
+            ))}
+            {todayX < layout.width && (
+              <g class="today">
+                <line x1={todayX} x2={todayX} y1={L.axisH} y2={layout.height} />
+              </g>
+            )}
+            {layout.links.map((l) => (
+              <polyline
+                key={`ln${l.featureId}`}
+                class={`link ${l.featureId === selected ? 'selected' : ''}`}
+                points={l.points.map((p) => p.join(',')).join(' ')}
+                opacity={dim(l.featureId)}
+              />
+            ))}
+            {layout.stations.map((s) => {
+              const sel = s.featureId === selected;
+              const rel = related.has(s.featureId);
+              const cls = `station cat-${s.category} ${s.tentative ? 'tentative' : ''} ${sel ? 'selected' : ''} ${rel ? 'related' : ''}`;
+              const onClick = () => selectFeature(ctx, s.featureId, s.version);
+              return s.dot ? (
+                <g key={`${s.featureId}-${s.version}`} class={cls} opacity={dim(s.featureId)} onClick={onClick}>
+                  <title>{s.tooltip}</title>
+                  <circle cx={s.x} cy={s.y} r={5} />
+                  {s.silent && <circle class="silent-mark" cx={s.x + 5} cy={s.y - 5} r={2.5} />}
+                </g>
+              ) : (
+                <g key={`${s.featureId}-${s.version}`} class={cls} opacity={dim(s.featureId)} onClick={onClick}>
+                  <title>{s.tooltip}</title>
+                  <rect x={s.x - L.pillW / 2} y={s.y - L.pillH / 2} width={L.pillW} height={L.pillH} rx={9} />
+                  <text x={s.x} y={s.y + 4}>
+                    {s.label}
+                  </text>
+                  {s.silent && (
+                    <circle class="silent-mark" cx={s.x - L.pillW / 2 + 3} cy={s.y - L.pillH / 2 + 2} r={4} />
+                  )}
+                </g>
+              );
+            })}
+            {layout.backports.map((b) => (
+              <g
+                key={`bp${b.featureId}${b.release}`}
+                class={`station backport ${b.featureId === selected ? 'selected' : ''}`}
+                opacity={dim(b.featureId)}
+                onClick={() => selectFeature(ctx, b.featureId)}
+              >
+                <title>{`${data.features.find((f) => f.id === b.featureId)?.title} → ${b.release} (${b.date})`}</title>
+                <rect x={b.x - L.pillW / 2} y={b.y - L.pillH / 2} width={L.pillW} height={L.pillH} rx={9} />
+                <text x={b.x} y={b.y + 4}>
+                  {fitLabel(`${b.release} · ${data.features.find((f) => f.id === b.featureId)?.short}`)}
+                </text>
+              </g>
+            ))}
+          </svg>
+        </div>
+        {!atEnd && (
+          <div class="scroll-cue" aria-hidden="true">
+            <span>scroll →</span>
+          </div>
+        )}
       </div>
     </section>
   );

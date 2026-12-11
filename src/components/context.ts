@@ -35,3 +35,31 @@ export function selectFeature(ctx: AppCtx, featureId: string, version?: number) 
   });
   history.replaceState(null, '', `#${f.id}`);
 }
+
+function scrollToViews() {
+  setTimeout(() => document.querySelector('.accordion')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 50);
+}
+
+/** "Migrating from Java 8": only adjustments, release by release, first LTS hop open. */
+export function startMigration(ctx: AppCtx) {
+  const lts = ctx.data.versions.filter((v) => v.lts).sort((a, b) => a.id - b.id);
+  const firstHop = lts[1]?.id;
+  ctx.store.set((s) => ({
+    migrateOnly: true,
+    view: 'version',
+    open: firstHop ? toggled(s.open, `v:${firstHop}`, true) : s.open,
+  }));
+  scrollToViews();
+}
+
+/** "What's new in Java": the map. */
+export function showMap() {
+  document.querySelector('.map')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+
+/** "Look something up": the search box. */
+export function focusSearch() {
+  const input = document.querySelector<HTMLInputElement>('.toolbar input[type="search"]');
+  input?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  input?.focus({ preventScroll: true });
+}

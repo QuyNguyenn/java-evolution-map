@@ -3,7 +3,7 @@
  * dates, y from track order and how many stations share a (track, version).
  * Adding a version or a feature therefore needs no layout change.
  */
-import { categoryOf, stageAt, versionsOf, type Category } from './stages';
+import { categoryOf, stageAt, versionsOf, type Category, isSilentChange } from './stages';
 import type { Dataset } from './types';
 
 export const L = {
@@ -44,6 +44,8 @@ export interface Station {
   label: string;
   tooltip: string;
   dot: boolean;
+  /** Behaviour or default change: drawn with an extra marker. */
+  silent: boolean;
 }
 export interface Link {
   featureId: string;
@@ -134,6 +136,7 @@ export function computeLayout(data: Dataset, collapsedTracks: ReadonlySet<string
           label: f.short,
           tooltip: `${f.title} · Java ${v} · ${st.status}${st.jep ? ` · JEP ${st.jep}` : ''}${st.note ? ` · ${st.note}` : ''}`,
           dot: collapsed,
+          silent: isSilentChange(st.status),
         });
         const list = centres.get(f.id) ?? [];
         list.push([cx, cy]);
