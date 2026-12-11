@@ -1,3 +1,4 @@
+import { hopsOf } from './hops';
 import { categoryOf } from './stages';
 import type { Dataset, Feature } from './types';
 import type { UiState } from '../state/store';
@@ -29,6 +30,15 @@ export function revealKeys(data: Dataset, s: UiState): string[] {
   const hits = data.features.filter((f) => matches(f, s, data));
   const deep = hits.length <= REVEAL_FEATURE_LIMIT;
   const keys = new Set<string>();
+  if (s.view === 'version' && s.migrateOnly) {
+    // Migration view: open the LTS hops that hold the matches.
+    for (const hop of hopsOf(data.versions, hits)) {
+      if (!hop.adjust.length) continue;
+      keys.add(hop.key);
+      if (deep) for (const e of hop.adjust) keys.add(`hf:${hop.key}:${e.feature.id}`);
+    }
+    return [...keys];
+  }
   for (const f of hits) {
     if (s.view === 'track') {
       const track = data.tracks.find((t) => t.id === f.track);
