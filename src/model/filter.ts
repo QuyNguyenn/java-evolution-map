@@ -16,3 +16,30 @@ export function matches(f: Feature, s: UiState, data: Dataset): boolean {
   if (q && !q.split(/\s+/).every((w) => f.text.includes(w))) return false;
   return true;
 }
+
+/** Above this many matches, revealing stops at the track (or release) level to keep the views short. */
+export const REVEAL_FEATURE_LIMIT = 20;
+
+/**
+ * Accordion keys to open so that the features matching the current filters become visible
+ * in the current view: down to each feature when there are few matches, otherwise down to
+ * the level that groups them (track in the project view, release in the release view).
+ */
+export function revealKeys(data: Dataset, s: UiState): string[] {
+  const hits = data.features.filter((f) => matches(f, s, data));
+  const deep = hits.length <= REVEAL_FEATURE_LIMIT;
+  const keys = new Set<string>();
+  for (const f of hits) {
+    if (s.view === 'track') {
+      const track = data.tracks.find((t) => t.id === f.track);
+      if (!track) continue;
+      keys.add(`g:${track.group}`).add(`t:${track.id}`);
+      if (deep) keys.add(`f:${f.id}`);
+    } else {
+      const v = f.stages[f.stages.length - 1].version;
+      keys.add(`v:${v}`);
+      if (deep) keys.add(`vf:${v}:${f.id}`);
+    }
+  }
+  return [...keys];
+}

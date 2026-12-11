@@ -17,6 +17,7 @@ const store = createStore({
   open: new Set(data.groups.map((g) => `g:${g.id}`)),
   selected: null,
   focusTick: 0,
+  revealTick: 0,
 });
 
 const ctx = { data, store };

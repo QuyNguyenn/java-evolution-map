@@ -1,3 +1,5 @@
+import { useEffect } from 'preact/hooks';
+import { isFiltering, revealKeys } from '../model/filter';
 import { useStore } from '../state/store';
 import { useApp } from './context';
 import { MetroMap } from './MetroMap';
@@ -8,6 +10,15 @@ import { VersionView } from './VersionView';
 export function App() {
   const { data, store } = useApp();
   const view = useStore(store, (s) => s.view);
+  const filters = useStore(store, (s) => [s.query, s.hiddenGroups, s.hiddenCategories, s.migrateOnly, s.view] as const);
+  // Reveal matches once the reader pauses typing: open the nodes that hold them, then let the map scroll.
+  useEffect(() => {
+    const t = setTimeout(() => {
+      if (!isFiltering(store.get())) return;
+      store.set((s) => ({ open: new Set([...s.open, ...revealKeys(data, s)]), revealTick: s.revealTick + 1 }));
+    }, 300);
+    return () => clearTimeout(t);
+  }, filters);
   const total = data.features.length;
   const adjust = data.features.filter((f) => f.migration.impact === 'adjust').length;
   const lts = data.versions.filter((v) => v.lts);

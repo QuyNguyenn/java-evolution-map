@@ -19,6 +19,8 @@ export interface UiState {
   selected: string | null;
   /** Bumped to ask the accordion to scroll to the selection. */
   focusTick: number;
+  /** Bumped after a filter change has opened the matching nodes, so the map can scroll to the first match. */
+  revealTick: number;
 }
 
 type Listener = () => void;
